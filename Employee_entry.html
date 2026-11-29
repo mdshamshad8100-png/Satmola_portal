@@ -6,79 +6,135 @@
 <meta name="theme-color" content="#0B2A5B">
 <title>Satmola Employee Entry</title>
 <style>
-:root{--navy:#0B2A5B;--navy2:#13396B;--gold:#E8A317;--red:#C8102E;--bg:#F2F5FA;--card:#fff;--line:#DCE3EF;--text:#14203A;--mu:#64708A;--ok:#14733A;--okbg:#E5F5EB;--bad:#A3122A;--badbg:#FDECEE}
+:root{--navy:#0B2A5B;--navy2:#16407A;--gold:#E8A317;--gold2:#F6D58A;--red:#C8102E;--bg:#F1F4FA;--card:#fff;--line:#DCE3EF;--text:#14203A;--mu:#64708A;--ok:#14733A;--okbg:#E5F5EB;--bad:#A3122A;--badbg:#FDECEE;--green:#22C55E}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 [hidden]{display:none!important}
+button{font-family:inherit}
 /* header */
-.hd{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 16px 56px;position:relative;overflow:hidden}
-.hd::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(232,163,23,.16)}
-.hd .in{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.hd .lg{width:50px;height:50px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.35);flex:none}
-.hd h1{margin:0;font-size:21px;letter-spacing:.3px}
+.hd{background:linear-gradient(135deg,#071B3F,var(--navy2));color:#fff;padding:20px 16px 62px;position:relative;overflow:hidden}
+.hd::before{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:rgba(232,163,23,.18)}
+.hd::after{content:"";position:absolute;left:-50px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hd .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hd .lg{width:52px;height:52px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.35);flex:none}
+.hd h1{margin:0;font-size:21px;letter-spacing:.3px;white-space:nowrap}
 .hd p{margin:2px 0 0;font-size:13px;color:#C9D6EE}
-.hd h1{white-space:nowrap}.who{margin-left:auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;font-size:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;white-space:nowrap}
-.who b{color:var(--gold)}
-main{max-width:860px;margin:-36px auto 0;padding:0 14px 40px;position:relative;z-index:2}
-.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;box-shadow:0 6px 18px rgba(11,42,91,.08)}
-.tabs button{flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:600 15px inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
-.tabs button.on{background:var(--navy);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(11,42,91,.05)}
-.sh{display:flex;align-items:center;gap:10px;margin:0 0 16px}
-.sh i{width:32px;height:32px;border-radius:10px;background:#E8EEFA;color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.who{margin-left:auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px}
+.who b{color:var(--gold2)}
+main{max-width:900px;margin:-38px auto 0;padding:0 14px 40px;position:relative;z-index:2}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:14px;box-shadow:0 8px 22px rgba(11,42,91,.1)}
+.tabs button{flex:1;height:46px;border:0;border-radius:12px;background:transparent;color:var(--mu);font:700 15px inherit;cursor:pointer;transition:background .2s,color .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 6px 14px rgba(11,42,91,.25)}
+.tabs svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(11,42,91,.05)}
+.sh{display:flex;align-items:center;gap:11px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #EDF1F8}
+.sh i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#E8EEFA,#D9E4F8);color:var(--navy);display:grid;place-items:center;flex:none}
+.sh i svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sh h2{margin:0;font-size:16px;color:var(--navy)}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.card{padding:22px}}
+.full{grid-column:1/-1}
 label,.lb{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#2A3A5C}
 .req::after{content:" *";color:var(--red)}
-input[type=text],input[type=date],select{width:100%;height:50px;padding:0 14px;font:inherit;color:inherit;background:#FAFBFE;border:1.5px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s,background .2s}
-input:focus{outline:0;border-color:var(--navy2);background:#fff;box-shadow:0 0 0 4px rgba(19,57,107,.12)}
+input[type=text],input[type=date],input[type=tel]{width:100%;height:50px;padding:0 14px;font:inherit;color:inherit;background:#FAFBFE;border:1.5px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus{outline:0;border-color:var(--navy2);background:#fff;box-shadow:0 0 0 4px rgba(22,64,122,.12)}
 input.err{border-color:var(--red);background:#FFF7F8}
 .choice{display:flex;gap:8px}
 .choice label{flex:1;margin:0;position:relative}
 .choice input{position:absolute;opacity:0;width:1px;height:1px}
-.choice span{display:flex;align-items:center;justify-content:center;height:50px;border:1.5px solid var(--line);border-radius:12px;background:#FAFBFE;cursor:pointer;font-weight:600;color:#3A4A6B;transition:all .18s}
-.choice input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(11,42,91,.25)}
-.choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(19,57,107,.2)}
-.photo{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.pv{width:116px;height:116px;border-radius:50%;border:2px dashed #B8C4DA;background:#F4F7FC;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:12px;overflow:hidden;flex:none}
+.choice span{display:flex;align-items:center;justify-content:center;height:50px;border:1.5px solid var(--line);border-radius:12px;background:#FAFBFE;cursor:pointer;font-weight:600;color:#3A4A6B;transition:all .18s;text-align:center;padding:0 4px}
+.choice input:checked+span{background:linear-gradient(135deg,var(--navy),var(--navy2));border-color:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(11,42,91,.25)}
+.choice input:focus-visible+span{box-shadow:0 0 0 4px rgba(22,64,122,.2)}
+.photo{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pv{width:122px;height:122px;border-radius:50%;border:3px dashed #B8C4DA;background:#F4F7FC;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:12px;overflow:hidden;flex:none}
+.pv.has{border:3px solid var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.18)}
 .pv img{width:100%;height:100%;object-fit:cover}
-.pb{display:flex;flex-direction:column;gap:8px;flex:1;min-width:160px;max-width:270px}
-.btn{height:50px;border-radius:12px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:700 15px inherit;font-family:inherit;cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s}
+.pb{display:flex;flex-direction:column;gap:8px;flex:1;min-width:170px;max-width:280px}
+.btn{height:50px;border-radius:12px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:700 15px inherit;cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn:active:not(:disabled){transform:scale(.97)}
-.btn.main{background:linear-gradient(135deg,var(--navy),var(--navy2));border:0;color:#fff;width:100%;height:54px;font-size:16px;box-shadow:0 10px 22px rgba(11,42,91,.28)}
-.btn.main span{color:var(--gold)}
+.btn.main{background:linear-gradient(135deg,var(--navy),var(--navy2));border:0;color:#fff;width:100%;height:56px;font-size:16px;box-shadow:0 12px 24px rgba(11,42,91,.28)}
+.btn.main span{color:var(--gold2)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#3B2A00}
-.btn:disabled{opacity:.6;cursor:wait}
+.btn.sm{height:42px;font-size:14px;padding:0 14px}
+.btn:disabled{opacity:.55;cursor:wait}
 .btn.danger{border-color:var(--red);color:var(--red)}
 .msg{border-radius:12px;padding:13px 14px;margin:0 0 14px;font-weight:600;line-height:1.4}
 .msg.ok{background:var(--okbg);color:var(--ok)}.msg.bad{background:var(--badbg);color:var(--bad)}.msg.wait{background:#EAF0FA;color:var(--navy)}
-.row{display:flex;gap:8px}.row input{flex:1;width:auto}.row .btn{padding:0 22px}
-.res h3{margin:0 0 10px;font-size:17px;color:var(--navy)}
-.res dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 14px;font-size:14px;overflow-wrap:anywhere}
-.res dt{color:var(--mu)}.res dd{margin:0}
+.row{display:flex;gap:8px}.row input{flex:1;width:auto;min-width:0}.row .btn{flex:none}.row .btn{padding:0 22px}
+/* ID scan block */
+.idb{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#FAFBFE}
+.idb .top{display:flex;gap:12px;align-items:flex-start}
+.idb .th{width:84px;height:56px;border-radius:10px;border:1.5px dashed #B8C4DA;background:#fff;display:grid;place-items:center;font-size:11px;color:var(--mu);text-align:center;overflow:hidden;flex:none;cursor:default}
+.idb .th.has{border:1.5px solid var(--green);cursor:zoom-in}
+.idb .th img{width:100%;height:100%;object-fit:cover}
+.idb .bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.idb .st{font-size:13px;margin-top:8px;color:var(--mu);min-height:18px}
+.idb .st.ok{color:var(--ok);font-weight:600}.idb .st.bad{color:var(--bad);font-weight:600}
+/* search */
+.srow{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:10px;cursor:pointer;transition:box-shadow .2s,transform .15s}
+.srow:active{transform:scale(.99)}.srow:hover{box-shadow:0 8px 20px rgba(11,42,91,.1)}
+.av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.srow .nm{font-weight:700;color:var(--navy)}.srow .sb{font-size:13px;color:var(--mu)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#E8EEFA;color:var(--navy);margin:4px 4px 0 0}
+.chip.g{background:#FFF1D1;color:#7A4F00}
+.pf{border:1px solid var(--line);border-radius:18px;background:#fff;margin-bottom:14px;overflow:hidden;box-shadow:0 6px 20px rgba(11,42,91,.08)}
+.pf .ph{background:linear-gradient(135deg,#071B3F,var(--navy2));color:#fff;padding:18px;display:flex;gap:16px;align-items:center}
+.pf .big{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);background:#16407A;display:grid;place-items:center;font-size:30px;font-weight:800;overflow:hidden;flex:none}
+.pf .big img{width:100%;height:100%;object-fit:cover}
+.pf h3{margin:0;font-size:19px}.pf .pc{color:var(--gold2);font-size:13px;margin-top:2px}
+.pf .bd{padding:16px}
+.pf dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
+@media(min-width:640px){.pf dl{grid-template-columns:1fr 1fr;column-gap:24px}}
+.pf dl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EEF2F8;font-size:14px}
+.pf dt{color:var(--mu)}.pf dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.pf h4{margin:16px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.docs figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#F4F7FC;cursor:zoom-in}
+.docs img{width:100%;display:block}.docs figcaption{padding:6px 10px;font-size:12px;font-weight:700;color:var(--mu)}
+.pf .act{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+.pf .act .btn{flex:1;min-width:120px}
 .gate{max-width:420px;margin:30px auto;text-align:center}
 .gate .ic{width:64px;height:64px;border-radius:50%;background:#E8EEFA;color:var(--navy);display:grid;place-items:center;margin:0 auto 14px}
 .gate h2{margin:0 0 6px;color:var(--navy)}.gate p{color:var(--mu);margin:0 0 16px}
 .framed main{padding-bottom:100px}
 .note{font-size:13px;color:var(--mu)}
+/* camera */
+#cam{position:fixed;inset:0;z-index:2147482500;background:#050F20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#cam .mask{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#cam .ring{width:min(74vw,330px);height:min(74vw,330px);border-radius:50%;border:5px solid #F59E0B;box-shadow:0 0 0 100vmax rgba(5,15,32,.78);transition:border-color .25s,box-shadow .25s}
+#cam .ring.ok{border-color:var(--green)}
+#cam .tip{position:absolute;left:0;right:0;top:calc(50% + min(37vw,165px) + 22px);text-align:center;font-weight:700;padding:0 20px;text-shadow:0 2px 8px #000}
+#cam .tp{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;z-index:3}
+#cam .tp button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+#cam .bt{position:absolute;left:0;right:0;bottom:0;padding:18px 20px calc(24px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}
+#cam .shut{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25);transition:background .2s,transform .12s}
+#cam .shut.ok{background:var(--green);border-color:#fff}
+#cam .shut:disabled{opacity:.4}
+#cam .shut:active{transform:scale(.92)}
+/* viewer */
+#zoom{position:fixed;inset:0;z-index:2147482600;background:rgba(5,15,32,.92);display:grid;place-items:center;padding:16px}
+#zoom img{max-width:100%;max-height:90vh;border-radius:10px}
 @media(prefers-reduced-motion:no-preference){
-.card,.tabs{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
-.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}.card:nth-child(4){animation-delay:.15s}.card:nth-child(5){animation-delay:.2s}
+.card,.tabs,.pf,.srow{animation:up .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .msg.bad{animation:shk .45s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+#cam .ring.ok{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 }
 /* opening animation */
-#spEmp{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 50% 40%,#13396B 0,#06142b 76%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#spEmp{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 50% 40%,#16407A 0,#06142b 76%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
 #spEmp.out{opacity:0;visibility:hidden}.sp-skip #spEmp{display:none}
 #spEmp .lg2{position:relative;width:170px;height:170px;display:grid;place-items:center}
 #spEmp .lg2 img{width:108px;height:108px;border-radius:26px;position:relative;z-index:2;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 #spEmp .rg{position:absolute;inset:14px;border-radius:50%;border:2px solid var(--gold);opacity:0}
 #spEmp .tx{margin-top:22px;color:#fff;font:800 17px system-ui,sans-serif;letter-spacing:.3em;padding-left:.3em;opacity:0}
-#spEmp .sb{margin-top:8px;color:#F6D58A;font:500 11px system-ui,sans-serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;opacity:0}
+#spEmp .sb{margin-top:8px;color:var(--gold2);font:500 11px system-ui,sans-serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;opacity:0}
 #spEmp .bar{margin-top:28px;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden}
-#spEmp .bar b{display:block;height:100%;width:45%;border-radius:3px;background:linear-gradient(90deg,var(--gold),#F6D58A)}
+#spEmp .bar b{display:block;height:100%;width:45%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 @media(prefers-reduced-motion:no-preference){
 #spEmp .lg2 img{animation:seIn .9s cubic-bezier(.2,.8,.2,1) both}
 #spEmp .rg{animation:seRg 2s ease-out infinite}#spEmp .r2{animation-delay:.65s}#spEmp .r3{animation-delay:1.3s}
@@ -115,15 +171,14 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
   </section>
 
   <nav class="tabs" id="tabs" hidden>
-    <button type="button" class="on" id="tabNew">New entry</button>
-    <button type="button" id="tabFind" hidden>Search / Delete</button>
+    <button type="button" class="on" id="tabNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New entry</button>
+    <button type="button" id="tabFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
   </nav>
 
   <div id="find" hidden>
     <form id="searchForm" class="card" novalidate>
       <label for="q">Name or Punch Code</label>
-      <div class="row"><input type="text" id="q" autocomplete="off" autocapitalize="none"><button class="btn gold" id="searchBtn">Search</button></div>
-      <p class="note" style="margin:10px 0 0">Only the owner can search and delete. A deleted person is kept in the Deleted tab of the sheet.</p>
+      <div class="row"><input type="text" id="q" autocomplete="off" autocapitalize="none" placeholder="Type and search"><button class="btn gold" id="searchBtn">Search</button></div>
     </form>
     <div id="findMsg" role="status"></div>
     <div id="results"></div>
@@ -131,46 +186,50 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 
   <form id="entry" hidden novalidate autocomplete="off">
     <section class="card">
-      <div class="sh"><i>1</i><h2>Photo</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></i><h2>Photo</h2></div>
       <div class="photo">
         <div class="pv" id="preview">No photo</div>
         <div class="pb">
-          <button type="button" class="btn" id="camBtn">Take photo</button>
-          <button type="button" class="btn" id="fileBtn">Choose from gallery</button>
+          <button type="button" class="btn" id="camBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Take photo</button>
+          <button type="button" class="btn" id="fileBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Choose from gallery</button>
           <button type="button" class="btn danger" id="removeBtn" hidden>Remove photo</button>
         </div>
       </div>
-      <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+      <p class="note" style="margin:12px 0 0">The camera shows a circle. When the face is inside, the circle turns green and you can take the photo.</p>
       <input type="file" id="file" accept="image/*" hidden>
+      <input type="file" id="camFallback" accept="image/*" capture="user" hidden>
     </section>
 
     <section class="card">
-      <div class="sh"><i>2</i><h2>Personal details</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><h2>Personal details</h2></div>
       <div class="grid">
         <div><label for="punchCode" class="req">Punch Code</label><input type="text" id="punchCode" name="punchCode" maxlength="30" autocapitalize="characters"></div>
         <div><label for="name" class="req">Name</label><input type="text" id="name" name="name" maxlength="100"></div>
         <div><label for="careOf">Care Of</label><input type="text" id="careOf" name="careOf" maxlength="100"></div>
         <div><span class="lb req">Gender</span><div class="choice" data-name="gender" data-options="Male,Female,Other"></div></div>
+        <div><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob"></div>
+        <div><label for="mobile">Mobile Number</label><input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="10 digits"></div>
       </div>
     </section>
 
     <section class="card">
-      <div class="sh"><i>3</i><h2>Job details</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></i><h2>Job details</h2></div>
       <div class="grid">
         <div><label for="contractor">Contractor</label><input type="text" id="contractor" name="contractor" maxlength="100"></div>
         <div><label for="department" class="req">Department</label><input type="text" id="department" name="department" maxlength="100"></div>
         <div><label for="joiningDate" class="req">Joining Date</label><input type="date" id="joiningDate" name="joiningDate"></div>
+        <div><span class="lb req">Duty Hours</span><div class="choice" data-name="dutyHours" data-options="General,10 hr,12 hr"></div></div>
       </div>
     </section>
 
     <section class="card">
-      <div class="sh"><i>4</i><h2>Salary, ESI and PF</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><h2>Salary, ESI and PF</h2></div>
       <div class="grid">
         <div><label for="ctc">CTC</label><input type="text" id="ctc" name="ctc" inputmode="decimal" maxlength="12"></div>
         <div><label for="basicSalary">Basic Salary</label><input type="text" id="basicSalary" name="basicSalary" inputmode="decimal" maxlength="12"></div>
         <div><span class="lb req">Overtime</span><div class="choice" data-name="overtime" data-options="Yes,No"></div></div>
         <div><span class="lb req">Salary Mode</span><div class="choice" data-name="salaryMode" data-options="Bank,Cash"></div></div>
-        <div id="accountNumberBox" hidden><label for="accountNumber">Account Number</label><input type="text" id="accountNumber" name="accountNumber" maxlength="30" inputmode="numeric"></div>
+        <div id="accountNumberBox" class="full" hidden><label for="accountNumber">Account Number</label><input type="text" id="accountNumber" name="accountNumber" maxlength="30" inputmode="numeric"></div>
         <div><span class="lb req">ESI</span><div class="choice" data-name="esi" data-options="Yes,No"></div></div>
         <div id="esiNumberBox" hidden><label for="esiNumber">ESI Number</label><input type="text" id="esiNumber" name="esiNumber" maxlength="30"></div>
         <div><span class="lb req">PF</span><div class="choice" data-name="pf" data-options="Yes,No"></div></div>
@@ -179,11 +238,23 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     </section>
 
     <section class="card">
-      <div class="sh"><i>5</i><h2>ID details</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 9h6M13 13h4M5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></i><h2>ID details</h2></div>
       <div class="grid">
-        <div><label for="pan">PAN Number</label><input type="text" id="pan" name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F"></div>
-        <div><label for="aadhaar">Aadhaar Number</label><input type="text" id="aadhaar" name="aadhaar" maxlength="14" inputmode="numeric" placeholder="12 digits"></div>
+        <div class="idb" data-kind="pan">
+          <label for="pan">PAN Number</label>
+          <div class="top"><div class="th" id="panTh">No card photo</div><input type="text" id="pan" name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F"></div>
+          <div class="bt"><button type="button" class="btn sm" data-scan="pan">Scan card</button><button type="button" class="btn sm" data-up="pan">Upload photo</button><button type="button" class="btn sm danger" data-rm="pan" hidden>Remove</button></div>
+          <div class="st" id="panSt">Type the number, or scan / upload the card photo and the number is read for you.</div>
+        </div>
+        <div class="idb" data-kind="aadhaar">
+          <label for="aadhaar">Aadhaar Number</label>
+          <div class="top"><div class="th" id="aadhaarTh">No card photo</div><input type="text" id="aadhaar" name="aadhaar" maxlength="14" inputmode="numeric" placeholder="12 digits"></div>
+          <div class="bt"><button type="button" class="btn sm" data-scan="aadhaar">Scan card</button><button type="button" class="btn sm" data-up="aadhaar">Upload photo</button><button type="button" class="btn sm danger" data-rm="aadhaar" hidden>Remove</button></div>
+          <div class="st" id="aadhaarSt">Type the number, or scan / upload the card photo and the number is read for you.</div>
+        </div>
       </div>
+      <input type="file" id="idScan" accept="image/*" capture="environment" hidden>
+      <input type="file" id="idUp" accept="image/*" hidden>
     </section>
 
     <div id="entryMsg" role="status"></div>
@@ -191,22 +262,67 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
   </form>
 </main>
 
+<!-- face camera -->
+<div id="cam" hidden>
+  <video id="camVideo" playsinline muted autoplay></video>
+  <div class="mask"><div class="ring" id="camRing"></div></div>
+  <div class="tp"><button type="button" id="camClose">Cancel</button><span id="camEng" style="font-size:12px;opacity:.8"></span></div>
+  <div class="tip" id="camTip">Starting camera...</div>
+  <div class="bt"><button type="button" class="shut" id="camShut" disabled aria-label="Take photo"></button></div>
+</div>
+<div id="zoom" hidden><img id="zoomImg" alt=""></div>
+
 <script>
 // Same server as Satmola All. The sign-in comes from Satmola All (same browser), so no link or key is asked here.
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfr0u2afdCCSPJQ61JgyLSTt4fk9SF9YjgXWTJDh2fNOZL2ITrIUbHT-YbNo2OrtuAcA/exec";
 var $ = function (id) { return document.getElementById(id); };
-var photoData = "", session = { token: "", key: "", owner: false };
+var photoData = "", idPhoto = { pan: "", aadhaar: "" }, session = { token: "", key: "", owner: false };
 
 function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
-function send(body) {
+function send(body, ms) {
   var control = new AbortController();
-  var timer = setTimeout(function () { control.abort(); }, 60000);
+  var timer = setTimeout(function () { control.abort(); }, ms || 60000);
   return fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: control.signal })
     .then(function (r) { return r.json(); })
     .finally(function () { clearTimeout(timer); });
 }
 function auth(o) { if (session.key) o.key = session.key; else o.token = session.token; return o; }
 function show(el, type, text) { el.className = text ? "msg " + type : ""; el.textContent = text || ""; }
+function loadScript(src) {
+  return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = function () { no(new Error("load " + src)); }; document.head.appendChild(s); });
+}
+
+/* ---------- ID number reading (pure functions, also used by tests) ---------- */
+var VD = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+var VP = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeff(num) { var c = 0, a = String(num).split("").reverse(); for (var i = 0; i < a.length; i++) c = VD[c][VP[i % 8][+a[i]]]; return c === 0; }
+function extractAadhaar(text) {
+  var t = String(text || ""), found = [], m, re = /(?:^|[^0-9])(\d{4})[\s-]?(\d{4})[\s-]?(\d{4})(?![0-9])/g;
+  while ((m = re.exec(t))) found.push(m[1] + m[2] + m[3]);
+  var digits = t.replace(/[^0-9]/g, "");
+  for (var i = 0; i + 12 <= digits.length; i++) found.push(digits.substr(i, 12));
+  var good = found.filter(function (x) { return /^[2-9]/.test(x) && verhoeff(x); });
+  if (good.length) return { value: good[0], sure: true };
+  var any = found.filter(function (x) { return /^[2-9]/.test(x); });
+  return any.length ? { value: any[0], sure: false } : null;
+}
+function extractPan(text) {
+  var t = String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  var L = { "0": "O", "1": "I", "5": "S", "8": "B", "2": "Z", "6": "G" }, N = { "O": "0", "I": "1", "L": "1", "S": "5", "B": "8", "Z": "2", "G": "6", "D": "0", "Q": "0" };
+  var strict = /[A-Z]{5}[0-9]{4}[A-Z]/.exec(t);
+  if (strict) return { value: strict[0], sure: true };
+  for (var i = 0; i + 10 <= t.length; i++) {
+    var w = t.substr(i, 10).split(""), ok = true;
+    for (var k = 0; k < 10 && ok; k++) {
+      var c = w[k];
+      if (k < 5 || k === 9) { if (/[0-9]/.test(c)) c = L[c] || ""; if (!/[A-Z]/.test(c)) ok = false; }
+      else { if (/[A-Z]/.test(c)) c = N[c] || ""; if (!/[0-9]/.test(c)) ok = false; }
+      w[k] = c;
+    }
+    if (ok && "PCHFATBLJG".indexOf(w[3]) > -1) return { value: w.join(""), sure: false };
+  }
+  return null;
+}
 
 /* ---------- access ---------- */
 function gate(title, text, btn) {
@@ -221,28 +337,25 @@ function start() {
   send(auth({ act: "employee_access" })).then(function (r) {
     if (r.ok) {
       session.owner = !!r.owner; $("gate").hidden = true; $("tabs").hidden = false;
-      $("tabFind").hidden = !r.owner;
-      $("who").hidden = false; $("who").innerHTML = (r.owner ? "<b>Owner</b>" : "") + (r.owner ? "" : "Signed in as <b></b>");
+      $("who").hidden = false; $("who").innerHTML = r.owner ? "<b>Owner</b>" : "Signed in as <b></b>";
       if (!r.owner) $("who").querySelector("b").textContent = r.name || "";
       openTab(false); return;
     }
     if (r.noaccess) return gate("No access", "The owner has not given you the Employee Entry app. Please ask the owner.", true);
-    if (r.expired || r.denied) { return gate("Please sign in again", "Your sign-in has expired. Open Satmola All and sign in again.", true); }
+    if (r.expired || r.denied) return gate("Please sign in again", "Your sign-in has expired. Open Satmola All and sign in again.", true);
     gate("Could not open", r.error || "Please try again.", true);
   }).catch(function () { gate("No connection", "Check your internet and open this page again.", false); });
 }
 
-/* ---------- tabs ---------- */
 function openTab(find) {
   var ready = !$("tabs").hidden;
   $("entry").hidden = !ready || find; $("find").hidden = !ready || !find;
   $("tabNew").classList.toggle("on", !find); $("tabFind").classList.toggle("on", find);
-  $("results").textContent = ""; show($("findMsg"), "", "");
 }
 $("tabNew").onclick = function () { openTab(false); };
 $("tabFind").onclick = function () { openTab(true); };
 
-/* ---------- form ---------- */
+/* ---------- form basics ---------- */
 document.querySelectorAll(".choice").forEach(function (box) {
   box.dataset.options.split(",").forEach(function (option) {
     var label = document.createElement("label");
@@ -250,32 +363,6 @@ document.querySelectorAll(".choice").forEach(function (box) {
     box.appendChild(label);
   });
 });
-
-function setPhoto(data) {
-  photoData = data; $("preview").textContent = data ? "" : "No photo";
-  if (data) { var img = new Image(); img.alt = "Employee photo"; img.src = data; $("preview").appendChild(img); }
-  $("removeBtn").hidden = !data;
-}
-function readPhoto(input) {
-  var file = input.files[0]; input.value = ""; if (!file) return;
-  var url = URL.createObjectURL(file), img = new Image();
-  img.onload = function () {
-    var scale = Math.min(1, 900 / Math.max(img.width, img.height));
-    var canvas = document.createElement("canvas");
-    canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-    var ctx = canvas.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    setPhoto(canvas.toDataURL("image/jpeg", 0.82)); show($("entryMsg"), "", ""); URL.revokeObjectURL(url);
-  };
-  img.onerror = function () { show($("entryMsg"), "bad", "This file could not be opened. Please choose a JPG or PNG photo."); URL.revokeObjectURL(url); };
-  img.src = url;
-}
-$("camBtn").onclick = function () { $("cam").click(); };
-$("fileBtn").onclick = function () { $("file").click(); };
-$("removeBtn").onclick = function () { setPhoto(""); };
-$("cam").onchange = function () { readPhoto(this); };
-$("file").onchange = function () { readPhoto(this); };
-
 function toggleNumbers() {
   [["accountNumber", "salaryMode", "Bank"], ["esiNumber", "esi", "Yes"], ["pfNumber", "pf", "Yes"]].forEach(function (x) {
     var on = !!document.querySelector('input[name="' + x[1] + '"][value="' + x[2] + '"]:checked');
@@ -283,24 +370,172 @@ function toggleNumbers() {
   });
 }
 $("entry").addEventListener("change", toggleNumbers);
-function clearForm() { $("entry").reset(); setPhoto(""); toggleNumbers(); document.querySelectorAll("input.err").forEach(function (i) { i.classList.remove("err"); }); }
-
 ["name", "careOf"].forEach(function (id) {
   $(id).addEventListener("blur", function () {
     this.value = this.value.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s.\/(-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
   });
 });
 $("punchCode").addEventListener("blur", function () { this.value = this.value.trim().toUpperCase(); });
-$("pan").addEventListener("blur", function () { this.value = this.value.trim().toUpperCase(); });
+$("pan").addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
+$("mobile").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
 
+/* ---------- photos ---------- */
+function resizeFile(file, max, q) {
+  return new Promise(function (ok, no) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var scale = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); ok({ data: c.toDataURL("image/jpeg", q), canvas: c });
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); no(new Error("open")); };
+    img.src = url;
+  });
+}
+function setPhoto(data) {
+  photoData = data; var pv = $("preview"); pv.textContent = data ? "" : "No photo"; pv.classList.toggle("has", !!data);
+  if (data) { var img = new Image(); img.alt = "Employee photo"; img.src = data; pv.appendChild(img); }
+  $("removeBtn").hidden = !data;
+}
+$("removeBtn").onclick = function () { setPhoto(""); };
+$("fileBtn").onclick = function () { $("file").click(); };
+$("file").onchange = function () {
+  var f = this.files[0]; this.value = ""; if (!f) return;
+  resizeFile(f, 900, 0.82).then(function (r) { setPhoto(r.data); show($("entryMsg"), "", ""); })
+    .catch(function () { show($("entryMsg"), "bad", "This file could not be opened. Please choose a JPG or PNG photo."); });
+};
+$("camFallback").onchange = $("file").onchange;
+
+/* ---------- face camera with a green circle ---------- */
+var cam = { stream: null, timer: 0, det: null, okCount: 0, ready: false, token: 0 };
+function getDetector() {
+  if (cam.det) return Promise.resolve(cam.det);
+  if ("FaceDetector" in window) {
+    try { var fd = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 }); cam.det = { name: "native", detect: function (v) { return fd.detect(v).then(function (f) { return f.map(function (x) { return x.boundingBox; }); }); } }; return Promise.resolve(cam.det); } catch (e) {}
+  }
+  var base = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+  return import(base + "/vision_bundle.mjs").then(function (m) {
+    return m.FilesetResolver.forVisionTasks(base + "/wasm").then(function (fs) {
+      return m.FaceDetector.createFromOptions(fs, { baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite" }, runningMode: "VIDEO" });
+    });
+  }).then(function (d) {
+    cam.det = { name: "mediapipe", detect: function (v) { var r = d.detectForVideo(v, performance.now()); return Promise.resolve((r.detections || []).map(function (x) { var b = x.boundingBox; return { x: b.originX, y: b.originY, width: b.width, height: b.height }; })); } };
+    return cam.det;
+  });
+}
+function camStop() {
+  cam.token++; clearInterval(cam.timer); cam.timer = 0;
+  if (cam.stream) { cam.stream.getTracks().forEach(function (t) { t.stop(); }); cam.stream = null; }
+  $("camVideo").srcObject = null; $("cam").hidden = true;
+}
+function camState(ok, tip, canShoot) {
+  $("camRing").classList.toggle("ok", !!ok); $("camShut").classList.toggle("ok", !!ok);
+  $("camShut").disabled = !canShoot; $("camTip").textContent = tip;
+}
+function faceInCircle(b, vw, vh) {
+  // the circle is the middle square of the picture; the face must sit inside it, not too small and not too big
+  var side = Math.min(vw, vh), cx = vw / 2, cy = vh / 2, r = side * 0.5 * 0.9;
+  var fx = b.x + b.width / 2, fy = b.y + b.height / 2;
+  var dx = fx - cx, dy = fy - cy;
+  return Math.sqrt(dx * dx + dy * dy) < r * 0.38 && b.width > r * 0.55 && b.width < r * 1.55;
+}
+$("camBtn").onclick = function () {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("camFallback").click(); return; }
+  var tk = ++cam.token;
+  $("cam").hidden = false; camState(false, "Starting camera...", false); $("camEng").textContent = "";
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (s) {
+    if (tk !== cam.token) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+    cam.stream = s; var v = $("camVideo"); v.srcObject = s; return v.play().catch(function () {});
+  }).then(function () {
+    if (tk !== cam.token) return;
+    camState(false, "Put your face inside the circle", false);
+    var checking = false, bad = 0;
+    var manual = function (why) { clearInterval(cam.timer); camState(false, why + " Align the face in the circle and tap the button.", true); $("camEng").textContent = "manual"; };
+    getDetector().then(function (det) {
+      if (tk !== cam.token) return;
+      $("camEng").textContent = "face check on"; cam.okCount = 0;
+      cam.timer = setInterval(function () {
+        var v = $("camVideo"); if (checking || !v.videoWidth) return; checking = true;
+        det.detect(v).then(function (faces) {
+          checking = false; if (tk !== cam.token) return;
+          var vw = v.videoWidth, vh = v.videoHeight;
+          if (!faces.length) { cam.okCount = 0; camState(false, "No face found. Look at the camera", false); return; }
+          if (faces.length > 1) { cam.okCount = 0; camState(false, "Only one person please", false); return; }
+          var ok = faceInCircle(faces[0], vw, vh);
+          cam.okCount = ok ? cam.okCount + 1 : 0;
+          if (cam.okCount >= 3) camState(true, "Face verified. Tap the green button", true);
+          else camState(false, ok ? "Hold still..." : "Move your face to the middle of the circle", false);
+        }).catch(function () { checking = false; if (++bad > 3) manual("Face check stopped."); });
+      }, 350);
+    }).catch(function () { if (tk === cam.token) manual("Face check is not available on this phone."); });
+  }).catch(function () {
+    camStop(); $("camFallback").click();   // camera not allowed here: use the phone's own camera screen instead
+  });
+};
+$("camClose").onclick = camStop;
+$("camShut").onclick = function () {
+  var v = $("camVideo"), vw = v.videoWidth, vh = v.videoHeight; if (!vw) return;
+  var side = Math.min(vw, vh), sx = (vw - side) / 2, sy = (vh - side) / 2, out = Math.min(720, side);
+  var c = document.createElement("canvas"); c.width = c.height = out; var x = c.getContext("2d");
+  x.translate(out, 0); x.scale(-1, 1);   // the preview is mirrored; the saved photo is not
+  x.drawImage(v, sx, sy, side, side, 0, 0, out, out);
+  setPhoto(c.toDataURL("image/jpeg", 0.85)); show($("entryMsg"), "", ""); camStop();
+};
+
+/* ---------- ID cards: type, scan or upload; number is read from the photo ---------- */
+var idTarget = "", ocrBusy = false;
+function idStatus(kind, cls, text) { var e = $(kind + "St"); e.className = "st " + cls; e.textContent = text; }
+function setIdPhoto(kind, data) {
+  idPhoto[kind] = data; var th = $(kind + "Th"); th.textContent = data ? "" : "No card photo"; th.classList.toggle("has", !!data);
+  if (data) { var im = new Image(); im.alt = kind + " card"; im.src = data; th.appendChild(im); }
+  document.querySelector('[data-rm="' + kind + '"]').hidden = !data;
+}
+document.querySelectorAll("[data-scan]").forEach(function (b) { b.onclick = function () { idTarget = b.dataset.scan; $("idScan").click(); }; });
+document.querySelectorAll("[data-up]").forEach(function (b) { b.onclick = function () { idTarget = b.dataset.up; $("idUp").click(); }; });
+document.querySelectorAll("[data-rm]").forEach(function (b) { b.onclick = function () { setIdPhoto(b.dataset.rm, ""); idStatus(b.dataset.rm, "", "Card photo removed."); }; });
+document.querySelectorAll(".idb .th").forEach(function (th) { th.onclick = function () { var im = th.querySelector("img"); if (im) openZoom(im.src); }; });
+function readOcr(canvas) {
+  var ready = window.Tesseract ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js");
+  return ready.then(function () { return window.Tesseract.recognize(canvas, "eng"); }).then(function (r) { return r.data.text || ""; });
+}
+function handleId(file) {
+  var kind = idTarget; if (!file || !kind) return;
+  if (ocrBusy) return idStatus(kind, "bad", "Please wait, another card is being read.");
+  idStatus(kind, "", "Opening photo...");
+  resizeFile(file, 1500, 0.8).then(function (r) {
+    setIdPhoto(kind, r.data); idStatus(kind, "", "Reading the number... (first time can take up to a minute)"); ocrBusy = true;
+    return readOcr(r.canvas).then(function (text) {
+      var res = kind === "pan" ? extractPan(text) : extractAadhaar(text);
+      if (!res) return idStatus(kind, "bad", "Could not read the number. Please type it. The card photo is saved.");
+      $(kind).value = res.value;
+      idStatus(kind, res.sure ? "ok" : "bad", res.sure ? "Number read from the card. Please check it." : "Number may be wrong. Please check it carefully.");
+    });
+  }).catch(function () {
+    idStatus(kind, "bad", "The number could not be read now (no internet or unclear photo). The card photo is saved. Please type the number.");
+  }).finally(function () { ocrBusy = false; });
+}
+$("idScan").onchange = function () { var f = this.files[0]; this.value = ""; handleId(f); };
+$("idUp").onchange = function () { var f = this.files[0]; this.value = ""; handleId(f); };
+
+/* ---------- save ---------- */
+function clearForm() {
+  $("entry").reset(); setPhoto(""); setIdPhoto("pan", ""); setIdPhoto("aadhaar", ""); toggleNumbers();
+  idStatus("pan", "", "Type the number, or scan / upload the card photo and the number is read for you.");
+  idStatus("aadhaar", "", "Type the number, or scan / upload the card photo and the number is read for you.");
+  document.querySelectorAll("input.err").forEach(function (i) { i.classList.remove("err"); });
+}
 function check(d) {
   var bad = function (id, m) { var e = $(id); if (e) { e.classList.add("err"); e.focus(); } return m; };
   document.querySelectorAll("input.err").forEach(function (i) { i.classList.remove("err"); });
   if (!d.punchCode) return bad("punchCode", "Punch Code is required.");
   if (!d.name) return bad("name", "Name is required.");
   if (!d.gender) return "Please select Gender.";
+  if (d.mobile && !/^[6-9]\d{9}$/.test(d.mobile)) return bad("mobile", "Mobile number must be 10 digits.");
+  if (d.dob && d.dob > new Date().toISOString().slice(0, 10)) return bad("dob", "Date of Birth cannot be in the future.");
   if (!d.department) return bad("department", "Department is required.");
   if (!d.joiningDate) return bad("joiningDate", "Joining Date is required.");
+  if (!d.dutyHours) return "Please select Duty Hours.";
   if (d.ctc && !/^\d+(\.\d{1,2})?$/.test(d.ctc)) return bad("ctc", "CTC must be a number.");
   if (d.basicSalary && !/^\d+(\.\d{1,2})?$/.test(d.basicSalary)) return bad("basicSalary", "Basic Salary must be a number.");
   if (!d.overtime) return "Please select Overtime.";
@@ -312,27 +547,21 @@ function check(d) {
   if (d.aadhaar && !/^\d{12}$/.test(d.aadhaar.replace(/[\s-]/g, ""))) return bad("aadhaar", "Aadhaar Number must be 12 digits.");
   return "";
 }
-
-// Enter / Down = next box, Up = previous box
-function stops() {
-  return Array.prototype.filter.call($("entry").querySelectorAll("input[type=text], input[type=date], .choice, #saveBtn"), function (el) { return el.offsetParent !== null; });
-}
+function stops() { return Array.prototype.filter.call($("entry").querySelectorAll("input[type=text], input[type=tel], input[type=date], .choice, #saveBtn"), function (el) { return el.offsetParent !== null; }); }
 function go(from, step) {
-  var list = stops(), next = list[list.indexOf(from.closest(".choice") || from) + step];
-  if (!next) return;
+  var list = stops(), next = list[list.indexOf(from.closest(".choice") || from) + step]; if (!next) return;
   if (next.classList.contains("choice")) next = next.querySelector("input:checked") || next.querySelector("input");
   next.focus();
 }
 $("entry").addEventListener("keydown", function (e) {
-  var el = e.target;
-  if (el.tagName !== "INPUT" && el.id !== "saveBtn") return;
+  var el = e.target; if (el.tagName !== "INPUT" && el.id !== "saveBtn") return;
   if (e.key === "ArrowDown") { e.preventDefault(); go(el, 1); }
   else if (e.key === "ArrowUp") { e.preventDefault(); go(el, -1); }
   else if (e.key === "Enter" && el.tagName === "INPUT") { e.preventDefault(); if (el.type === "radio") { el.checked = true; toggleNumbers(); } go(el, 1); }
 });
-
 $("entry").addEventListener("submit", function (e) {
   e.preventDefault();
+  if (ocrBusy) return show($("entryMsg"), "bad", "Please wait. A card is still being read.");
   var data = {};
   new FormData(this).forEach(function (v, k) { data[k] = String(v).trim(); });
   var error = check(data);
@@ -340,52 +569,136 @@ $("entry").addEventListener("submit", function (e) {
   var controls = this.querySelectorAll("input, button");
   controls.forEach(function (c) { c.disabled = true; });
   show($("entryMsg"), "wait", "Saving, please wait...");
-  send(auth({ act: "employee_add", data: data, photo: photoData })).then(function (res) {
-    if (!res.ok) {
-      if (res.expired || res.noaccess) return start();
-      return show($("entryMsg"), "bad", res.error || "Could not save. Please try again.");
-    }
-    clearForm();
-    show($("entryMsg"), "ok", res.message || "Saved successfully.");
+  send(auth({ act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar }), 120000).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); }
+    clearForm(); show($("entryMsg"), "ok", res.message || "Saved successfully.");
     try { $("entryMsg").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {}
   }).catch(function () {
     show($("entryMsg"), "bad", "No reply from the server. The entry may or may not be saved. Please search before trying again.");
   }).finally(function () { controls.forEach(function (c) { c.disabled = false; }); });
 });
 
-/* ---------- search and delete (owner) ---------- */
-function make(tag, text) { var el = document.createElement(tag); el.textContent = text || ""; return el; }
+/* ---------- search, profile, PDF, print, delete ---------- */
+function make(tag, text, cls) { var el = document.createElement(tag); if (text != null) el.textContent = text; if (cls) el.className = cls; return el; }
+function dmy(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : (s || ""); }
+function initials(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
+function openZoom(src) { $("zoomImg").src = src; $("zoom").hidden = false; }
+$("zoom").onclick = function () { $("zoom").hidden = true; };
+
+var photoCache = {};
+function fetchPhoto(id) {
+  if (!id) return Promise.resolve("");
+  if (photoCache[id]) return Promise.resolve(photoCache[id]);
+  return send(auth({ act: "employee_photo", id: id })).then(function (r) { if (r.ok) { photoCache[id] = r.data; return r.data; } return ""; }).catch(function () { return ""; });
+}
+var FIELDS = [["Date of Birth", "Date of Birth"], ["Mobile", "Mobile"], ["Care Of", "Care Of"], ["Gender", "Gender"], ["Contractor", "Contractor"], ["Department", "Department"],
+  ["Joining Date", "Joining Date"], ["Duty Hours", "Duty Hours"], ["CTC", "CTC"], ["Basic Salary", "Basic Salary"], ["Overtime", "Overtime"], ["Salary Mode", "Salary Mode"],
+  ["Account Number", "Account Number"], ["ESI", "ESI"], ["ESI Number", "ESI Number"], ["PF", "PF"], ["PF Number", "PF Number"], ["PAN", "PAN"], ["Aadhaar", "Aadhaar"], ["Added By", "Added By"], ["Saved On", "Saved On"]];
+function fieldValue(emp, k) { var v = emp[k] || ""; if (k === "Date of Birth" || k === "Joining Date") v = dmy(v); if (k === "Aadhaar" && v.length === 12) v = v.replace(/(\d{4})(\d{4})(\d{4})/, "$1 $2 $3"); return v; }
+
 function runSearch() {
   $("results").textContent = "";
   if (!$("q").value.trim()) return show($("findMsg"), "bad", "Type a name or Punch Code.");
   $("searchBtn").disabled = true; show($("findMsg"), "wait", "Searching...");
   send(auth({ act: "employee_search", q: $("q").value })).then(function (res) {
-    if (!res.ok) return show($("findMsg"), "bad", res.error || "Search failed.");
-    show($("findMsg"), "wait", res.message); res.results.forEach(addResult);
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("findMsg"), "bad", res.error || "Search failed."); }
+    show($("findMsg"), res.results.length ? "ok" : "wait", res.message); res.results.forEach(addRow);
   }).catch(function () { show($("findMsg"), "bad", "Could not connect. Please try again."); })
     .finally(function () { $("searchBtn").disabled = false; });
 }
 $("searchForm").addEventListener("submit", function (e) { e.preventDefault(); runSearch(); });
-function addResult(emp) {
-  var card = make("div"), list = make("dl"), button = make("button", "Delete");
-  card.className = "card res";
-  card.appendChild(make("h3", emp["Name"] + " (" + emp["Punch Code"] + ")"));
-  Object.keys(emp).forEach(function (k) {
-    if (!emp[k] || k === "Name" || k === "Punch Code") return;
-    var value = make("dd", emp[k]);
-    if (k === "Photo" && /^https:/.test(emp[k])) { var link = make("a", "Open photo"); link.href = emp[k]; link.target = "_blank"; link.rel = "noopener"; value = make("dd"); value.appendChild(link); }
-    list.appendChild(make("dt", k)); list.appendChild(value);
+
+function addRow(emp) {
+  var row = make("div", null, "srow"), av = make("div", initials(emp["Name"]), "av"), mid = make("div"), nm = make("div", emp["Name"], "nm");
+  var sb = make("div", emp["Punch Code"] + (emp["Department"] ? "  ·  " + emp["Department"] : ""), "sb");
+  mid.appendChild(nm); mid.appendChild(sb);
+  if (emp["Duty Hours"]) mid.appendChild(make("span", emp["Duty Hours"], "chip g"));
+  row.appendChild(av); row.appendChild(mid); row.appendChild(make("div", "›", "sb")); row.lastChild.style.marginLeft = "auto"; row.lastChild.style.fontSize = "22px";
+  row.onclick = function () { row.replaceWith(profile(emp)); };
+  $("results").appendChild(row);
+}
+function profile(emp) {
+  var box = make("div", null, "pf"), head = make("div", null, "ph"), big = make("div", initials(emp["Name"]), "big"), info = make("div");
+  info.appendChild(make("h3", emp["Name"])); info.appendChild(make("div", "Punch Code  " + emp["Punch Code"], "pc"));
+  head.appendChild(big); head.appendChild(info); box.appendChild(head);
+  var body = make("div", null, "bd"), dl = make("dl");
+  FIELDS.forEach(function (f) { var v = fieldValue(emp, f[0]); if (!v) return; var d = make("div"); d.appendChild(make("dt", f[1])); d.appendChild(make("dd", v)); dl.appendChild(d); });
+  body.appendChild(dl);
+  var docsBox = make("div"); body.appendChild(docsBox); box.appendChild(body);
+  var imgs = { face: "", pan: "", aadhaar: "" };
+  var loaded = Promise.all([fetchPhoto(emp["PhotoId"]), fetchPhoto(emp["PanPhotoId"]), fetchPhoto(emp["AadhaarPhotoId"])]).then(function (r) {
+    imgs.face = r[0]; imgs.pan = r[1]; imgs.aadhaar = r[2];
+    if (imgs.face) { big.textContent = ""; var im = new Image(); im.src = imgs.face; big.appendChild(im); big.style.cursor = "zoom-in"; big.onclick = function () { openZoom(imgs.face); }; }
+    if (imgs.pan || imgs.aadhaar) {
+      docsBox.appendChild(make("h4", "ID card photos")); var g = make("div", null, "docs");
+      [["PAN card", imgs.pan], ["Aadhaar card", imgs.aadhaar]].forEach(function (p) { if (!p[1]) return; var fg = make("figure"), im = new Image(); im.src = p[1]; im.alt = p[0]; fg.appendChild(im); fg.appendChild(make("figcaption", p[0])); fg.onclick = function () { openZoom(p[1]); }; g.appendChild(fg); });
+      docsBox.appendChild(g);
+    }
   });
-  button.type = "button"; button.className = "btn danger";
-  button.onclick = function () {
-    if (!confirm("Delete " + emp["Name"] + " (" + emp["Punch Code"] + ")?")) return;
-    button.disabled = true;
+  var act = make("div", null, "act");
+  var bPdf = make("button", "Save PDF", "btn gold"), bPr = make("button", "Print", "btn"), bDel = make("button", "Delete", "btn danger"), bBack = make("button", "Close", "btn");
+  [bPdf, bPr, bDel, bBack].forEach(function (b) { b.type = "button"; act.appendChild(b); });
+  box.appendChild(act);
+  bBack.onclick = function () { runSearchQuiet(); };
+  bPdf.onclick = function () { bPdf.disabled = true; loaded.then(function () { return makePdf(emp, imgs); }).catch(function () { show($("findMsg"), "bad", "The PDF could not be made. Please check your internet and try again."); }).finally(function () { bPdf.disabled = false; }); };
+  bPr.onclick = function () { bPr.disabled = true; loaded.then(function () { printProfile(emp, imgs); }).finally(function () { bPr.disabled = false; }); };
+  bDel.onclick = function () {
+    if (!confirm("Delete " + emp["Name"] + " (" + emp["Punch Code"] + ")? A copy is kept in the Deleted tab of the sheet.")) return;
+    bDel.disabled = true;
     send(auth({ act: "employee_delete", punch: emp["Punch Code"] })).then(function (res) {
       show($("findMsg"), res.ok ? "ok" : "bad", res.message || res.error);
-      if (res.ok) card.remove(); else button.disabled = false;
-    }).catch(function () { button.disabled = false; show($("findMsg"), "bad", "No reply from the server. Search again to check."); });
+      if (res.ok) box.remove(); else bDel.disabled = false;
+    }).catch(function () { bDel.disabled = false; show($("findMsg"), "bad", "No reply from the server. Search again to check."); });
   };
-  card.appendChild(list); card.appendChild(button); $("results").appendChild(card);
+  return box;
+}
+function runSearchQuiet() { if ($("q").value.trim()) runSearch(); }
+
+/* PDF (jsPDF) */
+function makePdf(emp, imgs) {
+  var ready = window.jspdf ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  return ready.then(function () {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 14;
+    doc.setFillColor(11, 42, 91); doc.rect(0, 0, W, 34, "F"); doc.setFillColor(232, 163, 23); doc.rect(0, 34, W, 1.6, "F");
+    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.text("SATMOLA", M, 16);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.text("Employee Profile", M, 24);
+    doc.setFontSize(9); doc.text("Printed " + new Date().toLocaleDateString("en-GB"), M, 30);
+    if (imgs.face) { try { doc.addImage(imgs.face, "JPEG", W - M - 34, 44, 34, 34); doc.setDrawColor(232, 163, 23); doc.setLineWidth(0.8); doc.rect(W - M - 34, 44, 34, 34); } catch (e) {} }
+    doc.setTextColor(11, 42, 91); doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text(String(emp["Name"]), M, 52);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(90, 100, 125); doc.text("Punch Code: " + emp["Punch Code"], M, 59);
+    var y = 88, col = 0, rows = [];
+    FIELDS.forEach(function (f) { var v = fieldValue(emp, f[0]); if (v) rows.push([f[1], v]); });
+    doc.setFontSize(10);
+    rows.forEach(function (r, i) {
+      var x = M + (i % 2) * 92; if (i % 2 === 0 && i > 0) y += 12;
+      if (y > 270) { doc.addPage(); y = 20; }
+      doc.setTextColor(120, 130, 150); doc.setFont("helvetica", "normal"); doc.text(r[0].toUpperCase(), x, y);
+      doc.setTextColor(20, 32, 58); doc.setFont("helvetica", "bold"); doc.text(doc.splitTextToSize(String(r[1]), 84)[0], x, y + 5);
+      doc.setDrawColor(225, 230, 240); doc.setLineWidth(0.2); doc.line(x, y + 8, x + 86, y + 8);
+    });
+    var cards = [["PAN card", imgs.pan], ["Aadhaar card", imgs.aadhaar]].filter(function (c) { return c[1]; });
+    if (cards.length) {
+      doc.addPage(); doc.setFillColor(11, 42, 91); doc.rect(0, 0, W, 16, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
+      doc.text("ID card photos  -  " + emp["Name"] + " (" + emp["Punch Code"] + ")", M, 10.5);
+      var cy = 26;
+      cards.forEach(function (c) {
+        doc.setTextColor(11, 42, 91); doc.setFontSize(11); doc.text(c[0], M, cy);
+        var p = doc.getImageProperties(c[1]), w = 120, h = w * p.height / p.width; if (h > 115) { h = 115; w = h * p.width / p.height; }
+        doc.addImage(c[1], "JPEG", M, cy + 3, w, h); cy += h + 16;
+      });
+    }
+    doc.save("Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + ".pdf");
+  });
+}
+/* Print (same details, opens the phone / computer print screen) */
+function printProfile(emp, imgs) {
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var rows = FIELDS.map(function (f) { var v = fieldValue(emp, f[0]); return v ? "<div class=r><span>" + esc(f[1]) + "</span><b>" + esc(v) + "</b></div>" : ""; }).join("");
+  var cards = [["PAN card", imgs.pan], ["Aadhaar card", imgs.aadhaar]].filter(function (c) { return c[1]; }).map(function (c) { return "<figure><img src='" + c[1] + "'><figcaption>" + c[0] + "</figcaption></figure>"; }).join("");
+  var html = "<!doctype html><html><head><meta charset=utf-8><title>Employee " + esc(emp["Punch Code"]) + "</title><style>@page{size:A4;margin:12mm}body{font:14px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:16px 18px;border-bottom:4px solid #E8A317}.h h1{margin:0;font-size:22px}.h p{margin:2px 0 0;font-size:12px;opacity:.85}.top{display:flex;gap:18px;align-items:center;margin:18px 0}.top img{width:120px;height:120px;object-fit:cover;border:3px solid #E8A317;border-radius:8px}.top h2{margin:0;font-size:22px;color:#0B2A5B}.top p{margin:4px 0 0;color:#64708A}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #E1E6F0}.r span{color:#64708A}.r b{text-align:right}h3{margin:22px 0 8px;color:#0B2A5B;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.c{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0;width:46%;border:1px solid #DCE3EF;border-radius:8px;overflow:hidden;break-inside:avoid}figure img{width:100%;display:block}figcaption{padding:6px 10px;font-size:12px;font-weight:700;color:#64708A}</style></head><body><div class=h><h1>SATMOLA</h1><p>Employee Profile  -  Printed " + new Date().toLocaleDateString("en-GB") + "</p></div><div class=top>" + (imgs.face ? "<img src='" + imgs.face + "'>" : "") + "<div><h2>" + esc(emp["Name"]) + "</h2><p>Punch Code: " + esc(emp["Punch Code"]) + "</p></div></div><div class=g>" + rows + "</div>" + (cards ? "<h3>ID card photos</h3><div class=c>" + cards + "</div>" : "") + "</body></html>";
+  var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f); var d = f.contentWindow.document; d.open(); d.write(html); d.close();
+  setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); } setTimeout(function () { f.remove(); }, 4000); }, 500);
 }
 
 start();
