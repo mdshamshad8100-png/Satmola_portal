@@ -101,6 +101,27 @@ input.err{border-color:var(--red);background:#FFF7F8}
 .gate h2{margin:0 0 6px;color:var(--navy)}.gate p{color:var(--mu);margin:0 0 16px}
 .framed main{padding-bottom:100px}
 .note{font-size:13px;color:var(--mu)}
+/* polish */
+.hd{padding-bottom:70px}
+.hd .hello{position:relative;z-index:1;max-width:900px;margin:16px auto 0;font-size:13px;color:#C9D6EE;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hd .hello b{color:#fff;font-weight:700}
+.card{border-left:4px solid var(--gold);border-radius:16px;box-shadow:0 10px 28px rgba(11,42,91,.07)}
+.card.gate,#find .card,.pf{border-left-width:1px}
+body{background:radial-gradient(1200px 500px at 50% -100px,#DCE6F8 0,var(--bg) 70%) no-repeat,var(--bg)}
+input[type=text],input[type=date],input[type=tel]{height:52px;border-radius:13px}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,163,23,.2)}
+.choice input:checked+span{background:linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:0 8px 16px rgba(11,42,91,.28)}
+.sh i{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 6px 14px rgba(11,42,91,.22)}
+.sh h2{font-size:17px;letter-spacing:.2px}
+.prog{position:sticky;top:0;z-index:5;margin:0 0 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 8px 20px rgba(11,42,91,.08)}
+.prog .t{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--mu);margin-bottom:6px}
+.prog .t b{color:var(--navy)}
+.prog .b{height:7px;border-radius:7px;background:#E5EBF6;overflow:hidden}
+.prog .b i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--gold),#F59E0B);transition:width .35s ease}
+.prog.done .b i{background:linear-gradient(90deg,#22C55E,#16A34A)}
+.btn.main{height:58px;font-size:17px;letter-spacing:.2px;border-radius:14px}
+.btn.main:not(:disabled):hover{box-shadow:0 16px 30px rgba(11,42,91,.34)}
+.srow{border-left:4px solid var(--gold)}
 /* camera */
 #cam{position:fixed;inset:0;z-index:2147482500;background:#050F20;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
@@ -160,7 +181,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
   <img class="lg" src="data:image/webp;base64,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" alt="">
   <div><h1>Employee Entry</h1><p>Satmola HR</p></div>
   <div class="who" id="who" hidden></div>
-</div></header>
+</div><div class="hello"><span id="hi">Welcome</span><span id="today"></span></div></header>
 
 <main>
   <section class="card gate" id="gate">
@@ -185,6 +206,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
   </div>
 
   <form id="entry" hidden novalidate autocomplete="off">
+    <div class="prog" id="prog"><div class="t"><span>Required details</span><b id="progTxt">0 of 8</b></div><div class="b"><i id="progBar"></i></div></div>
     <section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></i><h2>Photo</h2></div>
       <div class="photo">
@@ -238,7 +260,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     </section>
 
     <section class="card">
-      <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 9h6M13 13h4M5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></i><h2>ID details</h2></div>
+      <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 9h6M13 13h4M5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></i><h2>ID details</h2><span class="chip g" style="margin:0 0 0 auto">PAN or Aadhaar required</span></div>
       <div class="grid">
         <div class="idb" data-kind="pan">
           <label for="pan">PAN Number</label>
@@ -331,12 +353,17 @@ function gate(title, text, btn) {
 }
 $("gateBtn").onclick = function () { try { if (window.parent !== window) { window.parent.location.href = "index.html"; return; } } catch (e) {} window.location.href = "index.html"; };
 
+function hello(name) {
+  var h = new Date().getHours(), g = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
+  $("hi").innerHTML = g + (name ? ", <b></b>" : ""); if (name) $("hi").querySelector("b").textContent = name;
+  $("today").textContent = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
 function start() {
   session.key = ls("satmola_owner"); session.token = ls("satmola_token");
   if (!session.key && !session.token) return gate("Please sign in", "Open Satmola All and sign in with your ID and password.", true);
   send(auth({ act: "employee_access" })).then(function (r) {
     if (r.ok) {
-      session.owner = !!r.owner; $("gate").hidden = true; $("tabs").hidden = false;
+      session.owner = !!r.owner; $("gate").hidden = true; $("tabs").hidden = false; hello(r.owner ? "Owner" : (r.name || ""));
       $("who").hidden = false; $("who").innerHTML = r.owner ? "<b>Owner</b>" : "Signed in as <b></b>";
       if (!r.owner) $("who").querySelector("b").textContent = r.name || "";
       openTab(false); return;
@@ -370,11 +397,21 @@ function toggleNumbers() {
   });
 }
 $("entry").addEventListener("change", toggleNumbers);
+function updateProgress() {
+  var f = $("entry"), has = function (n) { return !!document.querySelector('input[name="' + n + '"]:checked'); };
+  var done = [!!$("punchCode").value.trim(), !!$("name").value.trim(), has("gender"), !!$("department").value.trim(), !!$("joiningDate").value, has("dutyHours"),
+    has("overtime") && has("salaryMode") && has("esi") && has("pf"), !!($("pan").value.trim() || $("aadhaar").value.trim()), true].slice(0, 8);
+  var n = done.filter(Boolean).length, total = 8;
+  $("progTxt").textContent = n + " of " + total; $("progBar").style.width = Math.round(n / total * 100) + "%";
+  $("prog").classList.toggle("done", n === total);
+}
+$("entry").addEventListener("input", updateProgress); $("entry").addEventListener("change", updateProgress);
 ["name", "careOf"].forEach(function (id) {
   $(id).addEventListener("blur", function () {
     this.value = this.value.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s.\/(-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
   });
 });
+document.addEventListener("input", function (e) { if (e.target.classList && e.target.classList.contains("err")) e.target.classList.remove("err"); if (e.target.id === "pan" || e.target.id === "aadhaar") { $("pan").classList.remove("err"); $("aadhaar").classList.remove("err"); } });
 $("punchCode").addEventListener("blur", function () { this.value = this.value.trim().toUpperCase(); });
 $("pan").addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
 $("mobile").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
@@ -520,7 +557,7 @@ $("idUp").onchange = function () { var f = this.files[0]; this.value = ""; handl
 
 /* ---------- save ---------- */
 function clearForm() {
-  $("entry").reset(); setPhoto(""); setIdPhoto("pan", ""); setIdPhoto("aadhaar", ""); toggleNumbers();
+  $("entry").reset(); setTimeout(updateProgress, 0); setPhoto(""); setIdPhoto("pan", ""); setIdPhoto("aadhaar", ""); toggleNumbers();
   idStatus("pan", "", "Type the number, or scan / upload the card photo and the number is read for you.");
   idStatus("aadhaar", "", "Type the number, or scan / upload the card photo and the number is read for you.");
   document.querySelectorAll("input.err").forEach(function (i) { i.classList.remove("err"); });
@@ -543,6 +580,7 @@ function check(d) {
   if (!d.esi) return "Please select ESI.";
   if (!d.pf) return "Please select PF.";
   if (d.accountNumber && !/^\d{6,20}$/.test(d.accountNumber.replace(/[\s-]/g, ""))) return bad("accountNumber", "Account Number must be 6 to 20 digits.");
+  if (!d.pan && !d.aadhaar) { $("pan").classList.add("err"); $("aadhaar").classList.add("err"); $("pan").focus(); return "Enter the PAN number or the Aadhaar number. One of them is required."; }
   if (d.pan && !/^[A-Z]{5}\d{4}[A-Z]$/i.test(d.pan)) return bad("pan", "PAN Number is not valid.");
   if (d.aadhaar && !/^\d{12}$/.test(d.aadhaar.replace(/[\s-]/g, ""))) return bad("aadhaar", "Aadhaar Number must be 12 digits.");
   return "";
@@ -570,7 +608,7 @@ $("entry").addEventListener("submit", function (e) {
   controls.forEach(function (c) { c.disabled = true; });
   show($("entryMsg"), "wait", "Saving, please wait...");
   send(auth({ act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar }), 120000).then(function (res) {
-    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); }
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); if (/already exists/i.test(res.error || "")) { $("punchCode").classList.add("err"); $("punchCode").focus(); } return; }
     clearForm(); show($("entryMsg"), "ok", res.message || "Saved successfully.");
     try { $("entryMsg").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {}
   }).catch(function () {
