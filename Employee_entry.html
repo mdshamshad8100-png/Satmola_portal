@@ -167,6 +167,89 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,163,23,.2)}
 @keyframes seBar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 }
 @media(prefers-reduced-motion:reduce){#spEmp .tx,#spEmp .sb{opacity:1}}
+
+/* ===== v2 layout: dashboard ===== */
+main{max-width:1400px}
+.hd .in,.hd .hello{max-width:1400px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 16px}
+.st{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:18px;padding:15px;box-shadow:0 10px 26px rgba(11,42,91,.07);display:flex;align-items:center;gap:13px;position:relative;overflow:hidden}
+.st .i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c);flex:none}
+.st .i svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st b{font-size:26px;display:block;line-height:1.1;color:var(--text)}.st span{font-size:12.5px;color:var(--mu)}
+.st em{position:absolute;right:12px;top:10px;font-style:normal;font-size:11px;font-weight:700;color:var(--mu)}
+.cols{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:16px;align-items:start}
+.bot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:2px}
+.sec{display:block}
+.card.pad0{padding:0}
+.editbar{display:flex;align-items:center;gap:12px;justify-content:space-between;background:#FFF8E6;border-color:#F3D9A0;border-left-color:var(--gold)}
+.editbar b{display:block;color:#7A4F00}.editbar small{color:#8A6A20;font-size:12px}
+.tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.tools .s{flex:1;min-width:190px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:13px;padding:0 12px;height:48px;background:#FAFBFE}
+.tools .s svg{width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;flex:none}
+.tools .s input{border:0;outline:0;flex:1;min-width:0;background:none;height:44px;padding:0;box-shadow:none;font:inherit}
+.tools select{height:48px;border:1.5px solid var(--line);border-radius:13px;padding:0 12px;background:#FAFBFE;font:inherit;max-width:200px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;background:#F0F4FB;color:#33415C;font-size:12px;padding:11px 10px;font-weight:700;white-space:nowrap}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:9px 10px;border-bottom:1px solid #EAEFF7;white-space:nowrap}
+tr.rw:hover td{background:#F8FAFE}
+.who2{display:flex;align-items:center;gap:10px;cursor:pointer}.who2 b{display:block;color:var(--navy)}.who2 small{color:var(--mu);font-size:11.5px}
+.av.sm{width:38px;height:38px;font-size:13px}
+.ab{display:flex;gap:6px}.ab button{width:34px;height:34px;border-radius:10px;border:0;display:grid;place-items:center;cursor:pointer}
+.ab svg{width:16px;height:16px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab .v{background:#E3EDFF}.ab .v svg{stroke:#2F6BFF}.ab .e{background:#FFF1D6}.ab .e svg{stroke:#C27A00}.ab .d{background:#FDE3E3}.ab .d svg{stroke:#DC2626}
+.lc{display:none}
+.pg{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--mu);flex-wrap:wrap;gap:8px}
+.pg div{display:flex;gap:6px;flex-wrap:wrap}.pg button{min-width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--text);cursor:pointer}
+.pg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{text-align:center;color:var(--mu);padding:26px 8px}
+.qa button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:#F5F8FE;border-radius:14px;padding:13px;font-weight:700;font-size:14px;margin-bottom:10px;cursor:pointer;color:var(--text);transition:transform .12s,box-shadow .2s}
+.qa button:hover{box-shadow:0 8px 18px rgba(11,42,91,.1)}.qa button:active{transform:scale(.98)}
+.qa svg{width:22px;height:22px;stroke:var(--navy2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.qa small{display:block;font-weight:500;color:var(--mu);font-size:12px}
+.donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.donut .r{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;flex:none;background:#E5EBF6}
+.donut .r div{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:22px;line-height:1.1}
+.donut .r small{display:block;font-size:11px;color:var(--mu);font-weight:600}
+.lg3 div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0}.lg3 i{width:10px;height:10px;border-radius:50%;flex:none}.lg3 b{margin-left:auto;padding-left:14px}
+.dp{margin-top:14px}.dp div.l{display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px}.dp .b{height:7px;border-radius:7px;background:#E9EEF8;overflow:hidden;margin-top:4px}.dp .b i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--navy2),#2F6BFF)}
+.ac{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #EAEFF7}.ac:last-child{border:0}
+.ac .d{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ac .d svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ac b{display:block;font-size:13px}.ac small{font-size:11.5px;color:var(--mu)}
+.mdl{position:fixed;inset:0;z-index:2147482000;background:rgba(5,15,32,.6);overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.mdl>div{width:100%;max-width:760px;margin:20px 0}
+.mdl .card{margin:0}
+.mdl .pf{margin:0}
+.bulk h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.bulk ol{margin:8px 0 14px;padding-left:20px;color:#33415C;font-size:14px}.bulk li{margin:5px 0}
+.bulk .bt2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.bulk .bt2 .btn{flex:1;min-width:150px}
+.bulk ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--bad)}
+.idg{grid-template-columns:1fr!important}
+.cols{margin-bottom:16px}
+.bar2{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#0B2A5B;color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:2147482400;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}.bot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stats{grid-template-columns:1fr 1fr}}
+.cols>*,.bot>*{min-width:0}
+@media(max-width:760px){
+ main{padding:0 12px 110px}
+ .stats{gap:10px}.st{padding:12px;gap:10px}.st .i{width:40px;height:40px}.st b{font-size:21px}.st em{display:none}
+ .bot{grid-template-columns:minmax(0,1fr)}
+ .tools .s{min-width:0;flex-basis:100%}.tools select{flex:1;max-width:none}
+ .tw{display:none}.lc{display:block}
+ .ec{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #EAEFF7}
+ .ec .m{flex:1;min-width:0}.ec .m b{display:block;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ec .m small{color:var(--mu);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .sec{display:none}.sec.on{display:block}
+ .bar2{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 34px rgba(11,42,91,.22);padding:8px}
+ .bar2 button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mu);padding:8px 0;border-radius:16px;cursor:pointer}
+ .bar2 button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .bar2 button.on{color:var(--navy);background:rgba(11,42,91,.08)}
+ .hd .hello{font-size:12px}
+}
+@media print{.hd,.bar2,.toast{display:none}}
 </style>
 <script>
 try{ if(window.parent===window&&sessionStorage.getItem("spShown_emp")) document.documentElement.className+=" sp-skip"; else sessionStorage.setItem("spShown_emp","1"); }catch(x){}
@@ -190,22 +273,12 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     <p id="gateText">Please wait a moment.</p>
     <button class="btn gold" id="gateBtn" type="button" hidden>Open Satmola All</button>
   </section>
-
-  <nav class="tabs" id="tabs" hidden>
-    <button type="button" class="on" id="tabNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New entry</button>
-    <button type="button" id="tabFind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
-  </nav>
-
-  <div id="find" hidden>
-    <form id="searchForm" class="card" novalidate>
-      <label for="q">Name or Punch Code</label>
-      <div class="row"><input type="text" id="q" autocomplete="off" autocapitalize="none" placeholder="Type and search"><button class="btn gold" id="searchBtn">Search</button></div>
-    </form>
-    <div id="findMsg" role="status"></div>
-    <div id="results"></div>
-  </div>
-
-  <form id="entry" hidden novalidate autocomplete="off">
+  <div id="app" hidden>
+    <section class="stats" id="stats"><div class="st" style="--c:#2F6BFF"><div class="i"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5"/></svg></div><div><b id="sT">-</b><span>Total Employees</span></div><em id="sTe"></em></div><div class="st" style="--c:#7C3AED"><div class="i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b id="sJ">-</b><span>Joining This Month</span></div><em id="sJe"></em></div><div class="st" style="--c:#16A34A"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V5z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b id="sE">-</b><span>ESI Covered</span></div><em id="sEe"></em></div><div class="st" style="--c:#F59E0B"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b id="sP">-</b><span>PF Covered</span></div><em id="sPe"></em></div></section>
+    <div class="cols">
+      <div class="sec on" id="secAdd">
+        <div class="card editbar" id="editBar" hidden><div><b id="editTitle">Edit employee</b><small>The Punch Code cannot be changed. Photos stay as they are unless you take a new one.</small></div><button type="button" class="btn sm" id="editCancel">Cancel</button></div>
+        <form id="entry" novalidate autocomplete="off">
     <div class="prog" id="prog"><div class="t"><span>Required details</span><b id="progTxt">0 of 8</b></div><div class="b"><i id="progBar"></i></div></div>
     <section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></i><h2>Photo</h2></div>
@@ -225,7 +298,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     <section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></i><h2>Personal details</h2></div>
       <div class="grid">
-        <div><label for="punchCode" class="req">Punch Code</label><input type="text" id="punchCode" name="punchCode" maxlength="30" autocapitalize="characters"></div>
+        <div><label for="punchCode" class="req">Punch Code</label><input type="text" id="punchCode" name="punchCode" maxlength="30" autocapitalize="characters" placeholder="Type N/A if none"></div>
         <div><label for="name" class="req">Name</label><input type="text" id="name" name="name" maxlength="100"></div>
         <div><label for="careOf">Care Of</label><input type="text" id="careOf" name="careOf" maxlength="100"></div>
         <div><span class="lb req">Gender</span><div class="choice" data-name="gender" data-options="Male,Female,Other"></div></div>
@@ -238,7 +311,9 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
       <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></i><h2>Job details</h2></div>
       <div class="grid">
         <div><label for="contractor">Contractor</label><input type="text" id="contractor" name="contractor" maxlength="100"></div>
-        <div><label for="department" class="req">Department</label><input type="text" id="department" name="department" maxlength="100"></div>
+        <div><label for="department" class="req">Department</label><input type="text" id="department" name="department" maxlength="100" list="depList"></div>
+        <div><label for="designation">Designation</label><input type="text" id="designation" name="designation" maxlength="60"></div>
+        <div><label for="branch">Branch / Location</label><input type="text" id="branch" name="branch" maxlength="60"></div>
         <div><label for="joiningDate" class="req">Joining Date</label><input type="date" id="joiningDate" name="joiningDate"></div>
         <div><span class="lb req">Duty Hours</span><div class="choice" data-name="dutyHours" data-options="General,10 hr,12 hr"></div></div>
       </div>
@@ -261,7 +336,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 
     <section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M13 9h6M13 13h4M5 16c.6-1.3 1.7-2 3-2s2.4.7 3 2"/></svg></i><h2>ID details</h2><span class="chip g" style="margin:0 0 0 auto">PAN or Aadhaar required</span></div>
-      <div class="grid">
+      <div class="grid idg">
         <div class="idb" data-kind="pan">
           <label for="pan">PAN Number</label>
           <div class="top"><div class="th" id="panTh">No card photo</div><input type="text" id="pan" name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F"></div>
@@ -280,9 +355,41 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     </section>
 
     <div id="entryMsg" role="status"></div>
-    <button class="btn main" id="saveBtn">Save Employee <span>&rarr;</span></button>
+    <button class="btn main" id="saveBtn"><b id="saveTxt">Save Employee</b> <span>&rarr;</span></button>
   </form>
+      </div>
+      <div class="sec" id="secList">
+      <section class="card" id="listCard">
+        <div class="sh"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/></svg></i><h2>Employee List</h2><span class="chip g" id="cnt" style="margin-left:auto"></span></div>
+        <div class="tools"><label class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="lq" autocomplete="off" placeholder="Search name, code, mobile or department"></label><select id="ldep"><option value="">All Departments</option></select><button type="button" class="btn sm" id="lref" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button></div>
+        <div id="lmsg" role="status"></div>
+        <div class="tw"><table><thead><tr><th>#</th><th>Employee</th><th>Department</th><th>Designation</th><th>Duty</th><th>Mobile</th><th>Actions</th></tr></thead><tbody id="ltb"></tbody></table></div>
+        <div class="lc" id="lcards"></div>
+        <div class="pg"><span id="pgt"></span><div id="pgb"></div></div>
+      </section>
+      </div>
+    </div>
+    <div class="bot">
+    <section class="card sec" id="secQa"><div class="sh"><i><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></i><h2>Quick Actions</h2></div><div class="qa">
+      <button type="button" id="qaBulk"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Bulk Upload (Excel)<small>Add many employees from a sheet</small></span></button>
+      <button type="button" id="qaRep"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 4-4"/></svg><span>Download Report (Excel)<small>All employees with every detail</small></span></button>
+      <button type="button" id="qaPrint"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg><span>Print Employee List<small>Prints what the list shows now</small></span></button></div></section>
+    <section class="card sec" id="secStat"><div class="sh"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><h2>Employee Statistics</h2></div>
+      <div class="donut"><div class="r" id="ring"><div><span id="ringTxt">0<small>Employees</small></span></div></div><div class="lg3" id="lg3"></div></div><div class="dp" id="dp"></div></section>
+    <section class="card sec" id="secAct"><div class="sh"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><h2>Recent Activity</h2></div><div id="ra"><div class="empty">No activity yet</div></div></section>
+  </div>
+  </div>
 </main>
+<datalist id="depList"></datalist>
+<nav class="bar2" id="bar2" hidden>
+  <button type="button" class="on" data-g="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
+  <button type="button" data-g="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+  <button type="button" data-g="more"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>More</button>
+</nav>
+<div class="mdl" id="pfModal" hidden><div id="pfBox"></div></div>
+<div class="mdl" id="bulkModal" hidden><div><section class="card bulk" id="bulkBox"></section></div></div>
+<div class="toast" id="toast"></div>
+
 
 <!-- face camera -->
 <div id="cam" hidden>
@@ -348,10 +455,11 @@ function extractPan(text) {
 
 /* ---------- access ---------- */
 function gate(title, text, btn) {
-  $("gate").hidden = false; $("tabs").hidden = true; $("entry").hidden = true; $("find").hidden = true; $("who").hidden = true;
+  $("gate").hidden = false; $("app").hidden = true; $("bar2").hidden = true; $("who").hidden = true;
   $("gateTitle").textContent = title; $("gateText").textContent = text; $("gateBtn").hidden = !btn;
 }
 $("gateBtn").onclick = function () { try { if (window.parent !== window) { window.parent.location.href = "index.html"; return; } } catch (e) {} window.location.href = "index.html"; };
+function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("on"); }, 3200); }
 
 function hello(name) {
   var h = new Date().getHours(), g = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
@@ -361,12 +469,17 @@ function hello(name) {
 function start() {
   session.key = ls("satmola_owner"); session.token = ls("satmola_token");
   if (!session.key && !session.token) return gate("Please sign in", "Open Satmola All and sign in with your ID and password.", true);
+  var cached = null; try { cached = JSON.parse(sessionStorage.getItem("emp_list_v2") || "null"); } catch (e) {}
+  var listReq = send(auth({ act: "employee_list" }), 90000).catch(function () { return null; });   // asked at the same time as the access check, so the list is ready sooner
   send(auth({ act: "employee_access" })).then(function (r) {
     if (r.ok) {
-      session.owner = !!r.owner; $("gate").hidden = true; $("tabs").hidden = false; hello(r.owner ? "Owner" : (r.name || ""));
+      session.owner = !!r.owner; $("gate").hidden = true; $("app").hidden = false; $("bar2").hidden = false; hello(r.owner ? "Owner" : (r.name || ""));
       $("who").hidden = false; $("who").innerHTML = r.owner ? "<b>Owner</b>" : "Signed in as <b></b>";
       if (!r.owner) $("who").querySelector("b").textContent = r.name || "";
-      openTab(false); return;
+      if (cached && cached.ok) paint(cached, true);
+      else show($("lmsg"), "wait", "Loading employees...");
+      listReq.then(function (res) { if (res && res.ok) paint(res); else if (!cached) show($("lmsg"), "bad", (res && res.error) || "Could not load the list. Tap refresh."); });
+      return;
     }
     if (r.noaccess) return gate("No access", "The owner has not given you the Employee Entry app. Please ask the owner.", true);
     if (r.expired || r.denied) return gate("Please sign in again", "Your sign-in has expired. Open Satmola All and sign in again.", true);
@@ -374,13 +487,15 @@ function start() {
   }).catch(function () { gate("No connection", "Check your internet and open this page again.", false); });
 }
 
-function openTab(find) {
-  var ready = !$("tabs").hidden;
-  $("entry").hidden = !ready || find; $("find").hidden = !ready || !find;
-  $("tabNew").classList.toggle("on", !find); $("tabFind").classList.toggle("on", find);
+/* phone: bottom tabs show one group at a time; computer shows everything */
+var GROUPS = { add: ["secAdd"], list: ["secList"], more: ["secQa", "secStat", "secAct"] };
+function showGroup(g) {
+  document.querySelectorAll(".sec").forEach(function (x) { x.classList.remove("on"); });
+  GROUPS[g].forEach(function (id) { $(id).classList.add("on"); });
+  document.querySelectorAll("#bar2 button").forEach(function (b) { b.classList.toggle("on", b.dataset.g === g); });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-$("tabNew").onclick = function () { openTab(false); };
-$("tabFind").onclick = function () { openTab(true); };
+document.querySelectorAll("#bar2 button").forEach(function (b) { b.onclick = function () { showGroup(b.dataset.g); }; });
 
 /* ---------- form basics ---------- */
 document.querySelectorAll(".choice").forEach(function (box) {
@@ -606,54 +721,154 @@ $("entry").addEventListener("submit", function (e) {
   if (error) { show($("entryMsg"), "bad", error); return; }
   var controls = this.querySelectorAll("input, button");
   controls.forEach(function (c) { c.disabled = true; });
-  show($("entryMsg"), "wait", "Saving, please wait...");
-  send(auth({ act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar }), 120000).then(function (res) {
+  var editing = !!edit;
+  show($("entryMsg"), "wait", editing ? "Updating, please wait..." : "Saving, please wait...");
+  var body = editing ? { act: "employee_update", rid: edit.rid, punch: edit.punch, data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar }
+    : { act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar };
+  send(auth(body), 120000).then(function (res) {
     if (!res.ok) { if (res.expired || res.noaccess) return start(); show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); if (/already exists/i.test(res.error || "")) { $("punchCode").classList.add("err"); $("punchCode").focus(); } return; }
-    clearForm(); show($("entryMsg"), "ok", res.message || "Saved successfully.");
+    if (editing) exitEdit(); else clearForm();
+    show($("entryMsg"), "ok", res.message || "Saved successfully."); toast(res.message || "Saved successfully.");
     try { $("entryMsg").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {}
+    loadList(true);
   }).catch(function () {
-    show($("entryMsg"), "bad", "No reply from the server. The entry may or may not be saved. Please search before trying again.");
-  }).finally(function () { controls.forEach(function (c) { c.disabled = false; }); });
+    show($("entryMsg"), "bad", "No reply from the server. The entry may or may not be saved. Please check the list before trying again.");
+  }).finally(function () { controls.forEach(function (c) { c.disabled = false; }); if (edit) $("punchCode").readOnly = true; });
 });
 
-/* ---------- search, profile, PDF, print, delete ---------- */
+/* ---------- helpers ---------- */
 function make(tag, text, cls) { var el = document.createElement(tag); if (text != null) el.textContent = text; if (cls) el.className = cls; return el; }
 function dmy(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : (s || ""); }
 function initials(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
 function openZoom(src) { $("zoomImg").src = src; $("zoom").hidden = false; }
 $("zoom").onclick = function () { $("zoom").hidden = true; };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+["pfModal", "bulkModal"].forEach(function (id) { $(id).addEventListener("click", function (e) { if (e.target === this) this.hidden = true; }); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") { $("pfModal").hidden = true; $("bulkModal").hidden = true; $("zoom").hidden = true; } });
 
-var photoCache = {};
+var photoCache = {}, photoQ = [], photoRun = 0;
 function fetchPhoto(id) {
   if (!id) return Promise.resolve("");
   if (photoCache[id]) return Promise.resolve(photoCache[id]);
   return send(auth({ act: "employee_photo", id: id })).then(function (r) { if (r.ok) { photoCache[id] = r.data; return r.data; } return ""; }).catch(function () { return ""; });
 }
-var FIELDS = [["Date of Birth", "Date of Birth"], ["Mobile", "Mobile"], ["Care Of", "Care Of"], ["Gender", "Gender"], ["Contractor", "Contractor"], ["Department", "Department"],
+// small photos in the list are loaded three at a time so the server is not flooded
+function queuePhoto(id, done) {
+  if (!id) return;
+  if (photoCache[id]) return done(photoCache[id]);
+  photoQ.push([id, done]); pumpPhotos();
+}
+function pumpPhotos() {
+  while (photoRun < 3 && photoQ.length) {
+    (function (job) { photoRun++; fetchPhoto(job[0]).then(function (d) { if (d) job[1](d); }).then(function () { photoRun--; pumpPhotos(); }); })(photoQ.shift());
+  }
+}
+var FIELDS = [["Date of Birth", "Date of Birth"], ["Mobile", "Mobile"], ["Care Of", "Care Of"], ["Gender", "Gender"], ["Contractor", "Contractor"], ["Department", "Department"], ["Designation", "Designation"], ["Branch", "Branch"],
   ["Joining Date", "Joining Date"], ["Duty Hours", "Duty Hours"], ["CTC", "CTC"], ["Basic Salary", "Basic Salary"], ["Overtime", "Overtime"], ["Salary Mode", "Salary Mode"],
   ["Account Number", "Account Number"], ["ESI", "ESI"], ["ESI Number", "ESI Number"], ["PF", "PF"], ["PF Number", "PF Number"], ["PAN", "PAN"], ["Aadhaar", "Aadhaar"], ["Added By", "Added By"], ["Saved On", "Saved On"]];
 function fieldValue(emp, k) { var v = emp[k] || ""; if (k === "Date of Birth" || k === "Joining Date") v = dmy(v); if (k === "Aadhaar" && v.length === 12) v = v.replace(/(\d{4})(\d{4})(\d{4})/, "$1 $2 $3"); return v; }
 
-function runSearch() {
-  $("results").textContent = "";
-  if (!$("q").value.trim()) return show($("findMsg"), "bad", "Type a name or Punch Code.");
-  $("searchBtn").disabled = true; show($("findMsg"), "wait", "Searching...");
-  send(auth({ act: "employee_search", q: $("q").value })).then(function (res) {
-    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("findMsg"), "bad", res.error || "Search failed."); }
-    show($("findMsg"), res.results.length ? "ok" : "wait", res.message); res.results.forEach(addRow);
-  }).catch(function () { show($("findMsg"), "bad", "Could not connect. Please try again."); })
-    .finally(function () { $("searchBtn").disabled = false; });
+/* ---------- list, numbers, activity ---------- */
+var EMP = { rows: [], recent: [] }, lv = { page: 1 }, PER = 10, DUTY_COL = { "General": "#2F6BFF", "10 hr": "#F59E0B", "12 hr": "#16A34A" };
+function paint(res, stale) {
+  EMP.rows = res.rows || []; EMP.recent = res.recent || [];
+  if (!stale) { try { sessionStorage.setItem("emp_list_v2", JSON.stringify(res)); } catch (e) {} }
+  show($("lmsg"), "", ""); fillDeps(); renderStats(); renderList(); renderAct();
 }
-$("searchForm").addEventListener("submit", function (e) { e.preventDefault(); runSearch(); });
+function loadList(fresh) {
+  return send(auth({ act: "employee_list", fresh: fresh ? 1 : 0 }), 90000).then(function (res) {
+    if (res.ok) paint(res); else if (res.expired || res.noaccess) start(); else toast(res.error || "Could not refresh the list.");
+  }).catch(function () { toast("Could not refresh the list. Check your internet."); });
+}
+$("lref").onclick = function () { toast("Refreshing..."); loadList(true); };
+function fillDeps() {
+  var seen = {}; EMP.rows.forEach(function (r) { if (r.dept) seen[r.dept] = 1; });
+  var names = Object.keys(seen).sort(), cur = $("ldep").value;
+  $("ldep").innerHTML = '<option value="">All Departments</option>'; $("depList").textContent = "";
+  names.forEach(function (n) { var o = make("option", n); o.value = n; $("ldep").appendChild(o); var d = make("option"); d.value = n; $("depList").appendChild(d); });
+  $("ldep").value = names.indexOf(cur) > -1 ? cur : "";
+}
+function renderStats() {
+  var rows = EMP.rows, n = rows.length, ym = new Date().toISOString().slice(0, 7);
+  var joined = rows.filter(function (r) { return String(r.joined).slice(0, 7) === ym; }).length;
+  var esi = rows.filter(function (r) { return r.esi === "Yes"; }).length, pf = rows.filter(function (r) { return r.pf === "Yes"; }).length;
+  var pc = function (x) { return n ? Math.round(x / n * 100) + "% of staff" : ""; };
+  $("sT").textContent = n; $("sJ").textContent = joined; $("sE").textContent = esi; $("sP").textContent = pf;
+  $("sEe").textContent = pc(esi); $("sPe").textContent = pc(pf); $("sTe").textContent = ""; $("sJe").textContent = "";
+  var duty = { "General": 0, "10 hr": 0, "12 hr": 0 }; rows.forEach(function (r) { if (duty[r.duty] !== undefined) duty[r.duty]++; });
+  var acc = 0, parts = [];
+  Object.keys(duty).forEach(function (k) { if (!n || !duty[k]) return; var a = acc, b = acc + duty[k] / n * 100; parts.push(DUTY_COL[k] + " " + a + "% " + b + "%"); acc = b; });
+  $("ring").style.background = parts.length ? "conic-gradient(" + parts.join(",") + ")" : "#E5EBF6";
+  $("ringTxt").innerHTML = n + "<small>Employees</small>";
+  $("lg3").innerHTML = Object.keys(duty).map(function (k) { return '<div><i style="background:' + DUTY_COL[k] + '"></i>' + esc(k) + "<b>" + duty[k] + "</b></div>"; }).join("") + '<div style="color:#64708A;font-size:12px">Duty hours split</div>';
+  var dep = {}; rows.forEach(function (r) { var k = r.dept || "Other"; dep[k] = (dep[k] || 0) + 1; });
+  var top = Object.keys(dep).sort(function (a, b) { return dep[b] - dep[a]; }).slice(0, 5);
+  $("dp").innerHTML = top.map(function (k) { return '<div class="l"><span>' + esc(k) + "</span><b>" + dep[k] + '</b></div><div class="b"><i style="width:' + Math.round(dep[k] / n * 100) + '%"></i></div>'; }).join("");
+}
+function renderAct() {
+  var col = { "Employee added": "#16A34A", "Employee updated": "#2F6BFF", "Employee deleted": "#DC2626", "Employee bulk added": "#7C3AED" };
+  var ck = '<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>';
+  $("ra").innerHTML = EMP.recent.length ? EMP.recent.map(function (r) {
+    return '<div class="ac"><span class="d" style="background:' + (col[r.event] || "#64708A") + '">' + ck + "</span><div><b>" + esc(r.event) + (r.detail ? ": " + esc(r.detail) : "") + "</b><small>" + esc(r.by) + " - " + esc(r.time.replace(/:\d\d$/, "")) + "</small></div></div>";
+  }).join("") : '<div class="empty">No activity yet</div>';
+}
+function filtered() {
+  var q = $("lq").value.trim().toLowerCase(), d = $("ldep").value;
+  return EMP.rows.filter(function (r) {
+    if (d && r.dept !== d) return false;
+    return !q || [r.name, r.punch, r.mobile, r.dept, r.desig].join(" ").toLowerCase().indexOf(q) > -1;
+  });
+}
+var ICON = { v: '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', e: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>', d: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>' };
+function actions(r) {
+  var box = make("div", null, "ab");
+  [["v", "View", function () { openProfile(r); }], ["e", "Edit", function () { startEdit(r); }], ["d", "Delete", function () { delRow(r); }]].forEach(function (a) {
+    var b = make("button", null, a[0]); b.type = "button"; b.innerHTML = ICON[a[0]]; b.title = a[1]; b.setAttribute("aria-label", a[1]); b.onclick = a[2]; box.appendChild(b);
+  });
+  return box;
+}
+function avatar(r, cls) {
+  var av = make("div", initials(r.name), "av " + (cls || "")); queuePhoto(r.photoId, function (d) { av.textContent = ""; var im = new Image(); im.src = d; im.alt = ""; av.appendChild(im); }); return av;
+}
+function renderList() {
+  var L = filtered(), pages = Math.max(1, Math.ceil(L.length / PER)); if (lv.page > pages) lv.page = pages;
+  var S = L.slice((lv.page - 1) * PER, lv.page * PER), tb = $("ltb"), cd = $("lcards");
+  tb.textContent = ""; cd.textContent = "";
+  S.forEach(function (r, i) {
+    var tr = make("tr", null, "rw");
+    tr.appendChild(make("td", String((lv.page - 1) * PER + i + 1)));
+    var td = make("td"), w = make("div", null, "who2"), t = make("div");
+    t.appendChild(make("b", r.name)); t.appendChild(make("small", r.punch)); w.appendChild(avatar(r, "sm")); w.appendChild(t); w.onclick = function () { openProfile(r); }; td.appendChild(w); tr.appendChild(td);
+    [r.dept, r.desig, r.duty, r.mobile].forEach(function (v) { tr.appendChild(make("td", v || "-")); });
+    var ta = make("td"); ta.appendChild(actions(r)); tr.appendChild(ta); tb.appendChild(tr);
+    var c = make("div", null, "ec"), m = make("div", null, "m");
+    m.appendChild(make("b", r.name)); m.appendChild(make("small", r.punch + (r.dept ? " - " + r.dept : "") + (r.desig ? " - " + r.desig : "")));
+    c.appendChild(avatar(r)); c.appendChild(m); c.appendChild(actions(r)); cd.appendChild(c);
+    m.onclick = function () { openProfile(r); };
+  });
+  if (!S.length) { var e = make("div", EMP.rows.length ? "No employee found" : "No employees yet. Add the first one.", "empty"); cd.appendChild(e); var tr2 = make("tr"), td2 = make("td", e.textContent, "empty"); td2.colSpan = 7; tr2.appendChild(td2); tb.appendChild(tr2); }
+  $("cnt").textContent = L.length + (L.length === 1 ? " employee" : " employees");
+  $("pgt").textContent = L.length ? "Showing " + ((lv.page - 1) * PER + 1) + " to " + Math.min(lv.page * PER, L.length) + " of " + L.length : "";
+  var pb = $("pgb"); pb.textContent = "";
+  if (pages > 1) {
+    var from = Math.max(1, lv.page - 2), to = Math.min(pages, from + 4); from = Math.max(1, to - 4);
+    var add = function (label, p, on) { var b = make("button", label, on ? "on" : ""); b.type = "button"; b.onclick = function () { lv.page = p; renderList(); }; pb.appendChild(b); };
+    if (lv.page > 1) add("<", lv.page - 1);
+    for (var p = from; p <= to; p++) add(String(p), p, p === lv.page);
+    if (lv.page < pages) add(">", lv.page + 1);
+  }
+}
+$("lq").addEventListener("input", function () { lv.page = 1; renderList(); });
+$("ldep").addEventListener("change", function () { lv.page = 1; renderList(); });
 
-function addRow(emp) {
-  var row = make("div", null, "srow"), av = make("div", initials(emp["Name"]), "av"), mid = make("div"), nm = make("div", emp["Name"], "nm");
-  var sb = make("div", emp["Punch Code"] + (emp["Department"] ? "  ·  " + emp["Department"] : ""), "sb");
-  mid.appendChild(nm); mid.appendChild(sb);
-  if (emp["Duty Hours"]) mid.appendChild(make("span", emp["Duty Hours"], "chip g"));
-  row.appendChild(av); row.appendChild(mid); row.appendChild(make("div", "›", "sb")); row.lastChild.style.marginLeft = "auto"; row.lastChild.style.fontSize = "22px";
-  row.onclick = function () { row.replaceWith(profile(emp)); };
-  $("results").appendChild(row);
+/* ---------- view, edit, delete ---------- */
+var edit = null;
+function openProfile(r) {
+  toast("Opening...");
+  send(auth({ act: "employee_get", rid: r.rid, punch: r.punch })).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return toast(res.error || "Could not open."); }
+    $("toast").classList.remove("on"); $("pfBox").textContent = ""; $("pfBox").appendChild(profile(res.employee)); $("pfModal").hidden = false;
+  }).catch(function () { toast("Could not connect. Please try again."); });
 }
 function profile(emp) {
   var box = make("div", null, "pf"), head = make("div", null, "ph"), big = make("div", initials(emp["Name"]), "big"), info = make("div");
@@ -673,24 +888,184 @@ function profile(emp) {
       docsBox.appendChild(g);
     }
   });
-  var act = make("div", null, "act");
-  var bPdf = make("button", "Save PDF", "btn gold"), bPr = make("button", "Print", "btn"), bDel = make("button", "Delete", "btn danger"), bBack = make("button", "Close", "btn");
-  [bPdf, bPr, bDel, bBack].forEach(function (b) { b.type = "button"; act.appendChild(b); });
-  box.appendChild(act);
-  bBack.onclick = function () { runSearchQuiet(); };
-  bPdf.onclick = function () { bPdf.disabled = true; loaded.then(function () { return makePdf(emp, imgs); }).catch(function () { show($("findMsg"), "bad", "The PDF could not be made. Please check your internet and try again."); }).finally(function () { bPdf.disabled = false; }); };
+  var act = make("div", null, "act"), msg = make("div"); msg.style.padding = "0 16px";
+  var bPdf = make("button", "Save PDF", "btn gold"), bPr = make("button", "Print", "btn"), bEd = make("button", "Edit", "btn"), bDel = make("button", "Delete", "btn danger"), bBack = make("button", "Close", "btn");
+  [bPdf, bPr, bEd, bDel, bBack].forEach(function (b) { b.type = "button"; act.appendChild(b); });
+  box.appendChild(msg); box.appendChild(act);
+  bBack.onclick = function () { $("pfModal").hidden = true; };
+  bEd.onclick = function () { $("pfModal").hidden = true; fillForm(emp, imgsPromise(loaded, imgs)); };
+  bPdf.onclick = function () { bPdf.disabled = true; loaded.then(function () { return makePdf(emp, imgs); }).catch(function () { show(msg, "bad", "The PDF could not be made. Please check your internet and try again."); }).finally(function () { bPdf.disabled = false; }); };
   bPr.onclick = function () { bPr.disabled = true; loaded.then(function () { printProfile(emp, imgs); }).finally(function () { bPr.disabled = false; }); };
   bDel.onclick = function () {
     if (!confirm("Delete " + emp["Name"] + " (" + emp["Punch Code"] + ")? A copy is kept in the Deleted tab of the sheet.")) return;
     bDel.disabled = true;
-    send(auth({ act: "employee_delete", punch: emp["Punch Code"] })).then(function (res) {
-      show($("findMsg"), res.ok ? "ok" : "bad", res.message || res.error);
-      if (res.ok) box.remove(); else bDel.disabled = false;
-    }).catch(function () { bDel.disabled = false; show($("findMsg"), "bad", "No reply from the server. Search again to check."); });
+    send(auth({ act: "employee_delete", rid: emp["Record ID"], punch: emp["Punch Code"] })).then(function (res) {
+      if (res.ok) { $("pfModal").hidden = true; toast(res.message); loadList(true); } else { bDel.disabled = false; show(msg, "bad", res.error || "Could not delete."); }
+    }).catch(function () { bDel.disabled = false; show(msg, "bad", "No reply from the server. Refresh the list to check."); });
   };
   return box;
 }
-function runSearchQuiet() { if ($("q").value.trim()) runSearch(); }
+function imgsPromise(loaded, imgs) { return loaded.then(function () { return imgs; }); }
+function delRow(r) {
+  if (!confirm("Delete " + r.name + " (" + r.punch + ")? A copy is kept in the Deleted tab of the sheet.")) return;
+  toast("Deleting...");
+  send(auth({ act: "employee_delete", rid: r.rid, punch: r.punch })).then(function (res) {
+    if (res.expired || res.noaccess) return start();
+    toast(res.ok ? res.message : (res.error || "Could not delete.")); if (res.ok) loadList(true);
+  }).catch(function () { toast("No reply from the server. Refresh the list to check."); });
+}
+function startEdit(r) {
+  toast("Opening...");
+  send(auth({ act: "employee_get", rid: r.rid, punch: r.punch })).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return toast(res.error || "Could not open."); }
+    $("toast").classList.remove("on"); fillForm(res.employee);
+  }).catch(function () { toast("Could not connect. Please try again."); });
+}
+function showPreview(src) { var pv = $("preview"); pv.textContent = ""; pv.classList.add("has"); var im = new Image(); im.alt = "Employee photo"; im.src = src; pv.appendChild(im); }
+function showIdThumb(kind, src) { var th = $(kind + "Th"); th.textContent = ""; th.classList.add("has"); var im = new Image(); im.alt = kind + " card"; im.src = src; th.appendChild(im); }
+function fillForm(emp) {
+  clearForm();
+  edit = { rid: emp["Record ID"] || "", punch: emp["Punch Code"] || "" };
+  [["gender", "Gender"], ["dutyHours", "Duty Hours"], ["overtime", "Overtime"], ["salaryMode", "Salary Mode"], ["esi", "ESI"], ["pf", "PF"]].forEach(function (p) {
+    var el = document.querySelector('input[name="' + p[0] + '"][value="' + (emp[p[1]] || "") + '"]'); if (el) el.checked = true;
+  });
+  toggleNumbers();
+  [["punchCode", "Punch Code"], ["name", "Name"], ["careOf", "Care Of"], ["dob", "Date of Birth"], ["mobile", "Mobile"], ["contractor", "Contractor"], ["department", "Department"], ["designation", "Designation"], ["branch", "Branch"],
+    ["joiningDate", "Joining Date"], ["ctc", "CTC"], ["basicSalary", "Basic Salary"], ["accountNumber", "Account Number"], ["esiNumber", "ESI Number"], ["pfNumber", "PF Number"], ["pan", "PAN"], ["aadhaar", "Aadhaar"]].forEach(function (p) {
+    $(p[0]).value = emp[p[1]] || "";
+  });
+  $("punchCode").readOnly = true; $("editBar").hidden = false; $("editTitle").textContent = "Editing " + emp["Name"] + " (" + emp["Punch Code"] + ")"; $("saveTxt").textContent = "Update Employee";
+  updateProgress(); show($("entryMsg"), "", "");
+  fetchPhoto(emp["PhotoId"]).then(function (d) { if (d && edit && !photoData) showPreview(d); });
+  fetchPhoto(emp["PanPhotoId"]).then(function (d) { if (d && edit && !idPhoto.pan) showIdThumb("pan", d); });
+  fetchPhoto(emp["AadhaarPhotoId"]).then(function (d) { if (d && edit && !idPhoto.aadhaar) showIdThumb("aadhaar", d); });
+  showGroup("add");
+}
+function exitEdit() { edit = null; $("editBar").hidden = true; $("punchCode").readOnly = false; $("saveTxt").textContent = "Save Employee"; clearForm(); }
+$("editCancel").onclick = function () { exitEdit(); show($("entryMsg"), "", ""); };
+
+/* ---------- Excel: report, bulk upload, print list ---------- */
+function loadXlsx() { return window.XLSX ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"); }
+function saveCsv(name, aoa) {
+  var csv = aoa.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv" })); a.download = name.replace(/\.xlsx$/, ".csv"); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+function saveSheet(name, aoa, widths) {
+  return loadXlsx().then(function () {
+    var ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = (widths || aoa[0].map(function () { return 16; })).map(function (w) { return { wch: w }; });
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Employees"); XLSX.writeFile(wb, name);
+  }).catch(function () { saveCsv(name, aoa); });
+}
+$("qaRep").onclick = function () {
+  toast("Preparing the report...");
+  send(auth({ act: "employee_export" }), 90000).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return toast(res.error || "Could not make the report."); }
+    var aoa = [res.headers].concat(res.rows);
+    return saveSheet("Satmola_Employees_" + new Date().toISOString().slice(0, 10) + ".xlsx", aoa).then(function () { toast("Report downloaded (" + res.rows.length + " employees)."); });
+  }).catch(function () { toast("Could not make the report. Check your internet."); });
+};
+function printHtml(html) {
+  var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f); var d = f.contentWindow.document; d.open(); d.write(html); d.close();
+  setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); } setTimeout(function () { f.remove(); }, 4000); }, 500);
+}
+$("qaPrint").onclick = function () {
+  var L = filtered(); if (!L.length) return toast("There is nothing to print.");
+  var rows = L.map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + esc(r.punch) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.dept) + "</td><td>" + esc(r.desig) + "</td><td>" + esc(r.duty) + "</td><td>" + esc(r.mobile) + "</td><td>" + esc(dmy(r.joined)) + "</td></tr>"; }).join("");
+  printHtml("<!doctype html><html><head><meta charset=utf-8><title>Employee list</title><style>@page{size:A4 landscape;margin:10mm}body{font:12px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:12px 16px;border-bottom:4px solid #E8A317;display:flex;justify-content:space-between;align-items:center}.h b{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#E8EEFA;text-align:left;padding:7px;font-size:11px}td{padding:6px 7px;border-bottom:1px solid #E1E6F0}tr{break-inside:avoid}</style></head><body><div class=h><b>SATMOLA - Employee List</b><span>" + L.length + " employees  -  " + new Date().toLocaleDateString("en-GB") + "</span></div><table><thead><tr><th>#</th><th>Punch Code</th><th>Name</th><th>Department</th><th>Designation</th><th>Duty Hours</th><th>Mobile</th><th>Joining Date</th></tr></thead><tbody>" + rows + "</tbody></table></body></html>");
+};
+
+var BULK_HEADS = ["Punch Code", "Name", "Care Of", "Gender", "Date of Birth", "Mobile", "Contractor", "Department", "Designation", "Branch", "Joining Date", "Duty Hours", "CTC", "Basic Salary", "Overtime", "Salary Mode", "Account Number", "ESI", "ESI Number", "PF", "PF Number", "PAN", "Aadhaar"];
+var BULK_KEYS = ["punchCode", "name", "careOf", "gender", "dob", "mobile", "contractor", "department", "designation", "branch", "joiningDate", "dutyHours", "ctc", "basicSalary", "overtime", "salaryMode", "accountNumber", "esi", "esiNumber", "pf", "pfNumber", "pan", "aadhaar"];
+var BULK_ALIAS = { punchcode: "punchCode", punch: "punchCode", empcode: "punchCode", name: "name", employeename: "name", fullname: "name", careof: "careOf", fathername: "careOf", gender: "gender", sex: "gender", dateofbirth: "dob", dob: "dob", birthdate: "dob",
+  mobile: "mobile", mobilenumber: "mobile", mobileno: "mobile", phone: "mobile", contractor: "contractor", department: "department", dept: "department", designation: "designation", branch: "branch", location: "branch", branchlocation: "branch",
+  joiningdate: "joiningDate", dateofjoining: "joiningDate", doj: "joiningDate", dutyhours: "dutyHours", duty: "dutyHours", ctc: "ctc", basicsalary: "basicSalary", basic: "basicSalary", overtime: "overtime", ot: "overtime",
+  salarymode: "salaryMode", paymentmode: "salaryMode", accountnumber: "accountNumber", bankaccount: "accountNumber", accountno: "accountNumber", esi: "esi", esinumber: "esiNumber", esino: "esiNumber", pf: "pf", pfnumber: "pfNumber", pfno: "pfNumber",
+  pan: "pan", pannumber: "pan", panno: "pan", aadhaar: "aadhaar", aadhar: "aadhaar", aadhaarnumber: "aadhaar", aadharnumber: "aadhaar", aadhaarno: "aadhaar" };
+function p2(n) { return (n < 10 ? "0" : "") + n; }
+function cellText(v) {
+  if (v == null) return "";
+  if (v instanceof Date) { var d = new Date(v.getTime() + 12 * 3600e3); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  return String(v).trim();
+}
+function isoDate(s) {
+  s = String(s || "").trim(); if (!s) return "";
+  var m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s); if (m) return m[1] + "-" + p2(+m[2]) + "-" + p2(+m[3]);
+  m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/.exec(s); if (m) return m[3] + "-" + p2(+m[2]) + "-" + p2(+m[1]);
+  return s;
+}
+function normRow(o) {
+  var g = String(o.gender || "").trim(), yn = function (v) { v = String(v || "").trim(); return /^y/i.test(v) ? "Yes" : (/^n/i.test(v) ? "No" : v); };
+  var du = String(o.dutyHours || "").trim(), sm = String(o.salaryMode || "").trim();
+  o.gender = /^m/i.test(g) ? "Male" : (/^f/i.test(g) ? "Female" : (/^(o|t)/i.test(g) ? "Other" : g));
+  o.dutyHours = /^gen/i.test(du) ? "General" : (/^10/.test(du) ? "10 hr" : (/^12/.test(du) ? "12 hr" : du));
+  o.salaryMode = /bank|neft|online|acc/i.test(sm) ? "Bank" : (/cash/i.test(sm) ? "Cash" : sm);
+  o.overtime = yn(o.overtime); o.esi = yn(o.esi); o.pf = yn(o.pf);
+  o.dob = isoDate(o.dob); o.joiningDate = isoDate(o.joiningDate);
+  o.mobile = String(o.mobile || "").replace(/\D/g, "").slice(-10); o.pan = String(o.pan || "").toUpperCase().replace(/\s/g, ""); o.aadhaar = String(o.aadhaar || "").replace(/\D/g, "");
+  return o;
+}
+function downloadTemplate() {
+  var help = [["Field", "What to write"], ["Punch Code", "Required. Unique for each employee. Write N/A if there is none (N/A can repeat)."], ["Name", "Required."], ["Gender", "Required. Male, Female or Other."], ["Date of Birth", "Optional. Like 25-12-1995 or 1995-12-25."], ["Mobile", "Optional. 10 digits."],
+    ["Department", "Required."], ["Joining Date", "Required. Like 01-11-2026."], ["Duty Hours", "Required. General, 10 hr or 12 hr."], ["CTC / Basic Salary", "Optional. Numbers only."], ["Overtime", "Required. Yes or No."], ["Salary Mode", "Required. Bank or Cash."],
+    ["ESI / PF", "Required. Yes or No. Write the number in the next column if Yes."], ["PAN / Aadhaar", "At least one of the two is required. PAN like ABCDE1234F, Aadhaar 12 digits."], ["Tip", "Format the Mobile, Account, PAN and Aadhaar columns as Text so Excel does not change the numbers. Delete nothing in the first row."]];
+  return loadXlsx().then(function () {
+    var ws = XLSX.utils.aoa_to_sheet([BULK_HEADS]); ws["!cols"] = BULK_HEADS.map(function () { return { wch: 16 }; });
+    var ws2 = XLSX.utils.aoa_to_sheet(help); ws2["!cols"] = [{ wch: 22 }, { wch: 90 }];
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Employees"); XLSX.utils.book_append_sheet(wb, ws2, "Instructions"); XLSX.writeFile(wb, "Satmola_Employee_Upload_Template.xlsx");
+  }).catch(function () { saveCsv("Satmola_Employee_Upload_Template.xlsx", [BULK_HEADS]); });
+}
+function parseBulkFile(file) {
+  return loadXlsx().then(function () { return file.arrayBuffer(); }).then(function (buf) {
+    var wb = XLSX.read(buf, { type: "array", cellDates: true }), ws = wb.Sheets[wb.SheetNames[0]];
+    var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, blankrows: false, defval: "" });
+    if (!aoa.length) throw new Error("The file is empty.");
+    var map = {}; aoa[0].forEach(function (h, i) { var k = BULK_ALIAS[String(h).toLowerCase().replace(/[^a-z0-9]/g, "")]; if (k && map[k] === undefined) map[k] = i; });
+    if (map.punchCode === undefined || map.name === undefined) throw new Error("The first row must have the column names (Punch Code, Name, ...). Please use the template.");
+    var rows = [], src = [];
+    for (var r = 1; r < aoa.length; r++) {
+      var o = {}, any = false;
+      BULK_KEYS.forEach(function (k) { var v = map[k] === undefined ? "" : cellText(aoa[r][map[k]]); if (v) any = true; o[k] = v; });
+      if (!any) continue; rows.push(normRow(o)); src.push(r + 1);
+    }
+    if (!rows.length) throw new Error("No employee rows were found under the column names.");
+    return { rows: rows, src: src };
+  });
+}
+function openBulk() {
+  var box = $("bulkBox"); box.textContent = "";
+  box.innerHTML = '<h3>Bulk upload from Excel</h3><ol><li>Download the template and fill one employee in each row.</li><li>Choose the filled file (Excel or CSV).</li><li>Check the count and press Upload.</li></ol><div class="bt2"><button type="button" class="btn" id="bkTpl">Download template</button><button type="button" class="btn gold" id="bkPick">Choose file</button></div><input type="file" id="bkFile" accept=".xlsx,.xls,.csv" hidden><div id="bkMsg" role="status"></div><div id="bkList"></div><div class="bt2"><button type="button" class="btn main" id="bkGo" hidden>Upload</button><button type="button" class="btn" id="bkClose">Close</button></div>';
+  var parsed = null;
+  $("bkClose").onclick = function () { $("bulkModal").hidden = true; };
+  $("bkTpl").onclick = function () { show($("bkMsg"), "wait", "Preparing the template..."); downloadTemplate().then(function () { show($("bkMsg"), "ok", "Template downloaded."); }); };
+  $("bkPick").onclick = function () { $("bkFile").click(); };
+  $("bkFile").onchange = function () {
+    var f = this.files[0]; this.value = ""; if (!f) return; parsed = null; $("bkGo").hidden = true; $("bkList").textContent = "";
+    show($("bkMsg"), "wait", "Reading " + f.name + "...");
+    parseBulkFile(f).then(function (p) { parsed = p; show($("bkMsg"), "ok", p.rows.length + " employees found in the file. Press Upload to save them."); $("bkGo").hidden = false; $("bkGo").textContent = "Upload " + p.rows.length + " employees"; })
+      .catch(function (e) { show($("bkMsg"), "bad", (e && e.message) || "This file could not be read. Please use the template."); });
+  };
+  $("bkGo").onclick = function () {
+    if (!parsed) return; var go = $("bkGo"); go.disabled = true; var added = 0, bad = [], i = 0, CH = 100;
+    var next = function () {
+      if (i >= parsed.rows.length) {
+        go.hidden = true; show($("bkMsg"), bad.length ? "bad" : "ok", added + " employees added" + (bad.length ? ", " + bad.length + " rows skipped." : "."));
+        if (bad.length) { var ul = make("ul"); bad.slice(0, 50).forEach(function (b) { ul.appendChild(make("li", "Row " + b.row + (b.punch ? " (" + b.punch + ")" : "") + ": " + b.error)); }); $("bkList").textContent = ""; $("bkList").appendChild(ul); }
+        toast(added + " employees added."); loadList(true); return;
+      }
+      var off = i, chunk = parsed.rows.slice(i, i + CH); i += CH;
+      show($("bkMsg"), "wait", "Uploading " + Math.min(i, parsed.rows.length) + " of " + parsed.rows.length + "...");
+      send(auth({ act: "employee_bulk", rows: chunk }), 120000).then(function (res) {
+        if (!res.ok) { if (res.expired || res.noaccess) return start(); show($("bkMsg"), "bad", res.error || "Upload failed."); go.disabled = false; return; }
+        added += res.added || 0; (res.failed || []).forEach(function (f) { bad.push({ row: parsed.src[off + f.row - 1], punch: f.punch, error: f.error }); });
+        next();
+      }).catch(function () { show($("bkMsg"), "bad", "No reply from the server. Some rows may be saved. Refresh the list before uploading again."); go.disabled = false; loadList(true); });
+    };
+    next();
+  };
+  $("bulkModal").hidden = false;
+}
+$("qaBulk").onclick = openBulk;
 
 /* PDF (jsPDF) */
 function makePdf(emp, imgs) {
