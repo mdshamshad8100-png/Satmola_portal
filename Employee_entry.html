@@ -315,6 +315,13 @@ th{font-weight:700;letter-spacing:.02em}
 .stats .st:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(11,42,91,.14)}
 }
 @media(prefers-reduced-motion:reduce){.wz::before{transition:none}}
+
+/* dropdown + custom text, and typed date with calendar button */
+.pk{display:grid;gap:8px}.pk input[hidden]{display:none}
+.dt{display:flex;gap:8px;position:relative}.dt input[type=text]{flex:1;min-width:0}
+.dt .cal{flex:none;width:52px;height:52px;border-radius:13px;border:1.5px solid var(--line);background:#FAFBFE;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.dt .cal:hover{border-color:var(--navy)}.dt .cal:active{transform:scale(.94)}
+.dt .real{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 </style>
 <script>
 try{ if(window.parent===window&&sessionStorage.getItem("spShown_emp")) document.documentElement.className+=" sp-skip"; else sessionStorage.setItem("spShown_emp","1"); }catch(x){}
@@ -368,7 +375,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
         <div><label for="name" class="req">Name</label><input type="text" id="name" name="name" maxlength="100"></div>
         <div><label for="careOf">Care Of</label><input type="text" id="careOf" name="careOf" maxlength="100"></div>
         <div><span class="lb req">Gender</span><div class="choice" data-name="gender" data-options="Male,Female,Other"></div></div>
-        <div><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob"></div>
+        <div><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob" class="real"></div>
         <div><label for="mobile">Mobile Number</label><input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="10 digits"></div>
       </div>
     </section>
@@ -378,9 +385,9 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
       <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></i><h2>Job details</h2></div>
       <div class="grid">
         <div><label for="contractor">Contractor</label><input type="text" id="contractor" name="contractor" maxlength="100"></div>
-        <div><label for="department" class="req">Department</label><input type="text" id="department" name="department" maxlength="100" list="depList"></div>
-        <div><label for="branch">Branch / Location</label><select id="branch" name="branch"><option value="">Select location</option><option value="J20">J20</option><option value="J15">J15</option></select></div>
-        <div><label for="joiningDate" class="req">Joining Date</label><input type="date" id="joiningDate" name="joiningDate"></div>
+        <div><label for="department" class="req">Department</label><input type="text" id="department" name="department" maxlength="100"></div>
+        <div hidden><label for="branch">Branch / Location</label><select id="branch" name="branch"><option value="">Select location</option><option value="J20">J20</option><option value="J15">J15</option></select></div>
+        <div><label for="joiningDate" class="req">Joining Date</label><input type="date" id="joiningDate" name="joiningDate" class="real"></div>
         <div class="full"><span class="lb req">Duty Hours</span><div class="choice" data-name="dutyHours" data-options="General,10 hr,12 hr"></div></div>
         <div><label for="ctc">CTC</label><input type="text" id="ctc" name="ctc" inputmode="decimal" maxlength="12"></div>
         <div><label for="basicSalary">Basic Salary</label><input type="text" id="basicSalary" name="basicSalary" inputmode="decimal" maxlength="12"></div>
@@ -790,9 +797,10 @@ function check(d, only) {
   rule(1, !d.name, "name", "Name is required.");
   rule(1, !d.gender, "", "Please select Gender.");
   rule(1, d.mobile && !/^[6-9]\d{9}$/.test(d.mobile), "mobile", "Mobile number must be 10 digits.");
+  rule(1, $("dobTxt") && $("dobTxt").value.trim() && !d.dob, "dob", "Date of Birth is not valid. Type it like 25/12/1995 or use the calendar.");
   rule(1, d.dob && d.dob > new Date().toISOString().slice(0, 10), "dob", "Date of Birth cannot be in the future.");
   rule(2, !d.department, "department", "Department is required.");
-  rule(2, !d.joiningDate, "joiningDate", "Joining Date is required.");
+  rule(2, !d.joiningDate, "joiningDate", $("joiningDateTxt") && $("joiningDateTxt").value.trim() ? "Joining Date is not valid. Type it like 25/12/2026 or use the calendar." : "Joining Date is required.");
   rule(2, !d.dutyHours, "", "Please select Duty Hours.");
   rule(2, d.ctc && !num.test(d.ctc), "ctc", "CTC must be a number.");
   rule(2, d.basicSalary && !num.test(d.basicSalary), "basicSalary", "Basic Salary must be a number.");
@@ -809,7 +817,7 @@ function check(d, only) {
   rule(3, d.aadhaar && !/^\d{12}$/.test(d.aadhaar.replace(/[\s-]/g, "")), "aadhaar", "Aadhaar Number must be 12 digits.");
   if (!hit) return "";
   showStep(hit.st, true);
-  if (hit.id) { var e = $(hit.id); if (e) { e.classList.add("err"); e.focus(); } if (hit.id === "pan" && !d.pan && !d.aadhaar) $("aadhaar").classList.add("err"); }
+  if (hit.id) { var e = $(hit.id + "Txt") || $(hit.id); if (e) { e.classList.add("err"); e.focus(); } if (hit.id === "pan" && !d.pan && !d.aadhaar) $("aadhaar").classList.add("err"); }
   return hit.m;
 }
 function formData() { var data = {}; new FormData($("entry")).forEach(function (v, k) { data[k] = String(v).trim(); }); return data; }
@@ -1240,6 +1248,64 @@ function printProfile(emp, imgs) {
 }
 
 start();
+
+/* ---------- dropdown fields (Contractor, Department) with a Custom choice ---------- */
+var RAWV = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+var PICKS = [];
+function makePick(id, list) {
+  var inp = $(id), sel = document.createElement("select"), box = document.createElement("div");
+  sel.id = id + "Sel"; sel.setAttribute("aria-label", id);
+  sel.innerHTML = '<option value="">Select</option>' + list.map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join("") + '<option value="__custom">Custom</option>';
+  box.className = "pk"; inp.parentNode.insertBefore(box, inp); box.appendChild(sel); box.appendChild(inp);
+  inp.placeholder = "Type here"; inp.hidden = true;
+  function sync() {
+    var v = RAWV.get.call(inp).trim();
+    if (!v) { if (inp.hidden) sel.value = ""; return; }
+    if (list.indexOf(v) > -1) { sel.value = v; inp.hidden = true; } else { sel.value = "__custom"; inp.hidden = false; }
+  }
+  sel.onchange = function () {
+    if (sel.value === "__custom") { inp.hidden = false; RAWV.set.call(inp, ""); inp.focus(); }
+    else { inp.hidden = true; RAWV.set.call(inp, sel.value); }
+    inp.classList.remove("err"); sel.classList.remove("err");
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  Object.defineProperty(inp, "value", { get: function () { return RAWV.get.call(inp); }, set: function (v) { RAWV.set.call(inp, v); if (!String(v || "").trim()) { inp.hidden = true; sel.value = ""; } else sync(); }, configurable: true });
+  PICKS.push(function () { if (!RAWV.get.call(inp)) { inp.hidden = true; sel.value = ""; } else sync(); });
+}
+/* Date fields: type by hand (DD/MM/YYYY) or tap the calendar button */
+var DATES = [];
+function makeDate(id) {
+  var real = $(id), txt = document.createElement("input"), wrap = document.createElement("div"), btn = document.createElement("button");
+  txt.type = "text"; txt.id = id + "Txt"; txt.inputMode = "numeric"; txt.maxLength = 10; txt.placeholder = "DD/MM/YYYY"; txt.autocomplete = "off";
+  btn.type = "button"; btn.className = "cal"; btn.setAttribute("aria-label", "Open calendar");
+  btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+  wrap.className = "dt"; real.parentNode.insertBefore(wrap, real); wrap.appendChild(txt); wrap.appendChild(btn); wrap.appendChild(real);
+  real.tabIndex = -1;
+  function toIso(t) {
+    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t); if (!m) return "";
+    var d = +m[1], mo = +m[2], y = +m[3], x = new Date(y, mo - 1, d);
+    if (y < 1900 || y > 2100 || x.getFullYear() !== y || x.getMonth() !== mo - 1 || x.getDate() !== d) return "";
+    return m[3] + "-" + m[2] + "-" + m[1];
+  }
+  function toTxt(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[3] + "/" + m[2] + "/" + m[1] : ""; }
+  txt.addEventListener("input", function () {
+    var dg = txt.value.replace(/\D/g, "").slice(0, 8), o = dg.slice(0, 2);
+    if (dg.length > 2) o += "/" + dg.slice(2, 4);
+    if (dg.length > 4) o += "/" + dg.slice(4);
+    txt.value = o; RAWV.set.call(real, toIso(o)); txt.classList.remove("err");
+  });
+  btn.onclick = function () {
+    RAWV.set.call(real, toIso(txt.value) || RAWV.get.call(real));
+    try { real.showPicker(); } catch (e) { try { real.focus(); real.click(); } catch (e2) {} }
+  };
+  real.addEventListener("change", function () { txt.value = toTxt(RAWV.get.call(real)); txt.classList.remove("err"); txt.dispatchEvent(new Event("input", { bubbles: true })); });
+  Object.defineProperty(real, "value", { get: function () { return RAWV.get.call(real); }, set: function (v) { RAWV.set.call(real, v); txt.value = toTxt(v); }, configurable: true });
+  DATES.push(function () { txt.value = toTxt(RAWV.get.call(real)); });
+}
+makePick("contractor", ["Pooja", "Anupam", "Company", "Production"]);
+makePick("department", ["Packing", "Shifting", "Loading", "Karigar", "House Keeping"]);
+makeDate("dob"); makeDate("joiningDate");
+$("entry").addEventListener("reset", function () { setTimeout(function () { PICKS.forEach(function (f) { f(); }); DATES.forEach(function (f) { f(); }); }, 0); });
 </script>
 </body>
 </html>
