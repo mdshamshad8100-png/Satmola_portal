@@ -126,6 +126,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #16a34a;outline-offset:2p
 @media(min-width:900px){#side{transform:none}#shade{display:none!important}main{margin-left:247px;max-width:none;padding:20px 26px}.mbtn{display:none}.srch{order:0;flex:0 1 420px;margin:0 auto}.tools{margin-left:0}.grid{grid-template-columns:390px 1fr}.charts{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}}
 @media(max-width:899px){.charts>.card+.card{margin-top:12px}.grid{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.framed #side,.framed #shade,.framed .mbtn,.framed .logo,.framed .top .sub{display:none!important}
+@media(min-width:900px){.framed main{margin-left:0;padding:14px 22px}}
+.framed .top{margin-bottom:8px}.framed .top h1{font-size:19px}
+.st.r{background:linear-gradient(120deg,#fee2e2,var(--card) 75%)}.st.r b{color:#b91c1c}
+[data-theme=dark] .st.r{background:var(--card)}
+.bud{margin-bottom:12px}.bud .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bud .bt{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+.bmeter{height:14px;border-radius:99px;background:var(--head);overflow:hidden;margin:12px 0 8px;border:1px solid var(--line)}
+.bmeter i{display:block;height:100%;border-radius:99px;background:#16a34a;transition:width .4s}
+.bmeter i.w{background:#f59e0b}.bmeter i.o{background:#dc2626}
+.bud .bn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:600;font-size:13px}
+.bud .bn .o{color:#dc2626}.bud .bn .w{color:#b45309}.bud .bn .g{color:#15803d}
+.bbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px}
+.rg{margin-top:12px}.rg .save{background:linear-gradient(180deg,#3b82f6,#2563eb);box-shadow:0 8px 16px rgba(37,99,235,.3)}
+.rpos{color:#15803d}
 #gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:16px}
 #gate .gc{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;max-width:380px;width:100%;padding:28px 22px;text-align:center}
 #gate .gi{width:64px;height:64px;border-radius:50%;background:var(--head);color:#2563eb;display:grid;place-items:center;margin:0 auto 14px}
@@ -161,6 +176,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #16a34a;outline-offset:2p
   </div>
 
   <div class="stats" id="stats"></div>
+  <div class="stats" id="fin"></div>
+  <div class="card bud" id="bud"></div>
 
   <div class="grid">
     <div class="card">
@@ -184,6 +201,21 @@ button:focus-visible,a:focus-visible{outline:2px solid #16a34a;outline-offset:2p
         <div class="hd2"><h2><span class="ib t" data-i="hist"></span>Recent Expenses</h2><button class="link" id="viewAll">View All <span data-i="arrow"></span></button></div>
         <div class="tw" id="list"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="grid rg">
+    <div class="card">
+      <h2><span class="ib" data-i="plus"></span>Add Amount Received</h2>
+      <div class="fld" style="margin-top:14px"><label for="rDate">Date</label><span data-i="cal"></span><input id="rDate" type="date"></div>
+      <div class="fld"><label for="rAmt">Amount Received (₹)</label><span class="rs">₹</span><input id="rAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Enter amount"></div>
+      <div class="fld"><label for="rFrom">Received From</label><span data-i="users"></span><input id="rFrom" type="text" maxlength="40" autocomplete="off" placeholder="Who gave the money? (optional)"></div>
+      <div class="fld"><label for="rNote">Note (Optional)</label><span data-i="doc"></span><input id="rNote" type="text" maxlength="80" placeholder="Add note..."></div>
+      <button class="save" id="rSave" data-i="send">Save Received Amount</button>
+    </div>
+    <div class="card">
+      <div class="hd2"><h2><span class="ib t" data-i="hist"></span>Received History</h2><button class="link" id="rAll">View All <span data-i="arrow"></span></button></div>
+      <div class="tw" id="rlist"></div>
     </div>
   </div>
 
@@ -219,13 +251,14 @@ document.querySelectorAll('[data-i]').forEach(function(e){e.insertAdjacentHTML('
 
 // Categories
 var DEFAULT_CATS=[{n:'Food & Dining',i:'food',c:'#f97316'},{n:'Travel',i:'bus',c:'#2563eb'},{n:'Shopping',i:'bag',c:'#ec4899'},{n:'Bills',i:'bolt',c:'#7c3aed'},{n:'Petrol',i:'car',c:'#16a34a'},{n:'Others',i:'oth',c:'#64748b'}];
+try{if(window.parent!==window)document.documentElement.className+=' framed'}catch(e){}
 var KEY='satmola_daily_expenses_v1',THEME='satmola_expenses_theme',CATKEY='satmola_expense_cats_v1';
 var CICONS=['tag','food','bus','bag','bolt','car','home','box','pin','heart','gift','gear'];
 var CPAL=['#f97316','#2563eb','#ec4899','#7c3aed','#16a34a','#0ea5e9','#eab308','#ef4444','#14b8a6','#64748b'];
 function loadCats(){return DEFAULT_CATS.slice()}
 function saveCats(){send(auth({act:'expense_cats_set',cats:CATS})).then(function(r){if(!r.ok)toast(r.error||'Could not save categories.')}).catch(function(){toast('Could not save categories. Check your internet.')})}
 var CATS=loadCats(),RK=[];
-var data=[],query='',catF='',showAll=false,photo='';
+var data=[],recv=[],budget=0,query='',catF='',showAll=false,photo='',showAllR=false;
 // Server connection (same Satmola server and same sign-in as Satmola All)
 var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwfr0u2afdCCSPJQ61JgyLSTt4fk9SF9YjgXWTJDh2fNOZL2ITrIUbHT-YbNo2OrtuAcA/exec';
 var session={token:'',key:'',owner:false};
@@ -237,7 +270,7 @@ function gate(title,text,btn){$('gate').style.display='grid';$('gateTitle').text
 $('gateBtn').onclick=function(){try{if(window.parent!==window){window.parent.location.href='index.html';return}}catch(e){}window.location.href='index.html'};
 var CACHE='exp_list_v1';
 function apply(r,quiet){
-  data=r.rows||[];
+  data=r.rows||[];recv=r.recv||[];budget=Number(r.budget)||0;
   if(r.cats&&r.cats.length){CATS=r.cats.map(function(c){return{n:c.n,i:c.i,c:c.c}})}
   var cur=$('fCat').value;fillSel(cur);render()}
 function loadList(){
@@ -249,8 +282,8 @@ function start(){
   session.key=ls('satmola_owner');session.token=ls('satmola_token');
   if(!session.key&&!session.token)return gate('Please sign in','Open Satmola All and sign in with your ID and password.',true);
   send(auth({act:'expense_access'})).then(function(r){
-    if(r.ok){session.owner=!!r.owner;var nm=r.owner?'Owner':(r.name||'');
-      $('meName').textContent=nm;$('meRole').textContent=r.owner?'Admin':'Signed in';
+    if(r.ok){session.owner=!!r.owner;var nm=shown(r);
+      $('meName').textContent=nm;$('meRole').textContent=r.owner?'Owner':'Satmola';
       $('meAv').firstChild.nodeValue=(nm.split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2)||'--').toUpperCase();
       $('gate').style.display='none';
       var c=null;try{c=JSON.parse(sessionStorage.getItem(CACHE)||'null')}catch(e){}
@@ -266,7 +299,11 @@ function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate
 function mk(o){var d=new Date();d=new Date(d.getFullYear(),d.getMonth()-o,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 function dk(o){var d=new Date();d.setDate(d.getDate()-o);return ymd(d)}
 function inr(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
-function fdate(s){var p=s.split('-');return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function prof(){try{return JSON.parse(localStorage.getItem('satmola_profile')||'{}')}catch(e){return{}}}
+function fdate(s){var p=s.split('-'),f=prof().df,M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if(f==='ymd')return s;if(f==='dmy')return p[2]+'-'+p[1]+'-'+p[0];return +p[2]+' '+M[p[1]-1]+' '+p[0]}
+function ftime(d){if(prof().tf==='24')return pad(d.getHours())+':'+pad(d.getMinutes());var h=d.getHours();return ((h%12)||12)+':'+pad(d.getMinutes())+' '+(h<12?'AM':'PM')}
+function shown(r){return (prof().name||'').trim()||(r.owner?'Md Shamshad':(r.name||''))}
 function cat(n){return CATS.filter(function(c){return c.n===n})[0]||{n:n,i:'tag',c:'#64748b'}}
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
 var tt;function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},2600)}
@@ -280,10 +317,11 @@ $('menu').onclick=function(){side(true)};$('shade').onclick=function(){side(fals
 
 // Theme + clock
 function setTheme(t){document.documentElement.setAttribute('data-theme',t);$('tl').classList.toggle('on',t==='light');$('td').classList.toggle('on',t==='dark');try{localStorage.setItem(THEME,t)}catch(e){}}
-var st=null;try{st=localStorage.getItem(THEME)}catch(e){}
+var st=null;try{st=localStorage.getItem(THEME);if(window.parent!==window&&localStorage.getItem('satmola_dark'))st=localStorage.getItem('satmola_dark')==='1'?'dark':'light'}catch(e){}
 setTheme(st||'light');
+window.addEventListener('message',function(e){if(e.data&&e.data.satmolaProfile){try{setTheme(localStorage.getItem('satmola_dark')==='1'?'dark':'light')}catch(x){}$('meName').textContent=e.data.name||$('meName').textContent;tick();render()}});
 $('tl').onclick=function(){setTheme('light')};$('td').onclick=function(){setTheme('dark')};
-function tick(){var n=new Date();$('clock').innerHTML=n.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+'<br><span style="font-weight:500;color:var(--mute)">'+n.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</span>'}
+function tick(){var n=new Date();$('clock').innerHTML=n.toLocaleDateString('en-IN',{weekday:'short'})+', '+fdate(ymd(n))+'<br><span style="font-weight:500;color:var(--mute)">'+ftime(n)+'</span>'}
 tick();setInterval(tick,30000);
 
 // Form
@@ -336,7 +374,7 @@ $('save').onclick=function(){
     if(!r.ok){if(r.expired)gate('Please sign in again','Your sign-in has expired. Open Satmola All and sign in again.',true);else toast(r.error||'Could not save. Please try again.');return}
     item.id=r.id;item.photo=r.photo||'';item.pd=ph&&r.photo?ph:'';item.by=r.by||'';
     data.unshift(item);try{sessionStorage.removeItem(CACHE)}catch(e){}
-    $('fAmt').value='';$('fPer').value='';$('fDesc').value='';resetPhoto();render();toast(r.message||'Expense saved.')
+    $('fAmt').value='';$('fPer').value='';$('fDesc').value='';resetPhoto();render();toast((r.message||'Expense saved.')+budgetWarn())
   }).catch(function(){saving=false;$('save').disabled=false;toast('Not saved. Check your internet and try again.')})};
 $('search').oninput=function(){query=this.value.trim().toLowerCase();render()};
 $('viewAll').onclick=function(){showAll=!showAll;render()};
@@ -361,7 +399,50 @@ function badge(p){return p===null?'':'<em class="'+(p>=0?'up':'dn')+'">'+(p>=0?'
 function spark(v,c){var m=Math.max.apply(null,v.concat(1)),n=v.length-1,p=v.map(function(y,i){return (i*110/n).toFixed(1)+','+(36-y/m*32).toFixed(1)}).join(' ');return '<svg class="sp" viewBox="0 0 110 40" preserveAspectRatio="none"><polyline points="'+p+'" fill="none" stroke="'+c+'" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"/></svg>'}
 function series(n,key,f){var a=[];for(var i=n-1;i>=0;i--){var k=key(i);a.push(f(k))}return a}
 
+// Received amounts, budget meter and balance
+function mkey(d){return d.slice(0,7)}
+function spentM(){var m=mk(0);return sum(function(x){return x.date.slice(0,7)===m})}
+function budgetWarn(){if(!(budget>0))return'';var p=spentM()/budget*100;return p>100?' Warning: you are over your monthly budget.':p>=80?' Careful: '+Math.round(p)+'% of your monthly budget is used.':''}
+function renderFin(){
+  var m=mk(0),rm=0,ra=0,sa=0;recv.forEach(function(x){ra+=x.amt;if(x.date.slice(0,7)===m)rm+=x.amt});data.forEach(function(x){sa+=x.amt});
+  var sm=spentM(),bal=ra-sa;
+  var C=[['g','#dcfce7','#16a34a','wallet','Received This Month',inr(rm),'<em class="up">Total '+inr(ra)+'</em>'],
+         ['b','#dbeafe','#2563eb','cal','Spent This Month',inr(sm),''],
+         [bal<0?'r':'p',bal<0?'#fee2e2':'#ede4ff',bal<0?'#dc2626':'#7c3aed','chart','Balance (Received - Spent)',(bal<0?'-':'')+inr(Math.abs(bal)),'<em class="'+(bal<0?'dn':'up')+'">'+(bal<0?'Over received':'In hand')+'</em>']];
+  $('fin').innerHTML=C.map(function(c){return '<div class="card st '+c[0]+'"><div class="ci" style="background:'+c[1]+';color:'+c[2]+'">'+ic(c[3])+'</div><div><span>'+c[4]+'</span><br><b>'+c[5]+'</b>'+c[6]+'</div></div>'}).join('');
+  var h='<div class="bh"><div class="bt">'+ic('tag',22)+'Monthly Budget</div><button class="bbtn" id="bSet" type="button">'+(budget>0?'Change budget':'Set budget')+'</button></div>';
+  if(budget>0){var p=sm/budget*100,cl=p>100?'o':p>=80?'w':'',left=budget-sm;
+    h+='<div class="bmeter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,Math.round(p))+'"><i class="'+cl+'" style="width:'+Math.min(100,p).toFixed(1)+'%"></i></div>'+
+       '<div class="bn"><span>'+inr(sm)+' of '+inr(budget)+' used ('+Math.round(p)+'%)</span><span class="'+(p>100?'o':p>=80?'w':'g')+'">'+(left>=0?'Left '+inr(left):'Over by '+inr(-left))+(p>100?' - over budget':p>=80?' - almost finished':'')+'</span></div>';
+  }else h+='<div class="sub" style="margin-top:8px">Set a monthly budget to see how much you have used.</div>';
+  $('bud').innerHTML=h;
+}
+$('bud').onclick=function(e){if(!e.target.closest('#bSet'))return;
+  var v=prompt('Monthly budget in rupees (0 to remove):',budget||'');if(v===null)return;v=parseFloat(String(v).replace(/,/g,''));
+  if(isNaN(v)||v<0){toast('Enter a valid amount.');return}
+  send(auth({act:'expense_budget_set',amount:v})).then(function(r){if(!r.ok){toast(r.error||'Could not save the budget.');return}budget=r.budget;try{sessionStorage.removeItem(CACHE)}catch(x){}render();toast(r.message||'Budget saved.')}).catch(function(){toast('Could not save. Check your internet.')})};
+function renderRecv(){
+  var rows=recv.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}),sh=showAllR?rows:rows.slice(0,5);
+  $('rAll').style.visibility=rows.length>5?'visible':'hidden';$('rAll').firstChild.nodeValue=showAllR?'Show Less ':'View All ';
+  $('rlist').innerHTML=sh.length?'<table><thead><tr><th>Date</th><th>From</th><th class="r">Amount (₹)</th><th class="r">Action</th></tr></thead><tbody>'+sh.map(function(x){
+    return '<tr><td>'+fdate(x.date)+'</td><td>'+esc(x.from||'-')+(x.note?'<div class="sub" style="font-size:12px">'+esc(x.note)+(session.owner&&x.by?' • By: '+esc(x.by):'')+'</div>':(session.owner&&x.by?'<div class="sub" style="font-size:12px">By: '+esc(x.by)+'</div>':''))+'</td><td class="r amt rpos">'+inr(x.amt)+'</td><td class="r"><button class="dot" data-rid="'+esc(x.id)+'" aria-label="Delete">×</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">No received amounts yet. Add your first entry.</div>'}
+$('rAll').onclick=function(){showAllR=!showAllR;renderRecv()};
+$('rDate').value=ymd(new Date());
+var savingR=false;
+$('rSave').onclick=function(){
+  if(savingR)return;var amt=parseFloat($('rAmt').value),d=$('rDate').value;
+  if(!d){toast('Pick a date.');return}if(!(amt>0)){toast('Enter an amount greater than 0.');$('rAmt').focus();return}
+  var item={date:d,amt:amt,from:$('rFrom').value.trim(),note:$('rNote').value.trim()};
+  savingR=true;$('rSave').disabled=true;toast('Saving...');
+  send(auth({act:'expense_recv_add',data:item}),60000).then(function(r){savingR=false;$('rSave').disabled=false;
+    if(!r.ok){if(r.expired)gate('Please sign in again','Your sign-in has expired. Open Satmola All and sign in again.',true);else toast(r.error||'Could not save. Please try again.');return}
+    item.id=r.id;item.by=r.by||'';recv.unshift(item);try{sessionStorage.removeItem(CACHE)}catch(x){}
+    $('rAmt').value='';$('rFrom').value='';$('rNote').value='';render();toast(r.message||'Received amount saved.')
+  }).catch(function(){savingR=false;$('rSave').disabled=false;toast('Not saved. Check your internet and try again.')})};
+$('rlist').onclick=function(e){var b=e.target.closest('[data-rid]');if(!b)return;var id=b.dataset.rid;if(!confirm('Delete this received amount?'))return;
+  send(auth({act:'expense_recv_delete',id:id})).then(function(r){if(!r.ok){toast(r.error||'Could not delete.');return}recv=recv.filter(function(x){return x.id!==id});try{sessionStorage.removeItem(CACHE)}catch(x){}render();toast('Entry deleted.')}).catch(function(){toast('Could not delete. Check your internet.')})};
 function render(){
+  renderFin();renderRecv();
   // Stat cards
   var t=dk(0),y=dk(1),m=mk(0),lm=mk(1);
   var today=sum(function(x){return x.date===t}),yest=sum(function(x){return x.date===y});

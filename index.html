@@ -12,6 +12,8 @@
 <link rel="apple-touch-icon" href="assets/satmola-all-192.png">
 <link rel="manifest" href="manifest-all.json">
 <script>try{if(/\/$/.test(location.pathname))location.replace(location.pathname+"index.html"+location.search+location.hash);}catch(e){}</script>
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -368,6 +370,49 @@ html.dark #vframes,html.dark #vframes iframe{background:#fff}
 #addBox select{margin-bottom:8px}
 .rpill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:rgba(11,37,69,.09);font-size:12px;font-weight:800}
 .nv em.pn{background:#E5484D}
+/* ===== v26: sidebar toggle, profile, app switcher, control panel ===== */
+.side{scrollbar-width:none;-ms-overflow-style:none}.side::-webkit-scrollbar{display:none}
+.side{transition:width .25s ease,padding .25s ease,border-color .25s}
+.burger{display:grid}
+@media(min-width:901px){body.sbc .side{width:0;padding-left:0;padding-right:0;overflow:hidden;border-right-color:transparent}}
+.me{cursor:pointer;border-radius:14px}.me:hover{background:rgba(19,57,107,.07)}
+.av.ph,.av img{object-fit:cover}.av img{width:100%;height:100%;border-radius:50%;display:block}
+#profBg{position:fixed;inset:0;background:rgba(11,37,69,.5);z-index:90;display:none;align-items:center;justify-content:center;padding:14px}
+#profBg.on{display:flex}
+#prof{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);color:var(--tx);border-radius:22px;padding:18px 20px 20px}
+#prof .ph{display:flex;align-items:center;justify-content:space-between}#prof h3{margin:0;font-size:18px}
+#pfX{border:0;background:none;font-size:28px;line-height:1;color:var(--mu);cursor:pointer;width:40px;height:40px}
+.pfp{display:flex;align-items:center;gap:14px;margin-top:8px}
+#pfAv{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:26px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2));overflow:hidden;flex:none}
+#pfAv img{width:100%;height:100%;object-fit:cover}
+#prof select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:15px "Plus Jakarta Sans",sans-serif}
+.acs{display:flex;gap:10px;flex-wrap:wrap}.acs button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--ln)}
+.acs button.on{border-color:var(--card);box-shadow:0 0 0 3px var(--navy2)}
+#vMenu{display:grid;place-items:center;width:36px;height:34px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;padding:0;flex:none}
+#vMenu svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+#vbar{gap:8px;height:calc(42px + env(safe-area-inset-top,0px))}
+#vSw{position:absolute;top:calc(44px + env(safe-area-inset-top,0px));left:8px;z-index:9;min-width:230px;max-width:calc(100vw - 16px);background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:6px;box-shadow:0 16px 40px rgba(11,37,69,.3)}
+#vSw[hidden]{display:none}
+#vSw button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--tx);font:600 14px "Plus Jakarta Sans",sans-serif;padding:9px 10px;border-radius:11px;min-height:44px;cursor:pointer}
+#vSw button:hover,#vSw button.on{background:rgba(19,57,107,.09)}
+#vSw img{width:28px;height:28px;border-radius:8px;object-fit:cover}#vSw .i{width:28px;height:28px;display:grid;place-items:center;color:var(--navy2)}#vSw .i svg{width:20px;height:20px}
+.pst{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:2px 0 14px}
+.pst div{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 10px;text-align:center;box-shadow:0 2px 10px rgba(11,37,69,.05)}
+.pst b{display:block;font-size:22px;font-weight:800;color:var(--navy2)}.pst span{font-size:11.5px;font-weight:600;color:var(--mu)}
+.pst .w b{color:#B77900}.pst .k b{color:var(--er)}
+.psr input{margin-bottom:10px;border-radius:14px;padding:12px 14px}
+.ucard{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 12px rgba(11,37,69,.06);color:var(--tx)}
+.ucard.pend{border:2px solid var(--ac)}
+.uh{display:flex;align-items:center;gap:12px}
+.uav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;flex:none;background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.uh .un{min-width:0;flex:1}.uh .un b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uh .un small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.ucard .tags{margin:10px 0 0}.ucard .tag{margin:0 6px 4px 0}
+.ucard .rolerow{margin:10px 0 4px}
+.ucard .lbl{font-size:11.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 0}
+.ucard .acts{margin-top:8px;border-top:1px dashed var(--ln);padding-top:6px}
+html.dark .ucard,html.dark .pst div{background:var(--card)}
+html.dark #vSw button:hover{background:rgba(255,255,255,.08)}
+@media(max-width:560px){.pst{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -382,7 +427,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
  <div class="shell">
   <div id="scrim"></div>
   <aside class="side" id="side" aria-label="Main menu">
-    <div class="brand"><img id="brandLogo" alt="Satmola"><div><b>SATMOLA <i>All</i></b><small>Work Smarter... Grow Together...</small></div></div>
+    <div class="brand"><img id="brandLogo" alt="Satmola"><div><b>SATMOLA <i>All</i></b></div></div>
     <nav id="nav"></nav>
     <div class="sfoot">
       <div class="mode" id="modeRow"><span class="mi" id="modeIc"></span><span>Light</span><button type="button" class="sw" id="modeSw" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button><span>Dark</span></div>
@@ -391,7 +436,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
   </aside>
   <main class="main">
     <header class="tb">
-      <button type="button" class="burger" id="burger" aria-label="Open menu"></button>
+      <button type="button" class="burger" id="burger" aria-label="Show or hide the menu" aria-expanded="true"></button>
       <div class="srch"><span class="si" id="srchIc"></span><input id="gs" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps"><kbd>Ctrl + K</kbd></div>
       <div class="tb-r"><button class="pill" id="dots" aria-label="Account menu" aria-haspopup="true"></button><div id="menu" hidden role="menu"></div></div>
     </header>
@@ -499,7 +544,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
 
 <section class="screen" id="panel"><div class="pg">
   <div class="top"><h2 style="margin:0">Control panel</h2><button class="btn alt sm" data-go="home" style="margin:0">Home</button></div>
-  <p class="sub" id="pStats"></p>
+  <div class="pst" id="pStats"></div>
   <button class="btn" id="addToggle" style="margin:0 0 12px">+ Add user</button>
   <div class="card" id="addBox">
     <h2 style="font-size:17px">New user</h2>
@@ -511,6 +556,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
     <button class="btn" id="doAdd">Create user</button>
     <div class="msg" id="nMsg" aria-live="polite"></div>
   </div>
+  <div class="psr"><input id="pSearch" type="search" placeholder="Search name, ID, mobile or role..." autocomplete="off" aria-label="Search people"></div>
   <div class="ftabs" id="pTabs"></div>
   <div id="userList"></div>
 </div></section>
@@ -518,7 +564,18 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
 </div>
 
 <div id="sheetBg"><div id="sheet" role="dialog" aria-label="Sign in"><h3>Sign in to continue</h3><p>Log in, or register and wait for the owner to approve you.</p><button class="btn" data-go="login">Login</button><button class="btn alt" data-go="register">Register</button><button class="btn alt" data-go="adminLogin">Admin login</button><button class="back" id="sheetX" style="width:100%;margin-top:8px">Cancel</button></div></div>
-<div id="viewer"><div id="vbar"><button id="vBack" aria-label="Back to Satmola All home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><span id="vTitle"></span></div><div id="vframes"></div></div>
+<div id="profBg"><div id="prof" role="dialog" aria-label="My profile">
+  <div class="ph"><h3>My profile</h3><button type="button" id="pfX" aria-label="Close">&times;</button></div>
+  <div class="pfp"><span id="pfAv"></span><div><button class="btn sm" id="pfPick" type="button" style="margin:0 6px 6px 0">Change photo</button><button class="btn sm alt" id="pfDel" type="button" style="margin:0 0 6px">Remove</button><input type="file" id="pfFile" accept="image/*" hidden></div></div>
+  <label for="pfName">Display name</label><input id="pfName" maxlength="40" autocomplete="off">
+  <label for="pfDate">Date format</label><select id="pfDate"><option value="dmy">04-12-2026</option><option value="dmon">04 Dec 2026</option><option value="ymd">2026-12-04</option></select>
+  <label for="pfTime">Time format</label><select id="pfTime"><option value="12">12-hour (3:45 PM)</option><option value="24">24-hour (15:45)</option></select>
+  <label>Accent colour</label><div class="acs" id="pfAc"></div>
+  <div class="mode" style="margin-top:14px"><span>Light</span><button type="button" class="sw" id="pfDark" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button><span>Dark</span></div>
+  <p class="sub" style="margin-top:12px">Saved on this phone or computer only.</p>
+  <button class="btn" id="pfSave" type="button">Save</button>
+</div></div>
+<div id="viewer"><div id="vbar"><button id="vMenu" aria-label="Switch app" aria-haspopup="true"></button><button id="vBack" aria-label="Back to Satmola All home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><span id="vTitle"></span></div><div id="vframes"></div><div id="vSw" hidden role="menu"></div></div>
 
 <script>
 /* ===== CONFIG ===== */
@@ -585,6 +642,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   }
   function applyTheme() {
     var t = needSetup() ? ["#000000", "#111111"] : theme(), r = document.documentElement.style;
+    if (!needSetup() && PROF.ac) { var ca = ACC.filter(function (a) { return a[1] === PROF.ac; })[0]; if (ca) t = [ca[1], ca[2]]; }
     r.setProperty("--navy", t[0]); r.setProperty("--navy2", t[1]);
     var m = $("themeMeta"); if (m) m.setAttribute("content", t[0]);
   }
@@ -658,7 +716,11 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   applyDark(ls("satmola_dark") === "1");
 
   function openDrawer(v) { document.body.classList.toggle("drawer", !!v); }
-  $("burger").innerHTML = ICO.menu; $("burger").onclick = function () { openDrawer(true); };
+  $("burger").innerHTML = ICO.menu; $("vMenu").innerHTML = ICO.menu;
+  function isMob() { return window.innerWidth <= 900; }
+  function setCollapsed(v) { document.body.classList.toggle("sbc", !!v); ls("satmola_sbc", v ? "1" : "0"); $("burger").setAttribute("aria-expanded", v ? "false" : "true"); }
+  if (ls("satmola_sbc") === "1") setCollapsed(true);
+  $("burger").onclick = function () { if (isMob()) openDrawer(!document.body.classList.contains("drawer")); else setCollapsed(!document.body.classList.contains("sbc")); };
   $("scrim").onclick = function () { openDrawer(false); };
   setIc("srchIc", "search"); setIc("qhIc", "rocket"); setIc("acIc", "pulse"); setIc("rcIc", "cal");
 
@@ -680,19 +742,66 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     b += '<button data-more="1">' + ICO.menu + 'Menu</button>';
     $("bnav").innerHTML = b;
   }
+  /* ---------- my profile (saved on this device, shared with the app pages) ---------- */
+  var ACC = [["Navy","#0B2545","#13396B"],["Green","#0F5132","#1E8E5A"],["Red","#7A1620","#C93C2F"],["Purple","#35204F","#6B3FA0"],["Orange","#8A4B08","#D9822B"],["Teal","#0B4F55","#1A8F94"]];
+  var PROF = { name: "", photo: "", df: "dmy", tf: "12", ac: "" };
+  try { var pj = JSON.parse(ls("satmola_profile") || "{}"); for (var pk in pj) if (pj[pk] !== undefined) PROF[pk] = pj[pk]; } catch (e) {}
+  function saveProf() { ls("satmola_profile", JSON.stringify(PROF)); }
+  function dispName() { return PROF.name || (S.role === "owner" ? "Md Shamshad" : S.user && S.user.name) || "User"; }
+  function fmtDate(d) {
+    var M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], dd = ("0" + d.getDate()).slice(-2), mm = ("0" + (d.getMonth() + 1)).slice(-2);
+    return PROF.df === "ymd" ? d.getFullYear() + "-" + mm + "-" + dd : PROF.df === "dmon" ? dd + " " + M[d.getMonth()] + " " + d.getFullYear() : dd + "-" + mm + "-" + d.getFullYear();
+  }
+  function fmtTime(d) { var h = d.getHours(), m = ("0" + d.getMinutes()).slice(-2); if (PROF.tf === "24") return ("0" + h).slice(-2) + ":" + m; return ((h % 12) || 12) + ":" + m + " " + (h < 12 ? "AM" : "PM"); }
+  function avHtml(cls, ini, bg) { return '<span class="av' + (cls || "") + '" style="background:' + bg + '">' + (PROF.photo ? '<img src="' + PROF.photo + '" alt="">' : esc(ini)) + '</span>'; }
+  function openProf() {
+    $("pfName").value = PROF.name || dispName(); $("pfDate").value = PROF.df; $("pfTime").value = PROF.tf;
+    pfDraft = { photo: PROF.photo, ac: PROF.ac, dark: document.documentElement.classList.contains("dark") };
+    pfPaint(); $("profBg").classList.add("on");
+  }
+  var pfDraft = {};
+  function pfPaint() {
+    var t = theme();
+    $("pfAv").innerHTML = pfDraft.photo ? '<img src="' + pfDraft.photo + '" alt="">' : esc(initials($("pfName").value || dispName()));
+    $("pfAc").innerHTML = ACC.map(function (a) { return '<button type="button" class="' + (pfDraft.ac === a[1] ? "on" : "") + '" data-ac="' + a[1] + '" title="' + a[0] + '" aria-label="' + a[0] + '" style="background:linear-gradient(135deg,' + a[1] + ',' + a[2] + ')"></button>'; }).join("") + '<button type="button" class="' + (!pfDraft.ac ? "on" : "") + '" data-ac="" title="Default" aria-label="Default" style="background:linear-gradient(135deg,' + t[0] + ',' + t[1] + ')"></button>';
+    $("pfDark").setAttribute("aria-checked", pfDraft.dark ? "true" : "false"); $("pfDark").classList.toggle("on", !!pfDraft.dark);
+  }
+  $("pfAc").addEventListener("click", function (e) { var b = e.target.closest("[data-ac]"); if (!b) return; pfDraft.ac = b.getAttribute("data-ac"); pfPaint(); });
+  $("pfDark").onclick = function () { pfDraft.dark = !pfDraft.dark; pfPaint(); };
+  $("pfName").addEventListener("input", pfPaint);
+  $("pfPick").onclick = function () { $("pfFile").click(); };
+  $("pfDel").onclick = function () { pfDraft.photo = ""; pfPaint(); };
+  $("pfFile").onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function () { var im = new Image(); im.onload = function () {
+      var c = document.createElement("canvas"), z = 192, q = Math.min(im.width, im.height), x = (im.width - q) / 2, y = (im.height - q) / 2;
+      c.width = c.height = z; c.getContext("2d").drawImage(im, x, y, q, q, 0, 0, z, z); pfDraft.photo = c.toDataURL("image/jpeg", .82); pfPaint();
+    }; im.src = rd.result; }; rd.readAsDataURL(f); this.value = "";
+  };
+  function closeProf() { $("profBg").classList.remove("on"); }
+  $("pfX").onclick = closeProf;
+  $("profBg").addEventListener("click", function (e) { if (e.target === $("profBg")) closeProf(); });
+  $("pfSave").onclick = function () {
+    PROF.name = $("pfName").value.trim().slice(0, 40); PROF.photo = pfDraft.photo || ""; PROF.df = $("pfDate").value; PROF.tf = $("pfTime").value; PROF.ac = pfDraft.ac || "";
+    saveProf(); ls("satmola_dark", pfDraft.dark ? "1" : "0"); applyDark(!!pfDraft.dark); closeProf(); applyTheme(); renderHome();
+    pushProf();
+  };
+  function pushProf() { document.querySelectorAll("#vframes iframe").forEach(function (f) { try { f.contentWindow.postMessage({ satmolaProfile: PROF, name: dispName() }, "*"); } catch (e) {} }); }
+  $("meCard").addEventListener("click", function () { if (S.role !== "guest") openProf(); });
+
   function renderTop() {
     var signed = S.role !== "guest", t = theme();
-    var nm = S.role === "owner" ? "Owner" : signed ? (S.user && S.user.name) || "User" : "Sign in";
-    var ini = S.role === "owner" ? "OW" : signed ? initials(nm) : "?";
-    var role = S.role === "owner" ? "Admin" : signed ? "@" + ((S.user && S.user.username) || "") : "Guest";
-    var av = '<span class="av" style="background:' + (S.role === "owner" ? "linear-gradient(135deg,#1B1B2F,#3A2F5B)" : "linear-gradient(135deg," + t[0] + "," + t[1] + ")") + '">' + esc(ini) + '</span>';
-    $("dots").innerHTML = av + '<span class="pn"><b>' + esc(nm) + '</b><small>' + esc(role) + '</small></span><span class="ch">' + ICO.chev + '</span>';
-    $("meCard").innerHTML = signed ? av + '<div><b>' + esc(nm) + '</b><small>' + (S.role === "owner" ? "Admin" : "Signed in") + '</small></div>' : '<div><b>Not signed in</b><small>Login to open apps</small></div>';
+    var nm = signed ? dispName() : "Sign in";
+    var ini = signed ? initials(nm) : "?";
+    var rl = S.role === "owner" ? "Owner" : signed ? ((S.user && S.user.role && S.user.role !== "HR") ? S.user.role : "Satmola") : "Guest";
+    var av = avHtml("", ini, S.role === "owner" ? "linear-gradient(135deg,#1B1B2F,#3A2F5B)" : "linear-gradient(135deg," + t[0] + "," + t[1] + ")");
+    $("dots").innerHTML = av + '<span class="pn"><b>' + esc(nm) + '</b><small>' + esc(rl) + '</small></span><span class="ch">' + ICO.chev + '</span>';
+    $("meCard").innerHTML = signed ? av + '<div><b>' + esc(nm) + '</b><small>My profile</small></div>' : '<div><b>Not signed in</b><small>Login to open apps</small></div>';
     document.body.classList.toggle("guestmode", !signed);
   }
   function renderBanner() {
-    var signed = S.role !== "guest", nm = S.role === "owner" ? "Owner" : signed ? (S.user && S.user.name) || "there" : "";
-    var dt = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var signed = S.role !== "guest", nm = signed ? dispName() : "";
+    var _n = new Date(), dt = _n.toLocaleDateString("en-GB", { weekday: "long" }) + ", " + fmtDate(_n) + " \u00b7 " + fmtTime(_n);
     var h = '<div><p class="dt">' + esc(dt) + '</p><h1>' + (signed ? "Welcome Back,<br>" + esc(nm) + "! &#128075;" : "Welcome to<br>Satmola All") + '</h1><p>' + (signed ? greeting() + ". Let&#39;s make Satmola All more productive today." : "Sign in to open your apps.") + '</p>';
     h += signed ? '<span class="ok1" id="sysPill"><i></i>All Systems Online</span>' : '<div class="acts"><button data-go="login">Login</button><button class="g" data-go="register">Register</button></div>';
     h += '</div><div class="tg">Together<br><b>We Grow</b></div>';
@@ -778,6 +887,12 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (signed && !list.length) html = '<div class="nores">No app has been given to you yet.<br>Please ask the owner to approve your apps.</div>';
     $("tiles").innerHTML = html;
   }
+  var _pf = {};
+  function prefetchApps() {
+    if (S.role === "guest") return;
+    var go2 = function () { APPS.forEach(function (a) { if (!canOpen(a.id) || _pf[a.id]) return; _pf[a.id] = 1; var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.url; l.as = "document"; document.head.appendChild(l); }); };
+    if (window.requestIdleCallback) requestIdleCallback(go2, { timeout: 4000 }); else setTimeout(go2, 2500);
+  }
   function renderHome() {
     if (needSetup()) { go("setup"); return; }
     document.body.classList.remove("setupmode");
@@ -785,9 +900,9 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var signed = S.role !== "guest";
     if (!S.view) S.view = "dash";
     $("brandLogo").src = LOGO;
-    renderTop(); renderNav(); renderBanner(); renderStats(); renderAct(); renderPre();
+    renderTop(); renderNav(); renderBanner(); renderStats(); renderAct(); renderPre(); prefetchApps();
     renderTiles();
-    $("who").innerHTML = S.role === "owner" ? "Signed in as Owner" : signed ? "Signed in as @" + esc(S.user && S.user.username) + (S.user && S.user.role ? ' <span class="rpill">' + esc(S.user.role) + "</span>" : "") : "Tap any app to log in or register";
+    $("who").innerHTML = S.role === "owner" ? "Signed in as " + esc(dispName()) : signed ? "Signed in as " + esc(dispName()) + (S.user && S.user.role && S.user.role !== "HR" ? ' <span class="rpill">' + esc(S.user.role) + "</span>" : "") : "Tap any app to log in or register";
     $("vDash").hidden = S.view !== "dash"; $("vRep").hidden = S.view !== "rep";
     $("actCard").style.display = $("rpCard").style.display = signed && canRep() ? "" : "none";
     $("gs").value = "";
@@ -913,7 +1028,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var h = "";
     if (S.role === "guest") { openSheet(); return; }
     if (S.role === "owner") h += '<button data-m="panel">Control panel</button>';
-    h += '<button data-m="refresh">Refresh my apps</button>';
+    h += '<button data-m="profile">My profile</button><button data-m="refresh">Refresh my apps</button>';
     h += '<button data-m="logout">Log out</button>';
     if (S.deferred) h += '<button data-m="install">Install app</button>';
     m.innerHTML = h; m.hidden = false;
@@ -922,6 +1037,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var b = e.target.closest("[data-m]"); if (!b) return; var k = b.getAttribute("data-m"); closeMenu();
     if (k === "logout") logout();
     else if (k === "refresh") refreshMe(true);
+    else if (k === "profile") openProf();
     else if (k === "install") { S.deferred.prompt(); S.deferred = null; }
     else go(k);
   });
@@ -994,11 +1110,21 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (f) { host.removeChild(f); f = null; }   // a fresh page each time, so the app opening animation plays on every open
     if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); }
     host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
-    $("viewer").classList.add("on"); $("vTitle").textContent = a.name; setBar("#0B2545");
+    $("viewer").classList.add("on"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; setBar("#0B2545");
+    f.addEventListener("load", function () { pushProf(); });
     try { history.pushState({ v: id }, ""); } catch (e) {}
   }
+  function swBuild(cur) {
+    var h = '<button type="button" data-sw="">' + '<span class="i">' + ICO.dash + '</span>Home</button>';
+    APPS.filter(function (a) { return canOpen(a.id); }).forEach(function (a) { h += '<button type="button" data-sw="' + a.id + '" class="' + (a.id === cur ? "on" : "") + '"><img src="' + a.img + '" alt="">' + esc(a.name) + '</button>'; });
+    $("vSw").innerHTML = h;
+  }
+  var curApp = "";
+  $("vMenu").onclick = function (e) { e.stopPropagation(); var m = $("vSw"); if (!m.hidden) { m.hidden = true; return; } swBuild(curApp); m.hidden = false; };
+  $("vSw").addEventListener("click", function (e) { var b = e.target.closest("[data-sw]"); if (!b) return; $("vSw").hidden = true; var k = b.getAttribute("data-sw"); if (!k) closeApp(); else if (k !== curApp) openApp(k); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#vSw") && !e.target.closest("#vMenu")) $("vSw").hidden = true; });
   function setBar(c) { var m = $("themeMeta"); if (m) m.setAttribute("content", c); }
-  function closeApp() { $("viewer").classList.remove("on"); applyTheme(); S.empAt = 0; if (S.role !== "guest") loadDash(true); refreshMe(); }
+  function closeApp() { curApp = ""; $("vSw").hidden = true; $("viewer").classList.remove("on"); applyTheme(); S.empAt = 0; if (S.role !== "guest") loadDash(true); refreshMe(); }
   function refreshMe(loud) {
     var tok = ls(TOK) || "";
     if (S.role !== "user" || !tok) return;
@@ -1023,12 +1149,15 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   function renderPanel() {
     var u = S.users || [], c = { p: 0, a: 0, b: 0 };
     u.forEach(function (x) { if (x.status === "Pending") c.p++; else if (x.status === "Approved") c.a++; else c.b++; });
-    $("pStats").textContent = u.length + " people. " + c.p + " waiting for approval.";
+    $("pStats").innerHTML = '<div><b>' + u.length + '</b><span>People</span></div><div class="w"><b>' + c.p + '</b><span>Waiting</span></div><div><b>' + c.a + '</b><span>Approved</span></div><div class="k"><b>' + c.b + '</b><span>Blocked</span></div>';
     var tabs = [["pending", "Waiting (" + c.p + ")"], ["approved", "Approved (" + c.a + ")"], ["blocked", "Blocked (" + c.b + ")"], ["all", "All (" + u.length + ")"]];
     $("pTabs").innerHTML = tabs.map(function (t) { return '<button class="' + (S.filter === t[0] ? "on" : "") + '" data-f="' + t[0] + '">' + t[1] + '</button>'; }).join("");
+    var q = ($("pSearch").value || "").trim().toLowerCase();
     var list = u.filter(function (x) { return S.filter === "all" || (S.filter === "pending" && x.status === "Pending") || (S.filter === "approved" && x.status === "Approved") || (S.filter === "blocked" && (x.status === "Blocked" || x.locked)); });
+    if (q) list = u.filter(function (x) { return [x.name, x.username, x.mobile, x.role, x.email].join(" ").toLowerCase().indexOf(q) > -1; });
     $("userList").innerHTML = list.length ? list.map(card).join("") : '<div class="row">No people here.</div>';
   }
+  $("pSearch").addEventListener("input", renderPanel);
   function card(x) {
     var U = esc(x.username), a = x.apps || [];
     var chips = APPS.map(function (p) { var on = a.indexOf(p.id) > -1; return '<button class="chip' + (on ? " on" : "") + '" data-act="app" data-k="' + p.id + '" data-u="' + U + '">' + esc(p.name) + (on ? " on" : " off") + '</button>'; }).join("");
@@ -1037,8 +1166,10 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (x.status === "Pending") acts = B("ok", "approve", "Approve") + B("dn", "remove", "Reject");
     else if (x.status === "Blocked") acts = B("ok", "unblock", "Unblock") + B("dn", "remove", "Remove");
     else acts = (x.locked ? B("ok", "unlock", "Unlock") : "") + B("alt", "reset", "Reset password") + B("dn", "block", "Block");
-    return '<div class="row' + (x.status === "Pending" ? " pend" : "") + '"><b>' + esc(x.name || "@" + x.username) + '</b><span class="tag ' + esc(x.status) + '">' + esc(x.status) + '</span>' + (x.setup ? '<span class="tag Setup">Setup pending</span>' : "") + (x.locked ? '<span class="tag lk">Locked 24h</span>' : "") + (x.resetRequested ? '<span class="tag Pending">Password request</span>' : "") +
-      '<br>@' + U + ' &middot; ' + esc(x.mobile) + '<div class="rolerow"><span>Role</span><select class="rolesel" data-role="1" data-u="' + U + '">' + roleOpts(x.role || "", false) + '</select></div>' + (x.email ? '<br>' + esc(x.email) + (x.emailVerified ? " (verified)" : "") : "") + '<div class="chips">' + chips + '</div>' + acts + '</div>';
+    var tg = '<span class="tag ' + esc(x.status) + '">' + esc(x.status) + '</span>' + (x.setup ? '<span class="tag Setup">Setup pending</span>' : "") + (x.locked ? '<span class="tag lk">Locked 24h</span>' : "") + (x.resetRequested ? '<span class="tag Pending">Password request</span>' : "");
+    return '<div class="ucard' + (x.status === "Pending" ? " pend" : "") + '"><div class="uh"><span class="uav">' + esc(initials(x.name || x.username)) + '</span><div class="un"><b>' + esc(x.name || "@" + x.username) + '</b><small>@' + U + (x.mobile ? ' &middot; ' + esc(x.mobile) : "") + (x.email ? ' &middot; ' + esc(x.email) + (x.emailVerified ? " (verified)" : "") : "") + '</small></div></div>' +
+      '<div class="tags">' + tg + '</div><div class="rolerow"><span>Role</span><select class="rolesel" data-role="1" data-u="' + U + '">' + roleOpts(x.role || "", false) + '</select></div>' +
+      '<div class="lbl">Apps</div><div class="chips">' + chips + '</div><div class="acts">' + acts + '</div></div>';
   }
   $("panel").addEventListener("change", function (e) {
     var sel = e.target.closest("[data-role]"); if (!sel) return;
