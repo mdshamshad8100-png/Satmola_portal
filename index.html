@@ -76,12 +76,14 @@ input:focus,.btn:focus-visible,.tile:focus-visible,button:focus-visible{outline:
 .ftabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .who{font-size:13px;color:var(--mu);text-align:center;margin-top:20px}
 /* app viewer */
-#viewer{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+#viewer{position:fixed;inset:0;z-index:72;background:var(--bg);display:none;flex-direction:column}
 #viewer.on{display:flex}
-#vBack{position:absolute;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);opacity:.92;cursor:pointer}
-#vBack:active{transform:scale(.94)}
-#vBack svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#vframes{position:absolute;inset:0;background:#fff}
+#vbar{flex:none;display:flex;align-items:center;gap:12px;height:calc(46px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:relative;z-index:5}
+#vBack{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px;border-radius:99px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background .2s,transform .15s}
+#vBack:hover{background:rgba(255,255,255,.26)}#vBack:active{transform:scale(.95)}
+#vBack svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vTitle{font:700 14px "Plus Jakarta Sans",sans-serif;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vframes{position:relative;flex:1;min-height:0;background:#fff}
 #vframes iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 #vframes iframe[hidden]{display:none}
 /* opening animation */
@@ -360,6 +362,12 @@ html.dark #vframes,html.dark #vframes iframe{background:#fff}
 }
 @media(max-width:380px){.qgrid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media print{.side,.tb,.bnav,.rc,.rbar{display:none!important}}
+
+.rolerow{display:flex;align-items:center;gap:10px;margin:8px 0 2px}.rolerow span{font-weight:700;font-size:13px;color:var(--mu)}
+.rolerow select{width:auto;min-width:150px;padding:8px 10px;font-size:14px}
+#addBox select{margin-bottom:8px}
+.rpill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:rgba(11,37,69,.09);font-size:12px;font-weight:800}
+.nv em.pn{background:#E5484D}
 </style>
 </head>
 <body>
@@ -498,6 +506,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
     <p class="sub">Only a login ID and a temporary password. The person adds their own name, mobile and email on first sign-in.</p>
     <label for="nId">Login ID (like raju01 or raju@1)</label><input id="nId" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off">
     <label for="nPw">Temporary password (6+ characters)</label><input id="nPw" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off">
+    <label for="nRole">Role (designation)</label><select id="nRole"></select><input id="nRoleC" placeholder="Type the role name" maxlength="30" autocomplete="off" hidden>
     <label>Apps this person can open</label><div class="chips" id="nApps"></div>
     <button class="btn" id="doAdd">Create user</button>
     <div class="msg" id="nMsg" aria-live="polite"></div>
@@ -509,7 +518,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
 </div>
 
 <div id="sheetBg"><div id="sheet" role="dialog" aria-label="Sign in"><h3>Sign in to continue</h3><p>Log in, or register and wait for the owner to approve you.</p><button class="btn" data-go="login">Login</button><button class="btn alt" data-go="register">Register</button><button class="btn alt" data-go="adminLogin">Admin login</button><button class="back" id="sheetX" style="width:100%;margin-top:8px">Cancel</button></div></div>
-<div id="viewer"><button id="vBack" aria-label="Back to Satmola All home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button><div id="vframes"></div></div>
+<div id="viewer"><div id="vbar"><button id="vBack" aria-label="Back to Satmola All home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><span id="vTitle"></span></div><div id="vframes"></div></div>
 
 <script>
 /* ===== CONFIG ===== */
@@ -563,6 +572,10 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   function greeting() { var h = new Date().getHours(); return h < 5 ? "Good night" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Good night"; }
   function mineOf() { return (S.user && S.user.apps) || []; }
   function canOpen(id) { return S.role === "owner" || mineOf().indexOf(id) > -1; }
+  /* roles: HR (and older people that have no role yet) see the full employee dashboard; other roles only see what belongs to them */
+  function roleOf() { return S.role === "owner" ? "Owner" : ((S.user && S.user.role) || ""); }
+  function isHR() { return S.role === "owner" || !S.user || !S.user.role || S.user.role === "HR"; }
+  function canRep() { return S.role === "owner" || (canOpen("employee") && isHR()); }
   function hashStr(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0; return h; }
   function initials(name) { var w = String(name || "").trim().split(/\s+/).filter(Boolean); if (!w.length) return "?"; var c = function (x) { return Array.from(x)[0].toUpperCase(); }; return w.length > 1 ? c(w[0]) + c(w[w.length - 1]) : c(w[0]); }
   function theme() {
@@ -654,16 +667,16 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var signed = S.role !== "guest", list = APPS.filter(function (a) { return !signed || canOpen(a.id); });
     var n = '<button class="nv' + (S.view === "dash" ? " on" : "") + '" data-v="dash"><span class="i">' + ICO.dash + '</span>Dashboard</button>';
     if (signed) {
-      list.forEach(function (a) { n += '<button class="nv" data-app="' + a.id + '"><img src="' + a.img + '" alt="">' + esc(a.name) + '</button>'; });
+      list.forEach(function (a) { n += '<button class="nv" data-app="' + a.id + '"><img src="' + a.img + '" alt="">' + esc(a.name) + (a.id === "employee" && S.pendEmp && canRep() ? '<em class="pn">' + S.pendEmp + '</em>' : "") + '</button>'; });
       if (S.role === "owner") n += '<button class="nv" data-go="panel"><span class="i">' + ICO.panel + '</span>Control Panel' + (pendCount() ? '<em>' + pendCount() + '</em>' : "") + '</button>';
-      n += '<hr><button class="nv' + (S.view === "rep" ? " on" : "") + '" data-v="rep"><span class="i">' + ICO.rep + '</span>Reports</button>';
+      n += '<hr>' + (canRep() ? '<button class="nv' + (S.view === "rep" ? " on" : "") + '" data-v="rep"><span class="i">' + ICO.rep + '</span>Reports</button>' : "");
       n += '<button class="nv" data-m="logout"><span class="i">' + ICO.out + '</span>Log out</button>';
     } else {
       n += '<hr><button class="nv" data-go="login"><span class="i">' + ICO.login + '</span>Login</button><button class="nv" data-go="register"><span class="i">' + ICO.user + '</span>Register</button><button class="nv" data-go="adminLogin"><span class="i">' + ICO.panel + '</span>Admin login</button>';
     }
     $("nav").innerHTML = n;
     var b = '<button data-v="dash" class="' + (S.view === "dash" ? "on" : "") + '">' + ICO.dash + 'Home</button>';
-    if (signed) { b += '<button data-v="rep" class="' + (S.view === "rep" ? "on" : "") + '">' + ICO.rep + 'Reports</button>'; if (S.role === "owner") b += '<button data-go="panel">' + ICO.panel + 'Panel</button>'; }
+    if (signed) { if (canRep()) b += '<button data-v="rep" class="' + (S.view === "rep" ? "on" : "") + '">' + ICO.rep + 'Reports</button>'; if (S.role === "owner") b += '<button data-go="panel">' + ICO.panel + 'Panel</button>'; }
     b += '<button data-more="1">' + ICO.menu + 'Menu</button>';
     $("bnav").innerHTML = b;
   }
@@ -689,15 +702,22 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var signed = S.role !== "guest"; if (!signed) { $("stats").innerHTML = ""; return; }
     var st = S.emp && S.emp.stats, n = APPS.filter(function (a) { return canOpen(a.id); }).length, c = [];
     var card = function (cl, ic, l, v) { return '<div class="sc ' + cl + '"><span class="ic">' + ICO[ic] + '</span><div><b>' + v + '</b><span class="l">' + l + '</span></div></div>'; };
-    if (st) { c.push(card("c-b", "users", "Total Employees", st.total)); c.push(card("c-g", "cal", "Joined This Month", st.joinedThisMonth)); }
-    else if (!S.noemp && APPS.some(function (a) { return a.id === "employee" && canOpen("employee"); })) { c.push(card("c-b", "users", "Total Employees", "&ndash;")); c.push(card("c-g", "cal", "Joined This Month", "&ndash;")); }
-    c.push(card("c-p", "grid", "Apps Available", n));
-    if (S.role === "owner") c.push(card("c-o", "bell", "Waiting Approval", S.pend == null ? "&ndash;" : S.pend));
-    else if (st) c.push(card("c-o", "shield", "ESI Covered", st.esi));
-    else c.push(card("c-o", "cal", "Today", new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" })));
-    $("stats").innerHTML = c.join("");
+    var hrApp = canOpen("employee") && isHR();
+    if (hrApp) {
+      if (st) { c.push(card("c-b", "users", "Total Employees", st.total)); c.push(card("c-g", "cal", "Joined This Month", st.joinedThisMonth)); }
+      else if (!S.noemp) { c.push(card("c-b", "users", "Total Employees", "&ndash;")); c.push(card("c-g", "cal", "Joined This Month", "&ndash;")); }
+      c.push(card("c-o", "bell", "Entries to Approve", S.pendEmp == null ? "&ndash;" : S.pendEmp));
+    } else if (canOpen("employee") && S.mine) {
+      c.push(card("c-o", "bell", "Waiting for HR", S.mine.pending)); c.push(card("c-g", "shield", "Approved", S.mine.approved)); c.push(card("c-b", "users", "Sent in Total", S.mine.total));
+    }
+    if (canOpen("expenses") && S.exp) { c.push(card("c-p", "rep", "Spent This Month", "&#8377;" + Number(S.exp.month).toLocaleString("en-IN", { maximumFractionDigits: 0 }))); if (!hrApp) c.push(card("c-b", "cal", "Entries This Month", S.exp.count)); }
+    if (S.role === "owner") c.push(card("c-r", "user", "Users to Approve", S.pend == null ? "&ndash;" : S.pend));
+    if (c.length < 4) c.push(card("c-p", "grid", "Apps Available", n));
+    if (c.length < 4 && S.role !== "owner") c.push(card("c-g", "user", "Your Role", esc(roleOf() || "Member")));
+    if (c.length < 4) c.push(card("c-o", "cal", "Today", new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short" })));
+    $("stats").innerHTML = c.slice(0, 4).join("");
   }
-  var EVT = { "Employee added": ["a-g", "plus", "New employee registered"], "Employee deleted": ["a-r", "trash", "Employee deleted"], "Employee updated": ["a-b", "edit", "Employee updated"], "Employee bulk added": ["a-p", "up", "Bulk upload completed"] };
+  var EVT = { "Employee added": ["a-g", "plus", "New employee registered"], "Employee deleted": ["a-r", "trash", "Employee deleted"], "Employee updated": ["a-b", "edit", "Employee updated"], "Employee bulk added": ["a-p", "up", "Bulk upload completed"], "Employee approved": ["a-g", "shield", "Employee approved"], "Employee rejected": ["a-r", "trash", "Employee rejected"], "Employee sent for approval": ["a-b", "bell", "Sent for approval"] };
   function renderAct() {
     var r = (S.emp && S.emp.recent) || [], h = "";
     if (!r.length) h = '<div class="nores" style="margin:0">' + (S.role === "guest" ? "Sign in to see activity." : S.emp || S.noemp ? "No activity yet." : "Loading...") + '</div>';
@@ -721,7 +741,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     $("rpChips").innerHTML = PRESETS.map(function (p) { return '<button data-pre="' + p[0] + '" class="' + (RP.pre === p[0] ? "on" : "") + '">' + p[1] + '</button>'; }).join("");
   }
   function showView(v) {
-    S.view = v === "rep" ? "rep" : "dash";
+    S.view = v === "rep" && canRep() ? "rep" : "dash";
     $("vDash").hidden = S.view !== "dash"; $("vRep").hidden = S.view !== "rep";
     renderNav(); openDrawer(false); window.scrollTo(0, 0);
   }
@@ -729,15 +749,34 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (S.role === "guest") return;
     var now = Date.now(); if (!force && S.empAt && now - S.empAt < 60000) return; S.empAt = now;
     var c = null; try { c = JSON.parse(sessionStorage.getItem("all_emp_v1") || "null"); } catch (e) {}
-    if (c && !S.emp) { S.emp = c; renderStats(); renderAct(); }
-    api(auth({ act: "employee_list" })).then(function (r) {
-      if (r && r.ok) { S.emp = { stats: r.stats, recent: r.recent, at: r.at }; S.noemp = false; try { sessionStorage.setItem("all_emp_v1", JSON.stringify(S.emp)); } catch (e) {} }
-      else if (r && (r.noaccess)) { S.noemp = true; S.emp = null; }
-      renderStats(); renderAct();
+    if (c && !S.emp && canOpen("employee") && isHR()) { S.emp = c; renderStats(); renderAct(); }
+    var hrApp = canOpen("employee") && isHR();
+    if (hrApp) api(auth({ act: "employee_list" })).then(function (r) {
+      if (r && r.ok) { S.emp = { stats: r.stats, recent: r.recent, at: r.at }; S.pendEmp = r.pending || 0; S.noemp = false; try { sessionStorage.setItem("all_emp_v1", JSON.stringify(S.emp)); } catch (e) {} }
+      else if (r && (r.noaccess || r.denied)) { S.noemp = true; S.emp = null; }
+      renderStats(); renderAct(); renderNav(); renderTiles();
+    });
+    else { S.noemp = true; S.emp = null; S.pendEmp = null; }
+    if (canOpen("employee") && !isHR()) api(auth({ act: "employee_mine" })).then(function (r) {
+      if (r && r.ok) { var m = { pending: 0, approved: 0, total: r.rows.length }; r.rows.forEach(function (x) { if (x.status === "Pending") m.pending++; else if (x.status === "Approved") m.approved++; }); S.mine = m; renderStats(); }
+    });
+    if (canOpen("expenses")) api(auth({ act: "expense_list" })).then(function (r) {
+      if (r && r.ok) { var mo = ymd(new Date()).slice(0, 7), t = 0, k = 0; r.rows.forEach(function (x) { if (String(x.date).slice(0, 7) === mo) { t += x.amt; k++; } }); S.exp = { month: t, count: k }; renderStats(); }
     });
     if (S.role === "owner") api({ act: "admin_list", key: ls(OWN) || "" }).then(function (r) {
       if (r && r.ok) { S.pend = (r.users || []).filter(function (x) { return x.status === "Pending"; }).length; renderStats(); renderNav(); }
     });
+  }
+  function renderTiles() {
+    var signed = S.role !== "guest";
+    var list = APPS.filter(function (a) { return !signed || canOpen(a.id); });
+    var html = list.map(function (a) {
+      var sub = a.id === "employee" && S.pendEmp && canRep() ? S.pendEmp + " waiting for approval" : a.sub;
+      return '<button class="qt t-' + a.id + '" data-app="' + a.id + '" data-n="' + esc(a.name.toLowerCase()) + '"><img src="' + a.img + '" alt=""><span>' + esc(a.name) + '<small>' + (signed ? esc(sub) : "Tap to sign in") + '</small></span><span class="ar">' + ICO.arrow + '</span></button>';
+    }).join("");
+    if (S.role === "owner") html += '<button class="qt t-panel" data-go="panel" data-n="control panel"><span class="ti">' + ICO.panel + '</span><span>Control Panel<small>Approvals and users</small></span><span class="ar">' + ICO.arrow + '</span></button>';
+    if (signed && !list.length) html = '<div class="nores">No app has been given to you yet.<br>Please ask the owner to approve your apps.</div>';
+    $("tiles").innerHTML = html;
   }
   function renderHome() {
     if (needSetup()) { go("setup"); return; }
@@ -747,16 +786,10 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (!S.view) S.view = "dash";
     $("brandLogo").src = LOGO;
     renderTop(); renderNav(); renderBanner(); renderStats(); renderAct(); renderPre();
-    var list = APPS.filter(function (a) { return !signed || canOpen(a.id); });
-    var html = list.map(function (a) {
-      return '<button class="qt t-' + a.id + '" data-app="' + a.id + '" data-n="' + esc(a.name.toLowerCase()) + '"><img src="' + a.img + '" alt=""><span>' + esc(a.name) + '<small>' + (signed ? esc(a.sub) : "Tap to sign in") + '</small></span><span class="ar">' + ICO.arrow + '</span></button>';
-    }).join("");
-    if (S.role === "owner") html += '<button class="qt t-panel" data-go="panel" data-n="control panel"><span class="ti">' + ICO.panel + '</span><span>Control Panel<small>Approvals and users</small></span><span class="ar">' + ICO.arrow + '</span></button>';
-    if (signed && !list.length) html = '<div class="nores">No app has been given to you yet.<br>Please ask the owner to approve your apps.</div>';
-    $("tiles").innerHTML = html;
-    $("who").innerHTML = S.role === "owner" ? "Signed in as Owner" : signed ? "Signed in as @" + esc(S.user && S.user.username) : "Tap any app to log in or register";
+    renderTiles();
+    $("who").innerHTML = S.role === "owner" ? "Signed in as Owner" : signed ? "Signed in as @" + esc(S.user && S.user.username) + (S.user && S.user.role ? ' <span class="rpill">' + esc(S.user.role) + "</span>" : "") : "Tap any app to log in or register";
     $("vDash").hidden = S.view !== "dash"; $("vRep").hidden = S.view !== "rep";
-    $("actCard").style.display = $("rpCard").style.display = signed ? "" : "none";
+    $("actCard").style.display = $("rpCard").style.display = signed && canRep() ? "" : "none";
     $("gs").value = "";
     loadDash(false);
   }
@@ -953,7 +986,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
       else say("aMsg", r.error || "Wrong Owner Key.");
     });
   };
-  function logout() { S.role = "guest"; S.user = null; S.emp = null; S.pend = null; S.empAt = 0; S.noemp = false; RP.rows = null; try { sessionStorage.removeItem("all_emp_v1"); } catch (e) {} ls(TOK, null); ls(USR, null); ls(OWN, null); try { sessionStorage.removeItem(OWN); } catch (e) {} go("home"); }
+  function logout() { S.role = "guest"; S.user = null; S.emp = null; S.pend = null; S.pendEmp = null; S.mine = null; S.exp = null; S.empAt = 0; S.noemp = false; RP.rows = null; try { sessionStorage.removeItem("all_emp_v1"); } catch (e) {} ls(TOK, null); ls(USR, null); ls(OWN, null); try { sessionStorage.removeItem(OWN); } catch (e) {} go("home"); }
 
   /* ---------- opening an app inside Satmola All ---------- */
   function openApp(id) {
@@ -961,7 +994,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     if (f) { host.removeChild(f); f = null; }   // a fresh page each time, so the app opening animation plays on every open
     if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); }
     host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
-    $("viewer").classList.add("on"); setBar("#ffffff");
+    $("viewer").classList.add("on"); $("vTitle").textContent = a.name; setBar("#0B2545");
     try { history.pushState({ v: id }, ""); } catch (e) {}
   }
   function setBar(c) { var m = $("themeMeta"); if (m) m.setAttribute("content", c); }
@@ -1005,8 +1038,17 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     else if (x.status === "Blocked") acts = B("ok", "unblock", "Unblock") + B("dn", "remove", "Remove");
     else acts = (x.locked ? B("ok", "unlock", "Unlock") : "") + B("alt", "reset", "Reset password") + B("dn", "block", "Block");
     return '<div class="row' + (x.status === "Pending" ? " pend" : "") + '"><b>' + esc(x.name || "@" + x.username) + '</b><span class="tag ' + esc(x.status) + '">' + esc(x.status) + '</span>' + (x.setup ? '<span class="tag Setup">Setup pending</span>' : "") + (x.locked ? '<span class="tag lk">Locked 24h</span>' : "") + (x.resetRequested ? '<span class="tag Pending">Password request</span>' : "") +
-      '<br>@' + U + ' &middot; ' + esc(x.mobile) + (x.email ? '<br>' + esc(x.email) + (x.emailVerified ? " (verified)" : "") : "") + '<div class="chips">' + chips + '</div>' + acts + '</div>';
+      '<br>@' + U + ' &middot; ' + esc(x.mobile) + '<div class="rolerow"><span>Role</span><select class="rolesel" data-role="1" data-u="' + U + '">' + roleOpts(x.role || "", false) + '</select></div>' + (x.email ? '<br>' + esc(x.email) + (x.emailVerified ? " (verified)" : "") : "") + '<div class="chips">' + chips + '</div>' + acts + '</div>';
   }
+  $("panel").addEventListener("change", function (e) {
+    var sel = e.target.closest("[data-role]"); if (!sel) return;
+    var un = sel.getAttribute("data-u"), u = (S.users || []).filter(function (x) { return x.username === un; })[0]; if (!u) return;
+    var role = sel.value;
+    if (role === "__custom") { role = (prompt("Type the role name:", "") || "").trim(); if (!role) { sel.innerHTML = roleOpts(u.role || "", false); return; } }
+    var d = { act: "admin_set", key: ls(OWN) || "", username: un, role: role };
+    if (ROLE_APPS[role] && confirm("Also give " + (u.name || u.username) + " the apps of the " + role + " role?\n(" + ROLE_APPS[role].map(function (k) { var a = APPS.filter(function (z) { return z.id === k; })[0]; return a ? a.name : k; }).join(", ") + ")\n\nOK = set these apps, Cancel = keep the current apps.")) d.apps = ROLE_APPS[role];
+    api(d).then(function (r) { if (r.denied) return logout(); if (!r.ok) alert(r.error || "Could not save."); loadUsers(); });
+  });
   $("panel").addEventListener("click", function (e) {
     var f = e.target.closest("[data-f]"); if (f) { S.filter = f.getAttribute("data-f"); return renderPanel(); }
     var b = e.target.closest("[data-act]"); if (!b) return;
@@ -1023,11 +1065,24 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   });
 
   /* ---------- add user (owner) ---------- */
+  var ROLES = ["HR", "Contractor", "Driver", "Accounts", "Stock", "Sales"];
+  var ROLE_APPS = { HR: ["employee", "expenses"], Contractor: ["employee"], Driver: ["driver"], Accounts: ["expenses"], Stock: ["stock"], Sales: ["sales"] };
+  function roleOpts(cur, withEmpty) {
+    var h = withEmpty ? '<option value="">Select role</option>' : '<option value="">No role</option>';
+    ROLES.forEach(function (r) { h += '<option value="' + r + '"' + (cur === r ? " selected" : "") + '>' + r + '</option>'; });
+    if (cur && ROLES.indexOf(cur) < 0) h += '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>';
+    return h + '<option value="__custom">Custom...</option>';
+  }
   var nSel = [];
   function renderAddApps() {
     $("nApps").innerHTML = APPS.map(function (p) { var on = nSel.indexOf(p.id) > -1; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-nk="' + p.id + '">' + esc(p.name) + (on ? " on" : " off") + '</button>'; }).join("");
   }
-  $("addToggle").onclick = function () { var b = $("addBox"); b.classList.toggle("on"); if (b.classList.contains("on")) renderAddApps(); };
+  $("addToggle").onclick = function () { var b = $("addBox"); b.classList.toggle("on"); if (b.classList.contains("on")) { $("nRole").innerHTML = roleOpts("", true); renderAddApps(); } };
+  $("nRole").addEventListener("change", function () {
+    var v = this.value; $("nRoleC").hidden = v !== "__custom";
+    if (ROLE_APPS[v]) { nSel = ROLE_APPS[v].slice(); renderAddApps(); }
+    if (v === "__custom") $("nRoleC").focus();
+  });
   $("nApps").addEventListener("click", function (e) {
     var c = e.target.closest("[data-nk]"); if (!c) return; var k = c.getAttribute("data-nk"), i = nSel.indexOf(k);
     if (i > -1) nSel.splice(i, 1); else nSel.push(k); renderAddApps();
@@ -1036,13 +1091,16 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var id = $("nId").value.trim().toLowerCase(), pw = $("nPw").value;
     if (!/^[a-z0-9][a-z0-9_.@-]{3,19}$/.test(id)) return say("nMsg", "Login ID must be 4 to 20 characters: letters, numbers and _ . @ -");
     if (pw.length < 6) return say("nMsg", "Temporary password must be at least 6 characters.");
+    var role = $("nRole").value === "__custom" ? $("nRoleC").value.trim() : $("nRole").value;
+    if ($("nRole").value === "__custom" && !role) return say("nMsg", "Type the role name.");
+    if (!role) return say("nMsg", "Please choose the role of this person.");
     var b = $("doAdd"); b.disabled = true; say("nMsg", "Creating...", true);
-    api({ act: "admin_add", key: ls(OWN) || "", username: id, pass: pw, apps: nSel }).then(function (r) {
+    api({ act: "admin_add", key: ls(OWN) || "", username: id, pass: pw, apps: nSel, role: role }).then(function (r) {
       b.disabled = false;
       if (r.denied) return logout();
       if (!r.ok) return say("nMsg", r.error || "Could not create the user.");
       say("nMsg", "Created. Give this to the person: Login ID " + id + " and the temporary password.", true);
-      $("nId").value = $("nPw").value = ""; nSel = []; renderAddApps(); S.filter = "approved"; loadUsers();
+      $("nId").value = $("nPw").value = $("nRoleC").value = ""; $("nRole").innerHTML = roleOpts("", true); $("nRoleC").hidden = true; nSel = []; renderAddApps(); S.filter = "approved"; loadUsers();
     });
   };
 

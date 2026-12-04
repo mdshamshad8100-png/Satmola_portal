@@ -322,6 +322,24 @@ th{font-weight:700;letter-spacing:.02em}
 .dt .cal{flex:none;width:52px;height:52px;border-radius:13px;border:1.5px solid var(--line);background:#FAFBFE;color:var(--navy);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .dt .cal:hover{border-color:var(--navy)}.dt .cal:active{transform:scale(.94)}
 .dt .real{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+
+/* approval: pending requests, my sent list, tab badge */
+.rcol{display:grid;gap:16px;align-content:start;min-width:0}
+.rq{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.rq:last-child{border-bottom:0}
+.rq .m{flex:1;min-width:0}.rq .m b{display:block;font-size:15.5px;color:var(--navy)}.rq .m small{display:block;color:var(--mu);line-height:1.4;margin-top:1px}
+.rq .rb{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.rq .rb button{height:38px;padding:0 15px;border-radius:11px;border:0;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;transition:transform .15s,filter .2s}
+.rq .rb button:active{transform:scale(.96)}.rq .rb button:hover{filter:brightness(.96)}
+.rq .ok{background:#DDF3E5;color:#0B6B33}.rq .no{background:#FDE6E6;color:#B42318}.rq .rv{background:#E6ECF9;color:var(--navy)}
+.stt{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.stt.Pending{background:#FFF1CC;color:#8A5A00}.stt.Approved{background:#DDF3E5;color:#0B6B33}.stt.Rejected{background:#FDE6E6;color:#B42318}
+.bar2 button{position:relative}
+.bd{position:absolute;top:0;left:calc(50% + 4px);min-width:19px;height:19px;border-radius:10px;background:#E5484D;color:#fff;font:700 11px/19px system-ui,sans-serif;text-align:center;padding:0 5px;font-style:normal}
+.pndTop{margin:8px 0 0;display:inline-flex;gap:8px;align-items:center;border:0;border-radius:99px;padding:8px 14px;background:#FFF1CC;color:#7A4B00;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.pndTop svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pndTop.pulse{animation:pndp 1.6s ease-in-out infinite}@keyframes pndp{50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.pndTop.pulse{animation:none}}
+.csub .bot,.csub #stats{display:none!important}
 </style>
 <script>
 try{ if(window.parent===window&&sessionStorage.getItem("spShown_emp")) document.documentElement.className+=" sp-skip"; else sessionStorage.setItem("spShown_emp","1"); }catch(x){}
@@ -336,7 +354,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
   <img class="lg" src="data:image/webp;base64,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" alt="">
   <div><h1>Employee Entry</h1><p>Satmola HR</p></div>
   <div class="who" id="who" hidden></div>
-</div><div class="hello"><span id="hi">Welcome</span><span id="today"></span></div></header>
+</div><div class="hello"><span id="hi">Welcome</span><span id="today"></span></div><button type="button" class="pndTop" id="pndTop" hidden><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span id="pndTopTxt"></span></button></header>
 
 <main>
   <section class="card gate" id="gate">
@@ -349,7 +367,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     <section class="stats" id="stats"><div class="st" style="--c:#2F6BFF"><div class="i"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 1.8 4.5 4.5"/></svg></div><div><b id="sT">-</b><span>Total Employees</span></div><em id="sTe"></em></div><div class="st" style="--c:#7C3AED"><div class="i"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b id="sJ">-</b><span>Joining This Month</span></div><em id="sJe"></em></div><div class="st" style="--c:#16A34A"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V5z"/><path d="M9 12l2 2 4-4"/></svg></div><div><b id="sE">-</b><span>ESI Covered</span></div><em id="sEe"></em></div><div class="st" style="--c:#F59E0B"><div class="i"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b id="sP">-</b><span>PF Covered</span></div><em id="sPe"></em></div></section>
     <div class="cols">
       <div class="sec on" id="secAdd">
-        <div class="card editbar" id="editBar" hidden><div><b id="editTitle">Edit employee</b><small>The Punch Code cannot be changed. Photos stay as they are unless you take a new one.</small></div><button type="button" class="btn sm" id="editCancel">Cancel</button></div>
+        <div class="card editbar" id="editBar" hidden><div><b id="editTitle">Edit employee</b><small>The Punch Code cannot be changed. Photos stay as they are unless you take a new one.</small></div><button type="button" class="btn sm" id="editReject" hidden>Reject</button><button type="button" class="btn sm" id="editCancel">Cancel</button></div>
         <form id="entry" novalidate autocomplete="off">
     <div class="prog" id="prog"><div class="t"><span>Required details</span><b id="progTxt">0 of 8</b></div><div class="b"><i id="progBar"></i></div></div>
     <div class="tabs wz" id="wz"><button type="button" data-s="1" class="on"><i>1</i><span>Basic Info</span></button><button type="button" data-s="2"><i>2</i><span>Job Details</span></button><button type="button" data-s="3"><i>3</i><span>Documents</span></button></div>
@@ -443,15 +461,25 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
     <button class="btn main" id="saveBtn" hidden><b id="saveTxt">Save Employee</b> <span>&rarr;</span></button>
   </form>
       </div>
+      <div class="rcol">
+      <div class="sec" id="secPend" hidden>
+      <section class="card"><div class="sh"><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg></i><h2>Waiting for approval</h2><span class="chip g" id="pndCnt" style="margin-left:auto">0</span><button type="button" class="btn sm" id="pndRef" style="margin-left:8px">Refresh</button></div>
+        <div id="pndMsg" role="status"></div><div id="pndList"></div><div id="pndDone"></div></section>
+      </div>
+      <div class="sec" id="secMine" hidden>
+      <section class="card"><div class="sh"><i><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></i><h2>My sent employees</h2><button type="button" class="btn sm" id="mineRef" style="margin-left:auto">Refresh</button></div>
+        <div id="mineMsg" role="status"></div><div id="mineList"></div></section>
+      </div>
       <div class="sec" id="secList">
       <section class="card" id="listCard">
         <div class="sh"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/></svg></i><h2>Employee List</h2><span class="chip g" id="cnt" style="margin-left:auto"></span></div>
         <div class="tools"><label class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="lq" autocomplete="off" placeholder="Search name, code, mobile or department"></label><select id="ldep"><option value="">All Departments</option></select><button type="button" class="btn sm" id="lref" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button></div>
         <div id="lmsg" role="status"></div>
-        <div class="tw"><table><thead><tr><th>#</th><th>Employee</th><th>Department</th><th>Branch</th><th>Duty</th><th>Mobile</th><th>Actions</th></tr></thead><tbody id="ltb"></tbody></table></div>
+        <div class="tw"><table><thead><tr><th>#</th><th>Employee</th><th>Department</th><th>Contractor</th><th>Joining Date</th><th>Mobile</th><th>Actions</th></tr></thead><tbody id="ltb"></tbody></table></div>
         <div class="lc" id="lcards"></div>
         <div class="pg"><span id="pgt"></span><div id="pgb"></div></div>
       </section>
+      </div>
       </div>
     </div>
     <div class="bot">
@@ -468,8 +496,10 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 <datalist id="depList"></datalist>
 <nav class="bar2" id="bar2" hidden>
   <button type="button" class="on" data-g="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add</button>
-  <button type="button" data-g="list"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
-  <button type="button" data-g="more"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>More</button>
+  <button type="button" data-g="pend" id="tabPend" hidden><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg>Pending<i class="bd" id="pndBadge" hidden>0</i></button>
+  <button type="button" data-g="mine" id="tabMine" hidden><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>Sent</button>
+  <button type="button" data-g="list" id="tabList"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+  <button type="button" data-g="more" id="tabMore"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>More</button>
 </nav>
 <div class="mdl" id="pfModal" hidden><div id="pfBox"></div></div>
 <div class="mdl" id="bulkModal" hidden><div><section class="card bulk" id="bulkBox"></section></div></div>
@@ -490,6 +520,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 // Same server as Satmola All. The sign-in comes from Satmola All (same browser), so no link or key is asked here.
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfr0u2afdCCSPJQ61JgyLSTt4fk9SF9YjgXWTJDh2fNOZL2ITrIUbHT-YbNo2OrtuAcA/exec";
 var $ = function (id) { return document.getElementById(id); };
+var ROLE = { hr: true, contractor: false, name: "" };
 var photoData = "", idPhoto = { pan: "", aadhaar: "", aadhaarBack: "", passbook: "", cheque: "", slip: "" }, session = { token: "", key: "", owner: false };
 
 function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
@@ -555,12 +586,17 @@ function start() {
   session.key = ls("satmola_owner"); session.token = ls("satmola_token");
   if (!session.key && !session.token) return gate("Please sign in", "Open Satmola All and sign in with your ID and password.", true);
   var cached = null; try { cached = JSON.parse(sessionStorage.getItem("emp_list_v2") || "null"); } catch (e) {}
-  var listReq = send(auth({ act: "employee_list" }), 90000).catch(function () { return null; });   // asked at the same time as the access check, so the list is ready sooner
+  var hint = ls("emp_hr") !== "0";   // last known role of this device; it is corrected by the access check below
+  var listReq = hint ? send(auth({ act: "employee_list" }), 90000).catch(function () { return null; }) : Promise.resolve(null);   // asked at the same time as the access check, so the list is ready sooner
   send(auth({ act: "employee_access" })).then(function (r) {
     if (r.ok) {
       session.owner = !!r.owner; $("gate").hidden = true; $("app").hidden = false; $("bar2").hidden = false; hello(r.owner ? "Owner" : (r.name || ""));
       $("who").hidden = false; $("who").innerHTML = r.owner ? "<b>Owner</b>" : "Signed in as <b></b>";
       if (!r.owner) $("who").querySelector("b").textContent = r.name || "";
+      applyRole(r);
+      if (!r.hr) { loadMine(); return; }
+      if (!hint) listReq = send(auth({ act: "employee_list" }), 90000).catch(function () { return null; });
+      setPending(r.pending || 0); loadPending();
       if (cached && cached.ok) paint(cached, true);
       else show($("lmsg"), "wait", "Loading employees...");
       listReq.then(function (res) { if (res && res.ok) paint(res); else if (!cached) show($("lmsg"), "bad", (res && res.error) || "Could not load the list. Tap refresh."); });
@@ -573,7 +609,7 @@ function start() {
 }
 
 /* phone: bottom tabs show one group at a time; computer shows everything */
-var GROUPS = { add: ["secAdd"], list: ["secList"], more: ["secQa", "secStat", "secAct"] };
+var GROUPS = { add: ["secAdd"], pend: ["secPend"], mine: ["secMine"], list: ["secList"], more: ["secQa", "secStat", "secAct"] };
 function showGroup(g) {
   document.querySelectorAll(".sec").forEach(function (x) { x.classList.remove("on"); });
   GROUPS[g].forEach(function (id) { $(id).classList.add("on"); });
@@ -767,7 +803,7 @@ $("idUp").onchange = function () { var f = this.files[0]; this.value = ""; handl
 
 /* ---------- save ---------- */
 function clearForm() {
-  $("entry").reset(); setTimeout(updateProgress, 0); setPhoto("");
+  $("entry").reset(); setTimeout(function () { if (ROLE.contractor) lockPunchNA(); updateProgress(); }, 0); setPhoto("");
   Object.keys(idPhoto).forEach(function (k) { setIdPhoto(k, ""); });
   toggleNumbers();
   idStatus("pan", "", "Type the number, or scan / upload the card photo and the number is read for you.");
@@ -846,22 +882,25 @@ $("entry").addEventListener("submit", function (e) {
   var controls = this.querySelectorAll("input, button, select");
   controls.forEach(function (c) { c.disabled = true; });
   var editing = !!edit;
-  show($("entryMsg"), "wait", editing ? "Updating, please wait..." : "Saving, please wait...");
-  var body = editing ? { act: "employee_update", rid: edit.rid, punch: edit.punch, data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip }
+  show($("entryMsg"), "wait", editing ? (edit && edit.pending ? "Approving, please wait..." : "Updating, please wait...") : (ROLE.contractor ? "Sending to HR, please wait..." : "Saving, please wait..."));
+  var approving = editing && edit.pending;
+  var body = approving ? { act: "employee_approve", rid: edit.rid, data: data } : editing ? { act: "employee_update", rid: edit.rid, punch: edit.punch, data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip }
     : { act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip };
   send(auth(body), 120000).then(function (res) {
     if (!res.ok) { if (res.expired || res.noaccess) return start(); show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); if (/already exists/i.test(res.error || "")) { $("punchCode").classList.add("err"); $("punchCode").focus(); } return; }
     if (editing) exitEdit(); else clearForm();
     show($("entryMsg"), "ok", res.message || "Saved successfully."); toast(res.message || "Saved successfully.");
     try { $("entryMsg").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {}
-    loadList(true);
+    if (ROLE.contractor) { loadMine(); return; }
+    loadList(true); loadPending();
   }).catch(function () {
     show($("entryMsg"), "bad", "No reply from the server. The entry may or may not be saved. Please check the list before trying again.");
-  }).finally(function () { controls.forEach(function (c) { c.disabled = false; }); if (edit) $("punchCode").readOnly = true; });
+  }).finally(function () { controls.forEach(function (c) { c.disabled = false; }); if (edit) $("punchCode").readOnly = edit.punch !== "N/A"; if (ROLE.contractor) lockPunchNA(); });
 });
 
 /* ---------- helpers ---------- */
 function make(tag, text, cls) { var el = document.createElement(tag); if (text != null) el.textContent = text; if (cls) el.className = cls; return el; }
+function fmtD(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); if (!m) return s || ""; return m[3] + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2] - 1] + " " + m[1]; }
 function dmy(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? m[3] + "-" + m[2] + "-" + m[1] : (s || ""); }
 function initials(n) { var p = String(n || "?").trim().split(/\s+/); return ((p[0] || "?")[0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); }
 function openZoom(src) { $("zoomImg").src = src; $("zoom").hidden = false; }
@@ -898,6 +937,7 @@ function paint(res, stale) {
   EMP.rows = res.rows || []; EMP.recent = res.recent || [];
   if (!stale) { try { sessionStorage.setItem("emp_list_v2", JSON.stringify(res)); } catch (e) {} }
   show($("lmsg"), "", ""); fillDeps(); renderStats(); renderList(); renderAct();
+  if (res.pending !== undefined && !stale) { if (res.pending !== PND.count) loadPending(); setPending(res.pending); }
 }
 function loadList(fresh) {
   return send(auth({ act: "employee_list", fresh: fresh ? 1 : 0 }), 90000).then(function (res) {
@@ -940,7 +980,7 @@ function filtered() {
   var q = $("lq").value.trim().toLowerCase(), d = $("ldep").value;
   return EMP.rows.filter(function (r) {
     if (d && r.dept !== d) return false;
-    return !q || [r.name, r.punch, r.mobile, r.dept, r.branch].join(" ").toLowerCase().indexOf(q) > -1;
+    return !q || [r.name, r.punch, r.mobile, r.dept, r.contractor].join(" ").toLowerCase().indexOf(q) > -1;
   });
 }
 var ICON = { v: '<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>', e: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>', d: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>' };
@@ -963,10 +1003,10 @@ function renderList() {
     tr.appendChild(make("td", String((lv.page - 1) * PER + i + 1)));
     var td = make("td"), w = make("div", null, "who2"), t = make("div");
     t.appendChild(make("b", r.name)); t.appendChild(make("small", r.punch)); w.appendChild(avatar(r, "sm")); w.appendChild(t); w.onclick = function () { openProfile(r); }; td.appendChild(w); tr.appendChild(td);
-    [r.dept, r.branch, r.duty, r.mobile].forEach(function (v) { tr.appendChild(make("td", v || "-")); });
+    [r.dept, r.contractor, fmtD(r.joined), r.mobile].forEach(function (v) { tr.appendChild(make("td", v || "-")); });
     var ta = make("td"); ta.appendChild(actions(r)); tr.appendChild(ta); tb.appendChild(tr);
     var c = make("div", null, "ec"), m = make("div", null, "m");
-    m.appendChild(make("b", r.name)); m.appendChild(make("small", r.punch + (r.dept ? " - " + r.dept : "") + (r.branch ? " - " + r.branch : "")));
+    m.appendChild(make("b", r.name)); m.appendChild(make("small", [r.punch, r.dept, r.contractor, fmtD(r.joined)].filter(Boolean).join(" \u2022 ")));
     c.appendChild(avatar(r)); c.appendChild(m); c.appendChild(actions(r)); cd.appendChild(c);
     m.onclick = function () { openProfile(r); };
   });
@@ -1063,7 +1103,7 @@ function fillForm(emp) {
   var br = emp["Branch"] || "", sel = $("branch");
   if (br && !Array.prototype.some.call(sel.options, function (o) { return o.value === br; })) { var op = document.createElement("option"); op.value = op.textContent = br; sel.appendChild(op); }   // an older free-text location is kept
   sel.value = br;
-  $("punchCode").readOnly = true; $("editBar").hidden = false; $("editTitle").textContent = "Editing " + emp["Name"] + " (" + emp["Punch Code"] + ")"; $("saveTxt").textContent = "Update Employee";
+  $("punchCode").readOnly = emp["Punch Code"] !== "N/A"; $("editBar").hidden = false; $("editTitle").textContent = "Editing " + emp["Name"] + " (" + emp["Punch Code"] + ")"; $("saveTxt").textContent = "Update Employee";
   updateProgress(); show($("entryMsg"), "", "");
   fetchPhoto(emp["PhotoId"]).then(function (d) { if (d && edit && !photoData) showPreview(d); });
   fetchPhoto(emp["PanPhotoId"]).then(function (d) { if (d && edit && !idPhoto.pan) showIdThumb("pan", d); });
@@ -1073,7 +1113,8 @@ function fillForm(emp) {
   });
   showGroup("add");
 }
-function exitEdit() { edit = null; $("editBar").hidden = true; $("punchCode").readOnly = false; $("saveTxt").textContent = "Save Employee"; clearForm(); }
+var EDIT_NOTE = $("editBar").querySelector("small").textContent;
+function exitEdit() { $("editBar").querySelector("small").textContent = EDIT_NOTE; edit = null; $("editBar").hidden = true; $("punchCode").readOnly = false; $("editReject").hidden = true; $("saveTxt").textContent = "Save Employee"; clearForm(); }
 $("editCancel").onclick = function () { exitEdit(); show($("entryMsg"), "", ""); };
 
 /* ---------- Excel: report, bulk upload, print list ---------- */
@@ -1103,8 +1144,8 @@ function printHtml(html) {
 }
 $("qaPrint").onclick = function () {
   var L = filtered(); if (!L.length) return toast("There is nothing to print.");
-  var rows = L.map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + esc(r.punch) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.dept) + "</td><td>" + esc(r.branch) + "</td><td>" + esc(r.duty) + "</td><td>" + esc(r.mobile) + "</td><td>" + esc(dmy(r.joined)) + "</td></tr>"; }).join("");
-  printHtml("<!doctype html><html><head><meta charset=utf-8><title>Employee list</title><style>@page{size:A4 landscape;margin:10mm}body{font:12px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:12px 16px;border-bottom:4px solid #E8A317;display:flex;justify-content:space-between;align-items:center}.h b{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#E8EEFA;text-align:left;padding:7px;font-size:11px}td{padding:6px 7px;border-bottom:1px solid #E1E6F0}tr{break-inside:avoid}</style></head><body><div class=h><b>SATMOLA - Employee List</b><span>" + L.length + " employees  -  " + new Date().toLocaleDateString("en-GB") + "</span></div><table><thead><tr><th>#</th><th>Punch Code</th><th>Name</th><th>Department</th><th>Branch</th><th>Duty Hours</th><th>Mobile</th><th>Joining Date</th></tr></thead><tbody>" + rows + "</tbody></table></body></html>");
+  var rows = L.map(function (r, i) { return "<tr><td>" + (i + 1) + "</td><td>" + esc(r.punch) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.dept) + "</td><td>" + esc(r.contractor) + "</td><td>" + esc(r.duty) + "</td><td>" + esc(r.mobile) + "</td><td>" + esc(dmy(r.joined)) + "</td></tr>"; }).join("");
+  printHtml("<!doctype html><html><head><meta charset=utf-8><title>Employee list</title><style>@page{size:A4 landscape;margin:10mm}body{font:12px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:12px 16px;border-bottom:4px solid #E8A317;display:flex;justify-content:space-between;align-items:center}.h b{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#E8EEFA;text-align:left;padding:7px;font-size:11px}td{padding:6px 7px;border-bottom:1px solid #E1E6F0}tr{break-inside:avoid}</style></head><body><div class=h><b>SATMOLA - Employee List</b><span>" + L.length + " employees  -  " + new Date().toLocaleDateString("en-GB") + "</span></div><table><thead><tr><th>#</th><th>Punch Code</th><th>Name</th><th>Department</th><th>Contractor</th><th>Duty Hours</th><th>Mobile</th><th>Joining Date</th></tr></thead><tbody>" + rows + "</tbody></table></body></html>");
 };
 
 var BULK_HEADS = ["Punch Code", "Name", "Care Of", "Gender", "Date of Birth", "Mobile", "Contractor", "Department", "Branch", "Joining Date", "Duty Hours", "CTC", "Basic Salary", "Overtime", "Salary Mode", "Account Number", "IFSC", "ESI", "ESI Number", "PF", "PF Number", "PAN", "Aadhaar"];
@@ -1302,10 +1343,114 @@ function makeDate(id) {
   Object.defineProperty(real, "value", { get: function () { return RAWV.get.call(real); }, set: function (v) { RAWV.set.call(real, v); txt.value = toTxt(v); }, configurable: true });
   DATES.push(function () { txt.value = toTxt(RAWV.get.call(real)); });
 }
-makePick("contractor", ["Pooja", "Anupam", "Company", "Production"]);
-makePick("department", ["Packing", "Shifting", "Loading", "Karigar", "House Keeping"]);
+makePick("contractor", ["Hoja Pooja", "Anupam", "Company", "Production"]);
+makePick("department", ["Packing", "Shifting", "Loading", "Karigar"]);
 makeDate("dob"); makeDate("joiningDate");
 $("entry").addEventListener("reset", function () { setTimeout(function () { PICKS.forEach(function (f) { f(); }); DATES.forEach(function (f) { f(); }); }, 0); });
+
+/* ---------- roles and approval (v24) ---------- */
+var PND = { count: 0, rows: [] };
+function lockPunchNA() { $("punchCode").value = "N/A"; $("punchCode").readOnly = true; }
+function applyRole(r) {
+  ROLE.hr = !!r.hr; ROLE.contractor = !r.hr; ROLE.name = r.name || "";
+  try { localStorage.setItem("emp_hr", r.hr ? "1" : "0"); } catch (e) {}
+  document.body.classList.toggle("csub", ROLE.contractor);
+  $("secPend").hidden = ROLE.contractor; $("tabPend").hidden = ROLE.contractor;
+  $("secMine").hidden = !ROLE.contractor; $("tabMine").hidden = !ROLE.contractor;
+  $("secList").hidden = ROLE.contractor; $("tabList").hidden = ROLE.contractor; $("tabMore").hidden = ROLE.contractor;
+  $("secQa").hidden = ROLE.contractor; $("secStat").hidden = ROLE.contractor; $("secAct").hidden = ROLE.contractor;
+  if (ROLE.contractor) {
+    lockPunchNA(); $("saveTxt").textContent = "Send for approval";
+    $("punchCode").title = "HR will add the Punch Code later";
+    var note = document.createElement("div"); note.className = "msg wait"; note.id = "csNote"; note.style.margin = "0 0 12px";
+    note.textContent = "Fill the form and send it. HR will check it and approve it. The Punch Code is added by HR later.";
+    if (!$("csNote")) $("wz").parentNode.insertBefore(note, $("wz"));
+    showGroup("add");
+  }
+}
+function setPending(n) {
+  PND.count = n;
+  $("pndCnt").textContent = String(n); $("pndBadge").textContent = n > 99 ? "99+" : String(n); $("pndBadge").hidden = !n;
+  $("pndTop").hidden = !n || !ROLE.hr; $("pndTop").classList.toggle("pulse", n > 0);
+  $("pndTopTxt").textContent = n + (n === 1 ? " employee is waiting for your approval" : " employees are waiting for your approval");
+}
+$("pndTop").onclick = function () { showGroup("pend"); try { $("secPend").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
+function pendCard(p) {
+  var d = p.data || {}, c = make("div", null, "rq"), m = make("div", null, "m"), rb = make("div", null, "rb");
+  c.appendChild(avatar({ name: d.name, photoId: (p.photos || {})["Photo"] || "" }));
+  m.appendChild(make("b", d.name));
+  m.appendChild(make("small", [d.department, d.contractor, d.joiningDate ? "Joining " + fmtD(d.joiningDate) : ""].filter(Boolean).join(" • ")));
+  m.appendChild(make("small", "Sent by " + (p.by || "-") + " • " + String(p.at || "").replace(/:\d\d$/, "")));
+  var rv = make("button", "Review / Edit", "rv"), ok = make("button", "Approve", "ok"), no = make("button", "Reject", "no");
+  [rv, ok, no].forEach(function (b) { b.type = "button"; rb.appendChild(b); });
+  rv.onclick = function () { reviewPending(p); };
+  ok.onclick = function () { decide("employee_approve", p, ok, no); };
+  no.onclick = function () { decide("employee_reject", p, ok, no); };
+  m.appendChild(rb); c.appendChild(m); return c;
+}
+function decide(act, p, b1, b2) {
+  var nm = (p.data || {}).name || "this employee", reason = "";
+  if (act === "employee_approve") { if (!confirm("Approve " + nm + " and add to the employee list?")) return; }
+  else { reason = prompt("Reason for rejecting " + nm + " (optional):", ""); if (reason === null) return; }
+  b1.disabled = b2.disabled = true;
+  send(auth({ act: act, rid: p.rid, reason: reason }), 90000).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); b1.disabled = b2.disabled = false; return toast(res.error || "Could not do this."); }
+    toast(res.message || "Done."); loadPending(); loadList(true);
+  }).catch(function () { b1.disabled = b2.disabled = false; toast("No reply from the server. Please check and try again."); });
+}
+function loadPending() {
+  if (!ROLE.hr) return Promise.resolve();
+  return send(auth({ act: "employee_pending" }), 90000).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("pndMsg"), "bad", res.error || "Could not load requests."); }
+    show($("pndMsg"), "", ""); PND.rows = res.rows; setPending(res.count || 0);
+    var box = $("pndList"); box.textContent = "";
+    if (!res.rows.length) box.appendChild(make("div", "No requests are waiting.", "empty"));
+    res.rows.forEach(function (p) { box.appendChild(pendCard(p)); });
+    var dn = $("pndDone"); dn.textContent = "";
+    if (res.done && res.done.length) {
+      dn.appendChild(make("h3", "Recent decisions", "sh2")); dn.lastChild.style.cssText = "margin:16px 0 4px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em";
+      res.done.forEach(function (x) {
+        var r = make("div", null, "rq"), m = make("div", null, "m");
+        m.appendChild(make("b", x.name)); m.lastChild.style.fontSize = "14px";
+        m.appendChild(make("small", (x.status === "Approved" ? "Approved" : "Rejected") + " by " + (x.decidedBy || "-") + " • " + String(x.decidedOn || "").replace(/:\d\d$/, "") + (x.reason ? " • " + x.reason : "")));
+        r.appendChild(m); var st = make("span", x.status, "stt " + x.status); r.appendChild(st); dn.appendChild(r);
+      });
+    }
+  }).catch(function () { show($("pndMsg"), "bad", "Could not load requests. Check your internet."); });
+}
+$("pndRef").onclick = function () { loadPending(); loadList(true); };
+// HR can fix a detail (or add the Punch Code) in the normal form and approve from there
+function reviewPending(p) {
+  var d = p.data || {}, emp = { "Record ID": p.rid };
+  var map = { punchCode: "Punch Code", name: "Name", careOf: "Care Of", gender: "Gender", dob: "Date of Birth", mobile: "Mobile", contractor: "Contractor", department: "Department", branch: "Branch", joiningDate: "Joining Date", dutyHours: "Duty Hours", ctc: "CTC", basicSalary: "Basic Salary", overtime: "Overtime", salaryMode: "Salary Mode", accountNumber: "Account Number", ifsc: "IFSC", esi: "ESI", esiNumber: "ESI Number", pf: "PF", pfNumber: "PF Number", pan: "PAN", aadhaar: "Aadhaar" };
+  Object.keys(map).forEach(function (k) { emp[map[k]] = d[k] || ""; });
+  var ph = p.photos || {};
+  emp.PhotoId = ph["Photo"]; emp.PanPhotoId = ph["PAN Photo"]; emp.AadhaarPhotoId = ph["Aadhaar Photo"]; emp.AadhaarBackPhotoId = ph["Aadhaar Back Photo"]; emp.PassbookPhotoId = ph["Passbook Photo"]; emp.ChequePhotoId = ph["Cheque Photo"]; emp.SlipPhotoId = ph["Salary Slip Photo"];
+  fillForm(emp);
+  edit.pending = true;
+  $("editTitle").textContent = "Reviewing " + (d.name || "") + " (sent by " + (p.by || "-") + ")";
+  $("editBar").querySelector("small").textContent = "Change anything if needed, add the Punch Code if you have it, then tap Approve. Photos stay as sent.";
+  $("saveTxt").textContent = "Approve & Add"; $("editReject").hidden = false;
+  $("punchCode").readOnly = false;
+}
+$("editReject").onclick = function () { if (!edit || !edit.pending) return; var p = PND.rows.filter(function (x) { return x.rid === edit.rid; })[0]; if (p) { var rid = p.rid; exitEdit(); decide("employee_reject", p, $("editReject"), $("editReject")); } };
+setInterval(function () { if (!document.hidden && ROLE.hr && !edit) { send(auth({ act: "employee_access" }), 30000).then(function (r) { if (r.ok && r.hr && r.pending !== PND.count) { setPending(r.pending); loadPending(); } }).catch(function () {}); } }, 60000);
+
+/* contractor: what happened to the employees he sent */
+function loadMine() {
+  return send(auth({ act: "employee_mine" }), 60000).then(function (res) {
+    if (!res.ok) { if (res.expired || res.noaccess) return start(); return show($("mineMsg"), "bad", res.error || "Could not load."); }
+    show($("mineMsg"), "", ""); var box = $("mineList"); box.textContent = "";
+    if (!res.rows.length) box.appendChild(make("div", "Nothing sent yet.", "empty"));
+    res.rows.forEach(function (x) {
+      var c = make("div", null, "rq"), m = make("div", null, "m");
+      m.appendChild(make("b", x.name)); m.appendChild(make("small", [x.dept, x.contractor, String(x.at || "").replace(/:\d\d$/, "")].filter(Boolean).join(" • ")));
+      if (x.status === "Rejected" && x.reason) m.appendChild(make("small", "Reason: " + x.reason));
+      c.appendChild(m); c.appendChild(make("span", x.status === "Pending" ? "Waiting for HR" : x.status, "stt " + x.status)); box.appendChild(c);
+    });
+  }).catch(function () { show($("mineMsg"), "bad", "Could not load. Check your internet."); });
+}
+$("mineRef").onclick = function () { loadMine(); };
 </script>
 </body>
 </html>
