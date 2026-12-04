@@ -87,7 +87,7 @@ input.err{border-color:var(--red);background:#FFF7F8}
 .pf .big{width:92px;height:92px;border-radius:50%;border:3px solid var(--gold);background:#16407A;display:grid;place-items:center;font-size:30px;font-weight:800;overflow:hidden;flex:none}
 .pf .big img{width:100%;height:100%;object-fit:cover}
 .pf h3{margin:0;font-size:19px}.pf .pc{color:var(--gold2);font-size:13px;margin-top:2px}
-.pf .bd{padding:16px}
+.pf .pbd{padding:16px;overflow:auto;flex:1;min-height:0}
 .pf dl{display:grid;grid-template-columns:1fr;gap:0;margin:0}
 @media(min-width:640px){.pf dl{grid-template-columns:1fr 1fr;column-gap:24px}}
 .pf dl div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #EEF2F8;font-size:14px}
@@ -102,6 +102,7 @@ input.err{border-color:var(--red);background:#FFF7F8}
 .gate .ic{width:64px;height:64px;border-radius:50%;background:#E8EEFA;color:var(--navy);display:grid;place-items:center;margin:0 auto 14px}
 .gate h2{margin:0 0 6px;color:var(--navy)}.gate p{color:var(--mu);margin:0 0 16px}
 .framed main{padding-bottom:100px}
+.framed .hd{padding:8px 14px 34px}.framed .hd .lg,.framed .hd p,.framed .who{display:none}.framed .hd h1{font-size:17px}.framed .hd .hello{margin-top:6px}.framed main{margin-top:-24px}
 .note{font-size:13px;color:var(--mu)}
 /* polish */
 .hd{padding-bottom:70px}
@@ -223,7 +224,11 @@ tr.rw:hover td{background:#F8FAFE}
 .mdl{position:fixed;inset:0;z-index:2147482000;background:rgba(5,15,32,.6);overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
 .mdl>div{width:100%;max-width:760px;margin:20px 0}
 .mdl .card{margin:0}
-.mdl .pf{margin:0}
+.mdl .pf{margin:0;display:flex;flex-direction:column;max-height:calc(100vh - 40px)}
+.mdl .pf .ph{flex:none}
+.mdl .pf .act{flex:none;border-top:1px solid var(--line);padding:12px 16px;background:#fff}
+.mdl .pf .act .btn{min-width:90px}
+.mdl>div{margin:12px 0}
 .bulk h3{margin:0 0 6px;color:var(--navy);font-size:18px}
 .bulk ol{margin:8px 0 14px;padding-left:20px;color:#33415C;font-size:14px}.bulk li{margin:5px 0}
 .bulk .bt2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -352,7 +357,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 
 <header class="hd"><div class="in">
   <img class="lg" src="data:image/webp;base64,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" alt="">
-  <div><h1>Employee Entry</h1><p>Satmola HR</p></div>
+  <div><h1>Employee Entry</h1><p>Satmola</p></div>
   <div class="who" id="who" hidden></div>
 </div><div class="hello"><span id="hi">Welcome</span><span id="today"></span></div><button type="button" class="pndTop" id="pndTop" hidden><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg><span id="pndTopTxt"></span></button></header>
 
@@ -577,6 +582,10 @@ function gate(title, text, btn) {
 $("gateBtn").onclick = function () { try { if (window.parent !== window) { window.parent.location.href = "index.html"; return; } } catch (e) {} window.location.href = "index.html"; };
 function toast(t) { var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove("on"); }, 3200); }
 
+/* full name of the person using the page (the profile name set in Satmola All wins; the owner defaults to Md Shamshad) */
+function profName() { try { return (JSON.parse(localStorage.getItem("satmola_profile") || "{}").name || "").trim(); } catch (e) { return ""; } }
+function shownName(r) { return profName() || (r.owner ? "Md Shamshad" : (r.name || "")); }
+window.addEventListener("message", function (e) { if (e.data && e.data.satmolaProfile && e.data.name) { var b = $("who").querySelector("b"); if (b) b.textContent = e.data.name; var h = $("hi").querySelector("b"); if (h) h.textContent = e.data.name; } });
 function hello(name) {
   var h = new Date().getHours(), g = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
   $("hi").innerHTML = g + (name ? ", <b></b>" : ""); if (name) $("hi").querySelector("b").textContent = name;
@@ -590,9 +599,8 @@ function start() {
   var listReq = hint ? send(auth({ act: "employee_list" }), 90000).catch(function () { return null; }) : Promise.resolve(null);   // asked at the same time as the access check, so the list is ready sooner
   send(auth({ act: "employee_access" })).then(function (r) {
     if (r.ok) {
-      session.owner = !!r.owner; $("gate").hidden = true; $("app").hidden = false; $("bar2").hidden = false; hello(r.owner ? "Owner" : (r.name || ""));
-      $("who").hidden = false; $("who").innerHTML = r.owner ? "<b>Owner</b>" : "Signed in as <b></b>";
-      if (!r.owner) $("who").querySelector("b").textContent = r.name || "";
+      session.owner = !!r.owner; $("gate").hidden = true; $("app").hidden = false; $("bar2").hidden = false; hello(shownName(r));
+      $("who").hidden = false; $("who").innerHTML = "<b></b>"; $("who").querySelector("b").textContent = shownName(r);
       applyRole(r);
       if (!r.hr) { loadMine(); return; }
       if (!hint) listReq = send(auth({ act: "employee_list" }), 90000).catch(function () { return null; });
@@ -1038,7 +1046,7 @@ function profile(emp) {
   var box = make("div", null, "pf"), head = make("div", null, "ph"), big = make("div", initials(emp["Name"]), "big"), info = make("div");
   info.appendChild(make("h3", emp["Name"])); info.appendChild(make("div", "Punch Code  " + emp["Punch Code"], "pc"));
   head.appendChild(big); head.appendChild(info); box.appendChild(head);
-  var body = make("div", null, "bd"), dl = make("dl");
+  var body = make("div", null, "pbd"), dl = make("dl");
   FIELDS.forEach(function (f) { var v = fieldValue(emp, f[0]); if (!v) return; var d = make("div"); d.appendChild(make("dt", f[1])); d.appendChild(make("dd", v)); dl.appendChild(d); });
   body.appendChild(dl);
   var docsBox = make("div"); body.appendChild(docsBox); box.appendChild(body);
@@ -1240,52 +1248,120 @@ function openBulk() {
 }
 $("qaBulk").onclick = openBulk;
 
-/* PDF (jsPDF) */
+/* ---------- official application form (Save PDF and Print): page 1 details + signatures, page 2 documents ---------- */
+var APP_LOGO = "data:image/webp;base64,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";
+var CO_NAME = "SSG Pharma Pvt. Ltd.", CO_ADDR = "Noida, Sector 63, J20";
+var _logoPng = null;
+function logoPng() {
+  if (_logoPng) return _logoPng;
+  _logoPng = new Promise(function (res) {
+    var im = new Image(); im.onload = function () { try { var c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, 0, 0); res({ src: c.toDataURL("image/png"), w: im.naturalWidth, h: im.naturalHeight }); } catch (e) { res(null); } };
+    im.onerror = function () { res(null); }; im.src = APP_LOGO;
+  });
+  return _logoPng;
+}
+function appGroups(emp) {
+  var f = function (k) { return fieldValue(emp, k) || "-"; };
+  return [
+    ["Personal Details", [["Full Name", emp["Name"] || "-"], ["Punch Code", emp["Punch Code"] || "-"], ["Date of Birth", f("Date of Birth")], ["Gender", f("Gender")], ["Mobile", f("Mobile")], ["Care Of", f("Care Of")]]],
+    ["Employment Details", [["Contractor", f("Contractor")], ["Department", f("Department")], ["Joining Date", f("Joining Date")], ["Duty Hours", f("Duty Hours")], ["CTC", f("CTC")], ["Basic Salary", f("Basic Salary")], ["Overtime", f("Overtime")], ["Salary Mode", f("Salary Mode")]]],
+    ["Bank and Statutory Details", [["Account Number", f("Account Number")], ["IFSC Code", f("IFSC")], ["ESI", f("ESI")], ["ESI Number", f("ESI Number")], ["PF", f("PF")], ["PF Number", f("PF Number")], ["PAN", f("PAN")], ["Aadhaar", f("Aadhaar")]]]
+  ];
+}
+function imgFmt(src) { return /^data:image\/png/i.test(src) ? "PNG" : "JPEG"; }
 function makePdf(emp, imgs) {
   var ready = window.jspdf ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
-  return ready.then(function () {
-    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 14;
-    doc.setFillColor(11, 42, 91); doc.rect(0, 0, W, 34, "F"); doc.setFillColor(232, 163, 23); doc.rect(0, 34, W, 1.6, "F");
-    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.text("SATMOLA", M, 16);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.text("Employee Profile", M, 24);
-    doc.setFontSize(9); doc.text("Printed " + new Date().toLocaleDateString("en-GB"), M, 30);
-    if (imgs.face) { try { doc.addImage(imgs.face, "JPEG", W - M - 34, 44, 34, 34); doc.setDrawColor(232, 163, 23); doc.setLineWidth(0.8); doc.rect(W - M - 34, 44, 34, 34); } catch (e) {} }
-    doc.setTextColor(11, 42, 91); doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text(String(emp["Name"]), M, 52);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(90, 100, 125); doc.text("Punch Code: " + emp["Punch Code"], M, 59);
-    var y = 88, col = 0, rows = [];
-    FIELDS.forEach(function (f) { var v = fieldValue(emp, f[0]); if (v) rows.push([f[1], v]); });
-    doc.setFontSize(10);
-    rows.forEach(function (r, i) {
-      var x = M + (i % 2) * 92; if (i % 2 === 0 && i > 0) y += 12;
-      if (y > 270) { doc.addPage(); y = 20; }
-      doc.setTextColor(120, 130, 150); doc.setFont("helvetica", "normal"); doc.text(r[0].toUpperCase(), x, y);
-      doc.setTextColor(20, 32, 58); doc.setFont("helvetica", "bold"); doc.text(doc.splitTextToSize(String(r[1]), 84)[0], x, y + 5);
-      doc.setDrawColor(225, 230, 240); doc.setLineWidth(0.2); doc.line(x, y + 8, x + 86, y + 8);
-    });
+  return Promise.all([ready, logoPng()]).then(function (rs) {
+    var lg = rs[1], doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 12, NAVY = [11, 42, 91];
     var cards = docCards(imgs).filter(function (c) { return c[1]; });
-    if (cards.length) {
-      doc.addPage(); doc.setFillColor(11, 42, 91); doc.rect(0, 0, W, 16, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(12);
-      doc.text("Documents  -  " + emp["Name"] + " (" + emp["Punch Code"] + ")", M, 10.5);
-      var cy = 26;
-      cards.forEach(function (c) {
-        var p = doc.getImageProperties(c[1]), w = 120, h = w * p.height / p.width; if (h > 115) { h = 115; w = h * p.width / p.height; }
-        if (cy + h + 16 > 285) { doc.addPage(); cy = 20; }
-        doc.setTextColor(11, 42, 91); doc.setFontSize(11); doc.text(c[0], M, cy);
-        doc.addImage(c[1], "JPEG", M, cy + 3, w, h); cy += h + 16;
-      });
+    var pages = 1 + Math.max(1, Math.ceil(cards.length / 6)), pg = 1;
+    function head(title, sub) {
+      if (lg) { var lh = 20, lw = lh * lg.w / lg.h; try { doc.addImage(lg.src, "PNG", W / 2 - lw / 2, 8, lw, lh); } catch (e) {} }
+      doc.setTextColor.apply(doc, NAVY); doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text(title, W / 2, 35, { align: "center" });
+      doc.setFontSize(11); doc.text(CO_NAME, W / 2, 41, { align: "center" });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(80, 90, 110); doc.text(CO_ADDR, W / 2, 46, { align: "center" });
+      doc.setDrawColor(232, 163, 23); doc.setLineWidth(0.8); doc.line(M, 49, W - M, 49); doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.3); doc.line(M, 50.2, W - M, 50.2);
+      if (sub) { doc.setFontSize(9.5); doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, NAVY); doc.text(sub, W / 2, 56, { align: "center" }); }
     }
+    function foot() { doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(120, 130, 150); doc.text(CO_NAME + "  |  " + CO_ADDR, M, 290); doc.text("Page " + pg + " of " + pages, W - M, 290, { align: "right" }); }
+    function cell(x, y, w, h, label, val) {
+      doc.setDrawColor(190, 198, 212); doc.setLineWidth(0.25); doc.rect(x, y, w, h);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(110, 120, 140); doc.text(String(label).toUpperCase(), x + 2, y + 4);
+      doc.setFont("helvetica", "bold"); var fs = 10; doc.setFontSize(fs); doc.setTextColor(20, 32, 58); val = String(val);
+      while (fs > 6.5 && doc.getTextWidth(val) > w - 4) { fs -= 0.5; doc.setFontSize(fs); }
+      doc.text(val, x + 2, y + h - 3.2);
+    }
+    function bar(y, t) { doc.setFillColor.apply(doc, NAVY); doc.rect(M, y, W - 2 * M, 6, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text(t.toUpperCase(), M + 2, y + 4.2); }
+    // ---- page 1
+    head("APPLICATION FOR EMPLOYMENT");
+    var G = appGroups(emp), y = 54, RH = 12, PW = 32;
+    bar(y, G[0][0]); y += 6;
+    var bx = W - M - PW, byy = y + 1;
+    doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.4); doc.rect(bx, byy, PW, 36);
+    if (imgs.face) { try { doc.addImage(imgs.face, imgFmt(imgs.face), bx + 0.5, byy + 0.5, PW - 1, 35); } catch (e) {} } else { doc.setFontSize(8); doc.setTextColor(140, 150, 170); doc.text("Photo", bx + PW / 2, byy + 19, { align: "center" }); }
+    var pw2 = (W - 2 * M - PW - 3) / 2;
+    G[0][1].forEach(function (c, i) { cell(M + (i % 2) * pw2, y + 1 + Math.floor(i / 2) * RH, pw2, RH, c[0], c[1]); });
+    y += 40;
+    for (var g = 1; g < 3; g++) {
+      bar(y, G[g][0]); y += 6; var cw = (W - 2 * M) / 2;
+      G[g][1].forEach(function (c, i) { cell(M + (i % 2) * cw, y + Math.floor(i / 2) * RH, cw, RH, c[0], c[1]); });
+      y += Math.ceil(G[g][1].length / 2) * RH + 4;
+    }
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(60, 70, 90);
+    doc.text(doc.splitTextToSize("I declare that the information given above is true and correct to the best of my knowledge. I will follow the rules of the company.", W - 2 * M), M, y + 4);
+    var sy = 262;
+    doc.setDrawColor(40, 50, 70); doc.setLineWidth(0.3);
+    doc.line(M, sy, M + 70, sy); doc.line(W - M - 70, sy, W - M, sy);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NAVY);
+    doc.text("Employee Signature", M, sy + 5); doc.text("HR / Authorised Signatory", W - M - 70, sy + 5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(80, 90, 110);
+    doc.text("Name: " + String(emp["Name"] || ""), M, sy + 10); doc.text("Date: ____ / ____ / ________", M, sy + 15); doc.text("Date: ____ / ____ / ________", W - M - 70, sy + 10);
+    foot();
+    // ---- page 2 (and more if needed): supporting documents
+    var bw = (W - 2 * M - 6) / 2, bh = 70, n = 0;
+    do {
+      doc.addPage(); pg++;
+      head("SUPPORTING DOCUMENTS", String(emp["Name"] || "") + "  (" + String(emp["Punch Code"] || "") + ")");
+      cards.slice(n, n + 6).forEach(function (c, i) {
+        var x = M + (i % 2) * (bw + 6), yy = 60 + Math.floor(i / 2) * (bh + 4);
+        doc.setDrawColor(190, 198, 212); doc.setLineWidth(0.25); doc.rect(x, yy, bw, bh);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NAVY); doc.text(c[0], x + 2, yy + 5);
+        try { var ip = doc.getImageProperties(c[1]), mw = bw - 4, mh = bh - 11, w = mw, h = w * ip.height / ip.width; if (h > mh) { h = mh; w = h * ip.width / ip.height; } doc.addImage(c[1], imgFmt(c[1]), x + (bw - w) / 2, yy + 8 + (mh - h) / 2, w, h); } catch (e) {}
+      });
+      if (!cards.length) { doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(120, 130, 150); doc.text("No documents were uploaded.", W / 2, 90, { align: "center" }); }
+      foot(); n += 6;
+    } while (n < cards.length);
     doc.save("Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + ".pdf");
   });
 }
-/* Print (same details, opens the phone / computer print screen) */
+/* Print: the same two-page form, opens the phone / computer print screen */
 function printProfile(emp, imgs) {
-  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var rows = FIELDS.map(function (f) { var v = fieldValue(emp, f[0]); return v ? "<div class=r><span>" + esc(f[1]) + "</span><b>" + esc(v) + "</b></div>" : ""; }).join("");
-  var cards = docCards(imgs).filter(function (c) { return c[1]; }).map(function (c) { return "<figure><img src='" + c[1] + "'><figcaption>" + c[0] + "</figcaption></figure>"; }).join("");
-  var html = "<!doctype html><html><head><meta charset=utf-8><title>Employee " + esc(emp["Punch Code"]) + "</title><style>@page{size:A4;margin:12mm}body{font:14px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:16px 18px;border-bottom:4px solid #E8A317}.h h1{margin:0;font-size:22px}.h p{margin:2px 0 0;font-size:12px;opacity:.85}.top{display:flex;gap:18px;align-items:center;margin:18px 0}.top img{width:120px;height:120px;object-fit:cover;border:3px solid #E8A317;border-radius:8px}.top h2{margin:0;font-size:22px;color:#0B2A5B}.top p{margin:4px 0 0;color:#64708A}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #E1E6F0}.r span{color:#64708A}.r b{text-align:right}h3{margin:22px 0 8px;color:#0B2A5B;text-transform:uppercase;font-size:12px;letter-spacing:.08em}.c{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0;width:46%;border:1px solid #DCE3EF;border-radius:8px;overflow:hidden;break-inside:avoid}figure img{width:100%;display:block}figcaption{padding:6px 10px;font-size:12px;font-weight:700;color:#64708A}</style></head><body><div class=h><h1>SATMOLA</h1><p>Employee Profile  -  Printed " + new Date().toLocaleDateString("en-GB") + "</p></div><div class=top>" + (imgs.face ? "<img src='" + imgs.face + "'>" : "") + "<div><h2>" + esc(emp["Name"]) + "</h2><p>Punch Code: " + esc(emp["Punch Code"]) + "</p></div></div><div class=g>" + rows + "</div>" + (cards ? "<h3>Documents</h3><div class=c>" + cards + "</div>" : "") + "</body></html>";
-  var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
-  document.body.appendChild(f); var d = f.contentWindow.document; d.open(); d.write(html); d.close();
-  setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); } setTimeout(function () { f.remove(); }, 4000); }, 500);
+  return logoPng().then(function (lg) {
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var G = appGroups(emp), cards = docCards(imgs).filter(function (c) { return c[1]; });
+    var cell = function (c) { return "<div class=c><span>" + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>"; };
+    var head = function (t, sub) { return "<div class=hd>" + (lg ? "<img src='" + lg.src + "'>" : "") + "<h1>" + t + "</h1><h2>" + CO_NAME + "</h2><p>" + CO_ADDR + "</p><i></i>" + (sub ? "<h3>" + esc(sub) + "</h3>" : "") + "</div>"; };
+    var p1 = head("APPLICATION FOR EMPLOYMENT") +
+      "<div class=bar>" + G[0][0].toUpperCase() + "</div><div class=pers><div class=g2>" + G[0][1].map(cell).join("") + "</div><div class=ph>" + (imgs.face ? "<img src='" + imgs.face + "'>" : "Photo") + "</div></div>" +
+      [1, 2].map(function (g) { return "<div class=bar>" + G[g][0].toUpperCase() + "</div><div class=g2 style='margin-bottom:12px'>" + G[g][1].map(cell).join("") + "</div>"; }).join("") +
+      "<p class=dec>I declare that the information given above is true and correct to the best of my knowledge. I will follow the rules of the company.</p>" +
+      "<div class=sig><div><u></u><b>Employee Signature</b><small>Name: " + esc(emp["Name"] || "") + "</small><small>Date: ____ / ____ / ________</small></div><div><u></u><b>HR / Authorised Signatory</b><small>Date: ____ / ____ / ________</small></div></div>";
+    var p2 = "", n = 0;
+    do {
+      p2 += "<section>" + head("SUPPORTING DOCUMENTS", (emp["Name"] || "") + "  (" + (emp["Punch Code"] || "") + ")") + "<div class=docs>" + cards.slice(n, n + 6).map(function (c) { return "<figure><figcaption>" + esc(c[0]) + "</figcaption><div><img src='" + c[1] + "'></div></figure>"; }).join("") + (cards.length ? "" : "<p>No documents were uploaded.</p>") + "</div></section>"; n += 6;
+    } while (n < cards.length);
+    var css = "@page{size:A4;margin:10mm}*{box-sizing:border-box}body{font:12px Arial,Helvetica,sans-serif;color:#14203A;margin:0}section{page-break-after:always;min-height:272mm;position:relative;width:calc(100% - 3px)}section:last-child{page-break-after:auto}" +
+      ".hd{text-align:center;border-bottom:3px double #0B2A5B;padding-bottom:8px;margin-bottom:8px}.hd img{height:19mm}.hd h1{margin:6px 0 2px;font-size:20px;color:#0B2A5B;letter-spacing:.5px}.hd h2{margin:0;font-size:14px;color:#0B2A5B}.hd p{margin:2px 0 0;font-size:12px;color:#556}.hd h3{margin:8px 0 0;font-size:13px;color:#0B2A5B}.hd i{display:none}" +
+      ".bar{background:#0B2A5B;color:#fff;font-weight:700;font-size:11px;padding:4px 8px;letter-spacing:.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+      ".g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c{border:1px solid #BEC6D4;height:12.5mm;padding:2mm 2.5mm;margin:0 -1px -1px 0;overflow:hidden}.c span{display:block;font-size:8px;color:#6E788C;text-transform:uppercase}.c b{display:block;font-size:12.5px;margin-top:1.5mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".pers{display:flex;gap:3mm;margin-bottom:12px}.pers .g2{flex:1;min-width:0}.ph{width:32mm;height:37.5mm;border:1.5px solid #0B2A5B;display:flex;align-items:center;justify-content:center;color:#889;margin-top:-1px}.ph img{width:100%;height:100%;object-fit:cover}" +
+      ".dec{font-size:11px;color:#3C465A;margin:8px 0 0}.sig{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:6mm}.sig div{width:70mm}.sig u{display:block;border-top:1px solid #283246;margin-bottom:2mm;margin-top:14mm}.sig b{display:block;font-size:12px;color:#0B2A5B}.sig small{display:block;font-size:11px;color:#50596E;margin-top:2mm}" +
+      ".docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4mm;margin-top:4mm}figure{margin:0;border:1px solid #BEC6D4;height:68mm;min-width:0;padding:2mm;display:flex;flex-direction:column}figcaption{font-weight:700;font-size:11px;color:#0B2A5B;margin-bottom:1.5mm}figure div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}figure img{max-width:100%;max-height:100%}";
+    var html = "<!doctype html><html><head><meta charset=utf-8><title>Application " + esc(emp["Punch Code"]) + "</title><style>" + css + "</style></head><body><section>" + p1 + "</section>" + p2 + "</body></html>";
+    var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+    document.body.appendChild(f); var d = f.contentWindow.document; d.open(); d.write(html); d.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { window.print(); } setTimeout(function () { f.remove(); }, 4000); }, 700);
+  });
 }
 
 start();
