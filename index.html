@@ -413,6 +413,34 @@ html.dark #vframes,html.dark #vframes iframe{background:#fff}
 html.dark .ucard,html.dark .pst div{background:var(--card)}
 html.dark #vSw button:hover{background:rgba(255,255,255,.08)}
 @media(max-width:560px){.pst{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== v27: sidebar stays beside every app, 3-line button works everywhere, animations ===== */
+body.viewing .side{z-index:80}
+body.viewing #scrim{z-index:79}
+#viewer{transition:left .25s ease}
+@media(min-width:901px){
+  #viewer{left:252px}
+  body.sbc #viewer{left:0}
+  #vBack{display:none}
+}
+.nv.on:before{animation:nvBar .35s ease both}
+@keyframes nvBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes nvIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+#nav .nv{animation:nvIn .4s cubic-bezier(.2,.8,.2,1) both}
+#nav .nv:nth-child(2){animation-delay:.04s}#nav .nv:nth-child(3){animation-delay:.08s}#nav .nv:nth-child(4){animation-delay:.12s}#nav .nv:nth-child(5){animation-delay:.16s}#nav .nv:nth-child(6){animation-delay:.2s}#nav .nv:nth-child(7){animation-delay:.24s}#nav .nv:nth-child(8){animation-delay:.28s}
+.nv:hover{transform:translateX(3px)}.nv{transition:background .2s,transform .2s,color .2s}
+.nv img{transition:transform .25s}.nv:hover img{transform:scale(1.12) rotate(-3deg)}
+#vframes iframe{animation:fIn .45s ease both}
+@keyframes fIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#nav .nv,#vframes iframe,.nv.on:before{animation:none}.nv:hover,.nv:hover img{transform:none}}
+
+/* ===== v28: no top bar inside an app: a small 3-line tab on the left edge (covers no heading) ===== */
+#vbar{position:absolute;top:38%;left:0;height:auto;padding:0;background:none;z-index:6;pointer-events:none;gap:0}
+#vbar>*{pointer-events:auto}
+#vTitle,#vBack{display:none!important}
+#vMenu{width:26px;height:56px;border-radius:0 16px 16px 0;background:rgba(11,37,69,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:2px 3px 12px rgba(0,0,0,.25);transition:width .2s,background .2s}
+#vMenu svg{width:18px;height:18px}
+#vMenu:hover,#vMenu:active{width:32px;background:rgba(11,37,69,.92)}
 </style>
 </head>
 <body>
@@ -612,6 +640,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   /* ---------- screens ---------- */
   function needSetup() { return S.role === "user" && !!S.user && S.user.setup === true; }
   function go(id) {
+    if ($("viewer").classList.contains("on")) closeApp();
     if (needSetup() && id !== "setup") id = "setup";   // until the setup is done there is no other screen
     document.body.classList.toggle("setupmode", id === "setup");
     document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("on"); });
@@ -727,9 +756,9 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   function pendCount() { return S.role === "owner" && S.pend ? S.pend : 0; }
   function renderNav() {
     var signed = S.role !== "guest", list = APPS.filter(function (a) { return !signed || canOpen(a.id); });
-    var n = '<button class="nv' + (S.view === "dash" ? " on" : "") + '" data-v="dash"><span class="i">' + ICO.dash + '</span>Dashboard</button>';
+    var n = '<button class="nv' + (S.view === "dash" && !curApp ? " on" : "") + '" data-v="dash"><span class="i">' + ICO.dash + '</span>Dashboard</button>';
     if (signed) {
-      list.forEach(function (a) { n += '<button class="nv" data-app="' + a.id + '"><img src="' + a.img + '" alt="">' + esc(a.name) + (a.id === "employee" && S.pendEmp && canRep() ? '<em class="pn">' + S.pendEmp + '</em>' : "") + '</button>'; });
+      list.forEach(function (a) { n += '<button class="nv' + (curApp === a.id ? " on" : "") + '" data-app="' + a.id + '"><img src="' + a.img + '" alt="">' + esc(a.name) + (a.id === "employee" && S.pendEmp && canRep() ? '<em class="pn">' + S.pendEmp + '</em>' : "") + '</button>'; });
       if (S.role === "owner") n += '<button class="nv" data-go="panel"><span class="i">' + ICO.panel + '</span>Control Panel' + (pendCount() ? '<em>' + pendCount() + '</em>' : "") + '</button>';
       n += '<hr>' + (canRep() ? '<button class="nv' + (S.view === "rep" ? " on" : "") + '" data-v="rep"><span class="i">' + ICO.rep + '</span>Reports</button>' : "");
       n += '<button class="nv" data-m="logout"><span class="i">' + ICO.out + '</span>Log out</button>';
@@ -793,7 +822,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var signed = S.role !== "guest", t = theme();
     var nm = signed ? dispName() : "Sign in";
     var ini = signed ? initials(nm) : "?";
-    var rl = S.role === "owner" ? "Owner" : signed ? ((S.user && S.user.role && S.user.role !== "HR") ? S.user.role : "Satmola") : "Guest";
+    var rl = signed ? "Satmola" : "Guest";
     var av = avHtml("", ini, S.role === "owner" ? "linear-gradient(135deg,#1B1B2F,#3A2F5B)" : "linear-gradient(135deg," + t[0] + "," + t[1] + ")");
     $("dots").innerHTML = av + '<span class="pn"><b>' + esc(nm) + '</b><small>' + esc(rl) + '</small></span><span class="ch">' + ICO.chev + '</span>';
     $("meCard").innerHTML = signed ? av + '<div><b>' + esc(nm) + '</b><small>My profile</small></div>' : '<div><b>Not signed in</b><small>Login to open apps</small></div>';
@@ -850,6 +879,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     $("rpChips").innerHTML = PRESETS.map(function (p) { return '<button data-pre="' + p[0] + '" class="' + (RP.pre === p[0] ? "on" : "") + '">' + p[1] + '</button>'; }).join("");
   }
   function showView(v) {
+    if ($("viewer").classList.contains("on")) closeApp();
     S.view = v === "rep" && canRep() ? "rep" : "dash";
     $("vDash").hidden = S.view !== "dash"; $("vRep").hidden = S.view !== "rep";
     renderNav(); openDrawer(false); window.scrollTo(0, 0);
@@ -902,7 +932,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     $("brandLogo").src = LOGO;
     renderTop(); renderNav(); renderBanner(); renderStats(); renderAct(); renderPre(); prefetchApps();
     renderTiles();
-    $("who").innerHTML = S.role === "owner" ? "Signed in as " + esc(dispName()) : signed ? "Signed in as " + esc(dispName()) + (S.user && S.user.role && S.user.role !== "HR" ? ' <span class="rpill">' + esc(S.user.role) + "</span>" : "") : "Tap any app to log in or register";
+    $("who").innerHTML = S.role === "owner" ? "Signed in as " + esc(dispName()) : signed ? "Signed in as " + esc(dispName()) + "" : "Tap any app to log in or register";
     $("vDash").hidden = S.view !== "dash"; $("vRep").hidden = S.view !== "rep";
     $("actCard").style.display = $("rpCard").style.display = signed && canRep() ? "" : "none";
     $("gs").value = "";
@@ -1102,16 +1132,21 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
       else say("aMsg", r.error || "Wrong Owner Key.");
     });
   };
-  function logout() { S.role = "guest"; S.user = null; S.emp = null; S.pend = null; S.pendEmp = null; S.mine = null; S.exp = null; S.empAt = 0; S.noemp = false; RP.rows = null; try { sessionStorage.removeItem("all_emp_v1"); } catch (e) {} ls(TOK, null); ls(USR, null); ls(OWN, null); try { sessionStorage.removeItem(OWN); } catch (e) {} go("home"); }
+  function logout() { try { $("vframes").innerHTML = ""; $("viewer").classList.remove("on"); document.body.classList.remove("viewing"); curApp = ""; } catch (e) {} S.role = "guest"; S.user = null; S.emp = null; S.pend = null; S.pendEmp = null; S.mine = null; S.exp = null; S.empAt = 0; S.noemp = false; RP.rows = null; try { sessionStorage.removeItem("all_emp_v1"); } catch (e) {} ls(TOK, null); ls(USR, null); ls(OWN, null); try { sessionStorage.removeItem(OWN); } catch (e) {} go("home"); }
 
   /* ---------- opening an app inside Satmola All ---------- */
+  /* Keep every opened app alive: coming back to it is instant. The opening animation is cut short so nobody waits for it. */
+  function capSplash(f) {
+    var t0 = Date.now();
+    function hide() { try { var d = f.contentDocument; if (!d || !d.head) return; if (d.getElementById("sSplashCap")) return; var st = d.createElement("style"); st.id = "sSplashCap"; st.textContent = "#splash,#hubSplash,#spEmp{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s linear .3s!important}"; d.head.appendChild(st); } catch (e) {} }
+    f.addEventListener("load", function () { setTimeout(hide, Math.max(250, 900 - (Date.now() - t0))); });
+    setTimeout(hide, 1800);
+  }
   function openApp(id) {
     var a = APPS.filter(function (x) { return x.id === id; })[0], host = $("vframes"), f = host.querySelector('iframe[data-k="' + id + '"]');
-    if (f) { host.removeChild(f); f = null; }   // a fresh page each time, so the app opening animation plays on every open
-    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); }
+    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); f.addEventListener("load", function () { pushProf(); }); }
     host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
-    $("viewer").classList.add("on"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; setBar("#0B2545");
-    f.addEventListener("load", function () { pushProf(); });
+    $("viewer").classList.add("on"); document.body.classList.add("viewing"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; setBar("#0B2545"); renderNav();
     try { history.pushState({ v: id }, ""); } catch (e) {}
   }
   function swBuild(cur) {
@@ -1120,11 +1155,11 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     $("vSw").innerHTML = h;
   }
   var curApp = "";
-  $("vMenu").onclick = function (e) { e.stopPropagation(); var m = $("vSw"); if (!m.hidden) { m.hidden = true; return; } swBuild(curApp); m.hidden = false; };
+  $("vMenu").onclick = function (e) { e.stopPropagation(); if (isMob()) openDrawer(!document.body.classList.contains("drawer")); else setCollapsed(!document.body.classList.contains("sbc")); };
   $("vSw").addEventListener("click", function (e) { var b = e.target.closest("[data-sw]"); if (!b) return; $("vSw").hidden = true; var k = b.getAttribute("data-sw"); if (!k) closeApp(); else if (k !== curApp) openApp(k); });
   document.addEventListener("click", function (e) { if (!e.target.closest("#vSw") && !e.target.closest("#vMenu")) $("vSw").hidden = true; });
   function setBar(c) { var m = $("themeMeta"); if (m) m.setAttribute("content", c); }
-  function closeApp() { curApp = ""; $("vSw").hidden = true; $("viewer").classList.remove("on"); applyTheme(); S.empAt = 0; if (S.role !== "guest") loadDash(true); refreshMe(); }
+  function closeApp() { curApp = ""; $("vSw").hidden = true; $("viewer").classList.remove("on"); document.body.classList.remove("viewing"); openDrawer(false); renderNav(); applyTheme(); S.empAt = 0; if (S.role !== "guest") loadDash(true); refreshMe(); }
   function refreshMe(loud) {
     var tok = ls(TOK) || "";
     if (S.role !== "user" || !tok) return;

@@ -1276,12 +1276,13 @@ function makePdf(emp, imgs) {
     var cards = docCards(imgs).filter(function (c) { return c[1]; });
     var pages = 1 + Math.max(1, Math.ceil(cards.length / 6)), pg = 1;
     function head(title, sub) {
-      if (lg) { var lh = 20, lw = lh * lg.w / lg.h; try { doc.addImage(lg.src, "PNG", W / 2 - lw / 2, 8, lw, lh); } catch (e) {} }
-      doc.setTextColor.apply(doc, NAVY); doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text(title, W / 2, 35, { align: "center" });
-      doc.setFontSize(11); doc.text(CO_NAME, W / 2, 41, { align: "center" });
-      doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(80, 90, 110); doc.text(CO_ADDR, W / 2, 46, { align: "center" });
-      doc.setDrawColor(232, 163, 23); doc.setLineWidth(0.8); doc.line(M, 49, W - M, 49); doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.3); doc.line(M, 50.2, W - M, 50.2);
-      if (sub) { doc.setFontSize(9.5); doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, NAVY); doc.text(sub, W / 2, 56, { align: "center" }); }
+      var lh = 28, lw = lg ? lh * lg.w / lg.h : 0, cx = M + lw + 2 + (W - 2 * M - lw - 2) / 2;
+      if (lg) { try { doc.addImage(lg.src, "PNG", M, 8, lw, lh); } catch (e) {} }
+      doc.setTextColor.apply(doc, NAVY); doc.setFont("helvetica", "bold"); doc.setFontSize(17); doc.text(title, cx, 19, { align: "center" });
+      doc.setFontSize(12); doc.text(CO_NAME, cx, 26, { align: "center" });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(80, 90, 110); doc.text(CO_ADDR, cx, 31.5, { align: "center" });
+      if (sub) { doc.setFontSize(10); doc.setFont("helvetica", "bold"); doc.setTextColor.apply(doc, NAVY); doc.text(sub, cx, 37, { align: "center" }); }
+      doc.setDrawColor(232, 163, 23); doc.setLineWidth(0.8); doc.line(M, 40, W - M, 40); doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.3); doc.line(M, 41.2, W - M, 41.2);
     }
     function foot() { doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(120, 130, 150); doc.text(CO_NAME + "  |  " + CO_ADDR, M, 290); doc.text("Page " + pg + " of " + pages, W - M, 290, { align: "right" }); }
     function cell(x, y, w, h, label, val) {
@@ -1294,7 +1295,7 @@ function makePdf(emp, imgs) {
     function bar(y, t) { doc.setFillColor.apply(doc, NAVY); doc.rect(M, y, W - 2 * M, 6, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.text(t.toUpperCase(), M + 2, y + 4.2); }
     // ---- page 1
     head("APPLICATION FOR EMPLOYMENT");
-    var G = appGroups(emp), y = 54, RH = 12, PW = 32;
+    var G = appGroups(emp), y = 45, RH = 12, PW = 32;
     bar(y, G[0][0]); y += 6;
     var bx = W - M - PW, byy = y + 1;
     doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.4); doc.rect(bx, byy, PW, 36);
@@ -1309,7 +1310,7 @@ function makePdf(emp, imgs) {
     }
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(60, 70, 90);
     doc.text(doc.splitTextToSize("I declare that the information given above is true and correct to the best of my knowledge. I will follow the rules of the company.", W - 2 * M), M, y + 4);
-    var sy = 262;
+    var sy = y + 30;
     doc.setDrawColor(40, 50, 70); doc.setLineWidth(0.3);
     doc.line(M, sy, M + 70, sy); doc.line(W - M - 70, sy, W - M, sy);
     doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NAVY);
@@ -1318,17 +1319,17 @@ function makePdf(emp, imgs) {
     doc.text("Name: " + String(emp["Name"] || ""), M, sy + 10); doc.text("Date: ____ / ____ / ________", M, sy + 15); doc.text("Date: ____ / ____ / ________", W - M - 70, sy + 10);
     foot();
     // ---- page 2 (and more if needed): supporting documents
-    var bw = (W - 2 * M - 6) / 2, bh = 70, n = 0;
+    var bw = (W - 2 * M - 6) / 2, bh = 74, n = 0;
     do {
       doc.addPage(); pg++;
       head("SUPPORTING DOCUMENTS", String(emp["Name"] || "") + "  (" + String(emp["Punch Code"] || "") + ")");
       cards.slice(n, n + 6).forEach(function (c, i) {
-        var x = M + (i % 2) * (bw + 6), yy = 60 + Math.floor(i / 2) * (bh + 4);
+        var x = M + (i % 2) * (bw + 6), yy = 47 + Math.floor(i / 2) * (bh + 4);
         doc.setDrawColor(190, 198, 212); doc.setLineWidth(0.25); doc.rect(x, yy, bw, bh);
         doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor.apply(doc, NAVY); doc.text(c[0], x + 2, yy + 5);
         try { var ip = doc.getImageProperties(c[1]), mw = bw - 4, mh = bh - 11, w = mw, h = w * ip.height / ip.width; if (h > mh) { h = mh; w = h * ip.width / ip.height; } doc.addImage(c[1], imgFmt(c[1]), x + (bw - w) / 2, yy + 8 + (mh - h) / 2, w, h); } catch (e) {}
       });
-      if (!cards.length) { doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(120, 130, 150); doc.text("No documents were uploaded.", W / 2, 90, { align: "center" }); }
+      if (!cards.length) { doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(120, 130, 150); doc.text("No documents were uploaded.", W / 2, 80, { align: "center" }); }
       foot(); n += 6;
     } while (n < cards.length);
     doc.save("Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + ".pdf");
@@ -1340,7 +1341,7 @@ function printProfile(emp, imgs) {
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var G = appGroups(emp), cards = docCards(imgs).filter(function (c) { return c[1]; });
     var cell = function (c) { return "<div class=c><span>" + esc(c[0]) + "</span><b>" + esc(c[1]) + "</b></div>"; };
-    var head = function (t, sub) { return "<div class=hd>" + (lg ? "<img src='" + lg.src + "'>" : "") + "<h1>" + t + "</h1><h2>" + CO_NAME + "</h2><p>" + CO_ADDR + "</p><i></i>" + (sub ? "<h3>" + esc(sub) + "</h3>" : "") + "</div>"; };
+    var head = function (t, sub) { return "<div class=hd>" + (lg ? "<img src='" + lg.src + "'>" : "") + "<div class=tx><h1>" + t + "</h1><h2>" + CO_NAME + "</h2><p>" + CO_ADDR + "</p>" + (sub ? "<h3>" + esc(sub) + "</h3>" : "") + "</div></div>"; };
     var p1 = head("APPLICATION FOR EMPLOYMENT") +
       "<div class=bar>" + G[0][0].toUpperCase() + "</div><div class=pers><div class=g2>" + G[0][1].map(cell).join("") + "</div><div class=ph>" + (imgs.face ? "<img src='" + imgs.face + "'>" : "Photo") + "</div></div>" +
       [1, 2].map(function (g) { return "<div class=bar>" + G[g][0].toUpperCase() + "</div><div class=g2 style='margin-bottom:12px'>" + G[g][1].map(cell).join("") + "</div>"; }).join("") +
@@ -1350,13 +1351,13 @@ function printProfile(emp, imgs) {
     do {
       p2 += "<section>" + head("SUPPORTING DOCUMENTS", (emp["Name"] || "") + "  (" + (emp["Punch Code"] || "") + ")") + "<div class=docs>" + cards.slice(n, n + 6).map(function (c) { return "<figure><figcaption>" + esc(c[0]) + "</figcaption><div><img src='" + c[1] + "'></div></figure>"; }).join("") + (cards.length ? "" : "<p>No documents were uploaded.</p>") + "</div></section>"; n += 6;
     } while (n < cards.length);
-    var css = "@page{size:A4;margin:10mm}*{box-sizing:border-box}body{font:12px Arial,Helvetica,sans-serif;color:#14203A;margin:0}section{page-break-after:always;min-height:272mm;position:relative;width:calc(100% - 3px)}section:last-child{page-break-after:auto}" +
-      ".hd{text-align:center;border-bottom:3px double #0B2A5B;padding-bottom:8px;margin-bottom:8px}.hd img{height:19mm}.hd h1{margin:6px 0 2px;font-size:20px;color:#0B2A5B;letter-spacing:.5px}.hd h2{margin:0;font-size:14px;color:#0B2A5B}.hd p{margin:2px 0 0;font-size:12px;color:#556}.hd h3{margin:8px 0 0;font-size:13px;color:#0B2A5B}.hd i{display:none}" +
+    var css = "@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0}body{font:12px Arial,Helvetica,sans-serif;color:#14203A;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{page-break-after:always;width:210mm;height:296mm;padding:9mm 12mm;overflow:hidden;position:relative}section:last-child{page-break-after:auto}" +
+      ".hd{display:flex;align-items:center;gap:6mm;border-bottom:3px double #0B2A5B;padding-bottom:3mm;margin-bottom:4mm}.hd img{height:28mm;flex:none}.hd .tx{flex:1;text-align:center}.hd h1{margin:0 0 1.5mm;font-size:21px;color:#0B2A5B;letter-spacing:.5px}.hd h2{margin:0;font-size:15px;color:#0B2A5B}.hd p{margin:1mm 0 0;font-size:12px;color:#556}.hd h3{margin:2mm 0 0;font-size:13px;color:#0B2A5B}" +
       ".bar{background:#0B2A5B;color:#fff;font-weight:700;font-size:11px;padding:4px 8px;letter-spacing:.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
       ".g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.c{border:1px solid #BEC6D4;height:12.5mm;padding:2mm 2.5mm;margin:0 -1px -1px 0;overflow:hidden}.c span{display:block;font-size:8px;color:#6E788C;text-transform:uppercase}.c b{display:block;font-size:12.5px;margin-top:1.5mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
       ".pers{display:flex;gap:3mm;margin-bottom:12px}.pers .g2{flex:1;min-width:0}.ph{width:32mm;height:37.5mm;border:1.5px solid #0B2A5B;display:flex;align-items:center;justify-content:center;color:#889;margin-top:-1px}.ph img{width:100%;height:100%;object-fit:cover}" +
-      ".dec{font-size:11px;color:#3C465A;margin:8px 0 0}.sig{display:flex;justify-content:space-between;position:absolute;left:0;right:0;bottom:6mm}.sig div{width:70mm}.sig u{display:block;border-top:1px solid #283246;margin-bottom:2mm;margin-top:14mm}.sig b{display:block;font-size:12px;color:#0B2A5B}.sig small{display:block;font-size:11px;color:#50596E;margin-top:2mm}" +
-      ".docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4mm;margin-top:4mm}figure{margin:0;border:1px solid #BEC6D4;height:68mm;min-width:0;padding:2mm;display:flex;flex-direction:column}figcaption{font-weight:700;font-size:11px;color:#0B2A5B;margin-bottom:1.5mm}figure div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}figure img{max-width:100%;max-height:100%}";
+      ".dec{font-size:11px;color:#3C465A;margin:8px 0 0}.sig{display:flex;justify-content:space-between;margin-top:8mm}.sig div{width:70mm}.sig u{display:block;border-top:1px solid #283246;margin-bottom:2mm;margin-top:16mm}.sig b{display:block;font-size:12px;color:#0B2A5B}.sig small{display:block;font-size:11px;color:#50596E;margin-top:2mm}" +
+      ".docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4mm;margin-top:4mm}figure{margin:0;border:1px solid #BEC6D4;height:72mm;min-width:0;padding:2mm;display:flex;flex-direction:column}figcaption{font-weight:700;font-size:11px;color:#0B2A5B;margin-bottom:1.5mm}figure div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}figure img{max-width:100%;max-height:100%}";
     var html = "<!doctype html><html><head><meta charset=utf-8><title>Application " + esc(emp["Punch Code"]) + "</title><style>" + css + "</style></head><body><section>" + p1 + "</section>" + p2 + "</body></html>";
     var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
     document.body.appendChild(f); var d = f.contentWindow.document; d.open(); d.write(html); d.close();
