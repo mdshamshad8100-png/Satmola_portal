@@ -434,13 +434,32 @@ body.viewing #scrim{z-index:79}
 @keyframes fIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#nav .nv,#vframes iframe,.nv.on:before{animation:none}.nv:hover,.nv:hover img{transform:none}}
 
-/* ===== v28: no top bar inside an app: a small 3-line tab on the left edge (covers no heading) ===== */
-#vbar{position:absolute;top:38%;left:0;height:auto;padding:0;background:none;z-index:6;pointer-events:none;gap:0}
-#vbar>*{pointer-events:auto}
-#vTitle,#vBack{display:none!important}
-#vMenu{width:26px;height:56px;border-radius:0 16px 16px 0;background:rgba(11,37,69,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:2px 3px 12px rgba(0,0,0,.25);transition:width .2s,background .2s}
-#vMenu svg{width:18px;height:18px}
-#vMenu:hover,#vMenu:active{width:32px;background:rgba(11,37,69,.92)}
+/* ===== v29: app bar = 3-line + search + profile (same look as the home screen) and a short opening animation ===== */
+#vbar{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:calc(58px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:var(--bg);color:var(--tx);box-shadow:none}
+#vMenu{width:42px;height:42px;border-radius:13px;border:1px solid var(--ln);background:var(--card);box-shadow:0 2px 8px rgba(11,37,69,.08);display:grid;place-items:center;padding:0;flex:none;cursor:pointer}
+#vMenu svg{width:20px;height:20px;stroke:var(--navy2);fill:none;stroke-width:2.2;stroke-linecap:round}
+html.dark #vMenu svg{stroke:var(--tx)}
+.vsrch{flex:1;position:relative;min-width:0}
+.vsrch svg{position:absolute;left:14px;top:50%;margin-top:-9px;width:18px;height:18px;stroke:var(--mu);fill:none;stroke-width:2;stroke-linecap:round}
+.vsrch input{width:100%;height:42px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:0 14px 0 42px;font:500 14.5px "Plus Jakarta Sans",sans-serif;box-shadow:0 2px 8px rgba(11,37,69,.06)}
+.vsrch input:focus{outline:2px solid var(--navy2);outline-offset:1px}
+#vAv{width:42px;height:42px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln);padding:0;flex:none;cursor:pointer;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+#vAv img{width:100%;height:100%;object-fit:cover}
+#vBack,#vTitle{display:none!important}
+#vSw{top:calc(62px + env(safe-area-inset-top,0px));left:12px;right:12px;min-width:0;max-width:420px}
+#vLoad{position:absolute;left:0;right:0;bottom:0;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:radial-gradient(circle at 50% 42%,#13396B 0,#0B2545 45%,#050E1E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s ease,visibility 0s linear .35s}
+#vLoad[hidden]{display:none}
+#vLoad.out{opacity:0;visibility:hidden}
+#vLoad .ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(232,163,23,.55);animation:ldPop .55s cubic-bezier(.2,.9,.3,1.2) both,ldPulse 1.4s ease-in-out .55s infinite}
+#vLoad img{width:84px;height:84px;border-radius:22px;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#vLoad b{color:#fff;font-size:20px;font-weight:800;letter-spacing:.3px;animation:ldUp .5s ease .2s both}
+#vLoad i{display:block;width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+#vLoad i:after{content:"";position:absolute;inset:0;width:45%;border-radius:9px;background:var(--ac);animation:ldBar 1s ease-in-out infinite}
+@keyframes ldPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes ldPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,163,23,.4)}50%{box-shadow:0 0 0 16px rgba(232,163,23,0)}}
+@keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes ldBar{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
+@media(prefers-reduced-motion:reduce){#vLoad .ring,#vLoad b,#vLoad i:after{animation:none}}
 </style>
 </head>
 <body>
@@ -603,7 +622,8 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
   <p class="sub" style="margin-top:12px">Saved on this phone or computer only.</p>
   <button class="btn" id="pfSave" type="button">Save</button>
 </div></div>
-<div id="viewer"><div id="vbar"><button id="vMenu" aria-label="Switch app" aria-haspopup="true"></button><button id="vBack" aria-label="Back to Satmola All home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</button><span id="vTitle"></span></div><div id="vframes"></div><div id="vSw" hidden role="menu"></div></div>
+<div id="viewer"><div id="vbar"><button id="vMenu" aria-label="Show or hide the menu" aria-haspopup="true"></button><div class="vsrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="vSearch" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps"></div><button id="vAv" aria-label="My profile"></button><button id="vBack" hidden aria-label="Home">Home</button><span id="vTitle" hidden></span></div>
+  <div id="vframes"></div><div id="vSw" hidden role="menu"></div><div id="vLoad" hidden><div class="ring"><img alt=""></div><b></b><i></i></div></div>
 
 <script>
 /* ===== CONFIG ===== */
@@ -1136,6 +1156,26 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
 
   /* ---------- opening an app inside Satmola All ---------- */
   /* Keep every opened app alive: coming back to it is instant. The opening animation is cut short so nobody waits for it. */
+  function vAvPaint() { var nm = dispName(); $("vAv").innerHTML = PROF.photo ? '<img src="' + PROF.photo + '" alt="">' : esc(initials(nm)); }
+  $("vAv").onclick = function () { openProf(); };
+  function vFind() {
+    var q = $("vSearch").value.trim().toLowerCase(), m = $("vSw");
+    if (!q) { m.hidden = true; return; }
+    var hits = APPS.filter(function (a) { return canOpen(a.id) && (a.name + " " + a.sub).toLowerCase().indexOf(q) > -1; });
+    var h = hits.map(function (a) { return '<button type="button" data-sw="' + a.id + '"><img src="' + a.img + '" alt="">' + esc(a.name) + '</button>'; }).join("");
+    if ("dashboard home".indexOf(q) > -1) h = '<button type="button" data-sw=""><span class="i">' + ICO.dash + '</span>Home</button>' + h;
+    m.innerHTML = h || '<div style="padding:12px;color:var(--mu);font-size:14px">No app found</div>'; m.hidden = false;
+  }
+  $("vSearch").addEventListener("input", vFind);
+  $("vSearch").addEventListener("keydown", function (e) { if (e.key === "Enter") { var b = $("vSw").querySelector("[data-sw]"); if (b) b.click(); } });
+  var _ldT = 0;
+  function showLoad(a, f) {
+    var L = $("vLoad"), t0 = Date.now(); L.querySelector("img").src = a.img; L.querySelector("b").textContent = a.name;
+    L.classList.remove("out"); L.hidden = false; clearTimeout(_ldT);
+    function end() { L.classList.add("out"); _ldT = setTimeout(function () { L.hidden = true; }, 420); }
+    f.addEventListener("load", function () { setTimeout(end, Math.max(0, 700 - (Date.now() - t0))); });
+    setTimeout(function () { if (!L.hidden && !L.classList.contains("out")) end(); }, 6000);
+  }
   function capSplash(f) {
     var t0 = Date.now();
     function hide() { try { var d = f.contentDocument; if (!d || !d.head) return; if (d.getElementById("sSplashCap")) return; var st = d.createElement("style"); st.id = "sSplashCap"; st.textContent = "#splash,#hubSplash,#spEmp{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s linear .3s!important}"; d.head.appendChild(st); } catch (e) {} }
@@ -1144,12 +1184,12 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   }
   function openApp(id) {
     var a = APPS.filter(function (x) { return x.id === id; })[0], host = $("vframes"), f = host.querySelector('iframe[data-k="' + id + '"]');
-    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); f.addEventListener("load", function () { pushProf(); }); }
+    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); showLoad(a, f); f.addEventListener("load", function () { pushProf(); }); }
     host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
-    $("viewer").classList.add("on"); document.body.classList.add("viewing"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; setBar("#0B2545"); renderNav();
+    $("viewer").classList.add("on"); document.body.classList.add("viewing"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; $("vSearch").value = ""; vAvPaint(); setBar(document.documentElement.classList.contains("dark") ? "#0D1422" : "#F3F5F9"); renderNav();
     try { history.pushState({ v: id }, ""); } catch (e) {}
   }
-  function swBuild(cur) {
+  function swBuildUnused(cur) {
     var h = '<button type="button" data-sw="">' + '<span class="i">' + ICO.dash + '</span>Home</button>';
     APPS.filter(function (a) { return canOpen(a.id); }).forEach(function (a) { h += '<button type="button" data-sw="' + a.id + '" class="' + (a.id === cur ? "on" : "") + '"><img src="' + a.img + '" alt="">' + esc(a.name) + '</button>'; });
     $("vSw").innerHTML = h;
@@ -1157,7 +1197,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   var curApp = "";
   $("vMenu").onclick = function (e) { e.stopPropagation(); if (isMob()) openDrawer(!document.body.classList.contains("drawer")); else setCollapsed(!document.body.classList.contains("sbc")); };
   $("vSw").addEventListener("click", function (e) { var b = e.target.closest("[data-sw]"); if (!b) return; $("vSw").hidden = true; var k = b.getAttribute("data-sw"); if (!k) closeApp(); else if (k !== curApp) openApp(k); });
-  document.addEventListener("click", function (e) { if (!e.target.closest("#vSw") && !e.target.closest("#vMenu")) $("vSw").hidden = true; });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#vSw") && !e.target.closest("#vMenu") && !e.target.closest("#vSearch")) $("vSw").hidden = true; });
   function setBar(c) { var m = $("themeMeta"); if (m) m.setAttribute("content", c); }
   function closeApp() { curApp = ""; $("vSw").hidden = true; $("viewer").classList.remove("on"); document.body.classList.remove("viewing"); openDrawer(false); renderNav(); applyTheme(); S.empAt = 0; if (S.role !== "guest") loadDash(true); refreshMe(); }
   function refreshMe(loud) {
