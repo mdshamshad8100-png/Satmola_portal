@@ -1420,7 +1420,7 @@ function makeDate(id) {
   Object.defineProperty(real, "value", { get: function () { return RAWV.get.call(real); }, set: function (v) { RAWV.set.call(real, v); txt.value = toTxt(v); }, configurable: true });
   DATES.push(function () { txt.value = toTxt(RAWV.get.call(real)); });
 }
-makePick("contractor", ["Hoja Pooja", "Anupam", "Company", "Production"]);
+makePick("contractor", ["Pooja", "Anupam", "Company", "Production"]);
 makePick("department", ["Packing", "Shifting", "Loading", "Karigar"]);
 makeDate("dob"); makeDate("joiningDate");
 $("entry").addEventListener("reset", function () { setTimeout(function () { PICKS.forEach(function (f) { f(); }); DATES.forEach(function (f) { f(); }); }, 0); });
