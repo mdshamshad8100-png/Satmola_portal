@@ -446,6 +446,9 @@ html.dark #vMenu svg{stroke:var(--tx)}
 #vAv{width:42px;height:42px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--ln);padding:0;flex:none;cursor:pointer;overflow:hidden;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
 #vAv img{width:100%;height:100%;object-fit:cover}
 #vBack,#vTitle{display:none!important}
+/* v30: the bar stays fixed (only the app scrolls) and reads as the header of the same app */
+body.viewing,body.viewing html{overflow:hidden}
+
 #vSw{top:calc(62px + env(safe-area-inset-top,0px));left:12px;right:12px;min-width:0;max-width:420px}
 #vLoad{position:absolute;left:0;right:0;bottom:0;top:calc(58px + env(safe-area-inset-top,0px));z-index:5;background:radial-gradient(circle at 50% 42%,#13396B 0,#0B2545 45%,#050E1E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s ease,visibility 0s linear .35s}
 #vLoad[hidden]{display:none}
@@ -460,6 +463,21 @@ html.dark #vMenu svg{stroke:var(--tx)}
 @keyframes ldUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes ldBar{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
 @media(prefers-reduced-motion:reduce){#vLoad .ring,#vLoad b,#vLoad i:after{animation:none}}
+
+/* v31: the app bar is the same row as the home screen (3-line, search with Ctrl+K hint, profile chip) */
+#vbar{height:auto;min-height:calc(64px + env(safe-area-inset-top,0px));padding:calc(10px + env(safe-area-inset-top,0px)) 18px 8px;gap:14px;background:var(--bg);border:0;box-shadow:none}
+#vMenu{width:44px;height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--card);box-shadow:none}
+.vsrch{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:0 14px;height:48px;box-shadow:0 4px 14px rgba(11,37,69,.05);position:relative}
+.vsrch svg{position:static;margin:0;width:20px;height:20px;flex:none}
+.vsrch input{border:0;background:none;padding:0;height:46px;font-size:14.5px;box-shadow:none;min-width:0;flex:1;border-radius:0}
+.vsrch input:focus{outline:0}
+#vAv{margin-left:auto;display:flex;align-items:center;gap:10px;width:auto;height:auto;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:5px 12px 5px 6px;min-height:48px;box-shadow:0 4px 14px rgba(11,37,69,.05);color:var(--tx);font:inherit;font-weight:400;overflow:visible}
+#vAv .pn{text-align:left;line-height:1.2;padding:0}#vAv svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#vAv .pn b{display:block;font-size:13px;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vAv .pn small{font-size:11px;color:var(--mu)}
+#vAv .ch{color:var(--mu);display:grid}#vAv .ch svg{width:16px;height:16px}
+#vAv img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+#vSw{top:calc(66px + env(safe-area-inset-top,0px));left:76px}
+#vLoad{top:calc(64px + env(safe-area-inset-top,0px))}
+@media(max-width:900px){#vbar{padding-left:12px;padding-right:12px;gap:10px;min-height:calc(60px + env(safe-area-inset-top,0px))}.vsrch{height:44px}.vsrch input{height:42px}.vsrch kbd{display:none}#vAv{padding:4px;min-height:44px}#vAv .pn,#vAv .ch{display:none}#vSw{left:12px}}
 </style>
 </head>
 <body>
@@ -622,7 +640,7 @@ s.addEventListener("click",done);setTimeout(done,3000);})();</script>
   <p class="sub" style="margin-top:12px">Saved on this phone or computer only.</p>
   <button class="btn" id="pfSave" type="button">Save</button>
 </div></div>
-<div id="viewer"><div id="vbar"><button id="vMenu" aria-label="Show or hide the menu" aria-haspopup="true"></button><div class="vsrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="vSearch" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps"></div><button id="vAv" aria-label="My profile"></button><button id="vBack" hidden aria-label="Home">Home</button><span id="vTitle" hidden></span></div>
+<div id="viewer"><div id="vbar"><button id="vMenu" aria-label="Show or hide the menu" aria-haspopup="true"></button><div class="vsrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="vSearch" type="search" placeholder="Search apps..." autocomplete="off" aria-label="Search apps"><kbd>Ctrl + K</kbd></div><button id="vAv" aria-label="My profile"></button><button id="vBack" hidden aria-label="Home">Home</button><span id="vTitle" hidden></span></div>
   <div id="vframes"></div><div id="vSw" hidden role="menu"></div><div id="vLoad" hidden><div class="ring"><img alt=""></div><b></b><i></i></div></div>
 
 <script>
@@ -844,7 +862,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     var ini = signed ? initials(nm) : "?";
     var rl = signed ? "Satmola" : "Guest";
     var av = avHtml("", ini, S.role === "owner" ? "linear-gradient(135deg,#1B1B2F,#3A2F5B)" : "linear-gradient(135deg," + t[0] + "," + t[1] + ")");
-    $("dots").innerHTML = av + '<span class="pn"><b>' + esc(nm) + '</b><small>' + esc(rl) + '</small></span><span class="ch">' + ICO.chev + '</span>';
+    $("dots").innerHTML = av + '<span class="pn"><b>' + esc(nm) + '</b><small>' + esc(rl) + '</small></span><span class="ch">' + ICO.chev + '</span>'; try { vAvPaint(); } catch (e) {}
     $("meCard").innerHTML = signed ? av + '<div><b>' + esc(nm) + '</b><small>My profile</small></div>' : '<div><b>Not signed in</b><small>Login to open apps</small></div>';
     document.body.classList.toggle("guestmode", !signed);
   }
@@ -980,7 +998,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   }
   $("gs").addEventListener("input", filterTiles);
   $("gs").addEventListener("keydown", function (e) { if (e.key === "Enter") { var t = Array.prototype.filter.call($("tiles").querySelectorAll(".qt"), function (x) { return x.style.display !== "none"; })[0]; if (t) t.click(); } });
-  document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K") && $("home").classList.contains("on")) { e.preventDefault(); $("gs").focus(); $("gs").select(); } });
+  document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) { if ($("home").classList.contains("on")) { e.preventDefault(); $("gs").focus(); $("gs").select(); } else if ($("viewer").classList.contains("on")) { e.preventDefault(); $("vSearch").focus(); $("vSearch").select(); } } });
 
   /* ---------- reports (date wise) ---------- */
   var RP = { pre: "today", rows: null, heads: null, at: "" };
@@ -1156,7 +1174,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
 
   /* ---------- opening an app inside Satmola All ---------- */
   /* Keep every opened app alive: coming back to it is instant. The opening animation is cut short so nobody waits for it. */
-  function vAvPaint() { var nm = dispName(); $("vAv").innerHTML = PROF.photo ? '<img src="' + PROF.photo + '" alt="">' : esc(initials(nm)); }
+  function vAvPaint() { $("vAv").innerHTML = $("dots").innerHTML; }
   $("vAv").onclick = function () { openProf(); };
   function vFind() {
     var q = $("vSearch").value.trim().toLowerCase(), m = $("vSw");
@@ -1176,6 +1194,25 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
     f.addEventListener("load", function () { setTimeout(end, Math.max(0, 700 - (Date.now() - t0))); });
     setTimeout(function () { if (!L.hidden && !L.classList.contains("out")) end(); }, 6000);
   }
+  // v30: one common look for the older pages (cool grey background, same text/border colours, same font, no second page switcher)
+  var SKIN_APPS = { hub: 1, sales: 1, location: 1, driver: 1 };
+  var SKIN_CSS = ':root:not([data-theme="dark"]){--bg:#F3F5F9;--bd:#E1E6EE;--ln:#E1E6EE;--tx:#1B2536;--mu:#6B778C}html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{background:#F3F5F9!important}body,button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}#saSw{display:none!important}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#C5CEE0;border-radius:9px;border:2px solid #F3F5F9}';
+  function skinFrame(f, id) {
+    if (!SKIN_APPS[id]) return;
+    var n = 0, t = setInterval(function () {
+      n++;
+      try {
+        var d = f.contentDocument;
+        if (d && d.head && d.body) {
+          clearInterval(t);
+          if (d.getElementById("sSkin")) return;
+          var l = d.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"; d.head.appendChild(l);
+          var st = d.createElement("style"); st.id = "sSkin"; st.textContent = SKIN_CSS; d.head.appendChild(st);
+        }
+      } catch (e) { clearInterval(t); }
+      if (n > 80) clearInterval(t);
+    }, 50);
+  }
   function capSplash(f) {
     var t0 = Date.now();
     function hide() { try { var d = f.contentDocument; if (!d || !d.head) return; if (d.getElementById("sSplashCap")) return; var st = d.createElement("style"); st.id = "sSplashCap"; st.textContent = "#splash,#hubSplash,#spEmp{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,visibility 0s linear .3s!important}"; d.head.appendChild(st); } catch (e) {} }
@@ -1184,7 +1221,7 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   }
   function openApp(id) {
     var a = APPS.filter(function (x) { return x.id === id; })[0], host = $("vframes"), f = host.querySelector('iframe[data-k="' + id + '"]');
-    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); showLoad(a, f); f.addEventListener("load", function () { pushProf(); }); }
+    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); skinFrame(f, id); showLoad(a, f); f.addEventListener("load", function () { pushProf(); }); }
     host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
     $("viewer").classList.add("on"); document.body.classList.add("viewing"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; $("vSearch").value = ""; vAvPaint(); setBar(document.documentElement.classList.contains("dark") ? "#0D1422" : "#F3F5F9"); renderNav();
     try { history.pushState({ v: id }, ""); } catch (e) {}
