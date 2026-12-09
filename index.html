@@ -464,6 +464,10 @@ body.viewing,body.viewing html{overflow:hidden}
 @keyframes ldBar{0%{transform:translateX(-100%)}100%{transform:translateX(230%)}}
 @media(prefers-reduced-motion:reduce){#vLoad .ring,#vLoad b,#vLoad i:after{animation:none}}
 
+/* v33: the bar floats on top of the app and scrolls away with it (same as the home screen); the app colour shows behind it */
+#vbar{position:absolute;top:0;left:0;right:0;z-index:6;background:transparent!important;pointer-events:none;will-change:transform}
+#vbar>*{pointer-events:auto}
+#vframes{position:absolute;inset:0;flex:none}
 /* v31: the app bar is the same row as the home screen (3-line, search with Ctrl+K hint, profile chip) */
 #vbar{height:auto;min-height:calc(64px + env(safe-area-inset-top,0px));padding:calc(10px + env(safe-area-inset-top,0px)) 18px 8px;gap:14px;background:var(--bg);border:0;box-shadow:none}
 #vMenu{width:44px;height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--card);box-shadow:none}
@@ -1197,8 +1201,15 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   // v30: one common look for the older pages (cool grey background, same text/border colours, same font, no second page switcher)
   var SKIN_APPS = { hub: 1, sales: 1, location: 1, driver: 1 };
   var SKIN_CSS = ':root:not([data-theme="dark"]){--bg:#F3F5F9;--bd:#E1E6EE;--ln:#E1E6EE;--tx:#1B2536;--mu:#6B778C}html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{background:#F3F5F9!important}body,button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}#saSw{display:none!important}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#C5CEE0;border-radius:9px;border:2px solid #F3F5F9}';
+  var OWN_HEADER = { employee: 1 };   // these pages draw their own coloured header behind the bar
+  function barH() { var b = $("vbar"); return Math.round(b ? b.getBoundingClientRect().height : 64) || 64; }
+  // The bar slides up while the app scrolls, exactly like the top row of the home screen
+  function barSync() {
+    var f = document.querySelector("#vframes iframe:not([hidden])"), y = 0;
+    try { y = f && f.contentWindow ? (f.contentWindow.pageYOffset || f.contentDocument.documentElement.scrollTop || 0) : 0; } catch (e) { y = 0; }
+    var h = barH(); $("vbar").style.transform = "translateY(" + (-Math.min(Math.max(y, 0), h)) + "px)";
+  }
   function skinFrame(f, id) {
-    if (!SKIN_APPS[id]) return;
     var n = 0, t = setInterval(function () {
       n++;
       try {
@@ -1206,8 +1217,15 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
         if (d && d.head && d.body) {
           clearInterval(t);
           if (d.getElementById("sSkin")) return;
-          var l = d.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"; d.head.appendChild(l);
-          var st = d.createElement("style"); st.id = "sSkin"; st.textContent = SKIN_CSS; d.head.appendChild(st);
+          var h = barH();
+          if (SKIN_APPS[id]) {
+            var l = d.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"; d.head.appendChild(l);
+          }
+          var st = d.createElement("style"); st.id = "sSkin";
+          st.textContent = (SKIN_APPS[id] ? SKIN_CSS : "") + (OWN_HEADER[id] ? "" : "html{padding-top:" + h + "px!important}");
+          d.head.appendChild(st);
+          d.documentElement.style.setProperty("--vbarh", h + "px");
+          try { f.contentWindow.addEventListener("scroll", function () { if (!f.hidden) barSync(); }, { passive: true }); } catch (e) {}
         }
       } catch (e) { clearInterval(t); }
       if (n > 80) clearInterval(t);
@@ -1221,8 +1239,8 @@ var THEMES = [["#0B2545","#13396B"],["#0B4F4A","#127A72"],["#3B1F6B","#5B35A0"],
   }
   function openApp(id) {
     var a = APPS.filter(function (x) { return x.id === id; })[0], host = $("vframes"), f = host.querySelector('iframe[data-k="' + id + '"]');
-    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); capSplash(f); skinFrame(f, id); showLoad(a, f); f.addEventListener("load", function () { pushProf(); }); }
-    host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; });
+    if (!f) { f = document.createElement("iframe"); f.setAttribute("data-k", id); f.title = a.name; f.setAttribute("allow", "geolocation; camera; microphone; clipboard-write"); f.src = a.url; host.appendChild(f); skinFrame(f, id);   /* v32: each app plays its own opening animation again */ f.addEventListener("load", function () { pushProf(); }); }
+    host.querySelectorAll("iframe").forEach(function (x) { x.hidden = x !== f; }); barSync();
     $("viewer").classList.add("on"); document.body.classList.add("viewing"); $("vTitle").textContent = a.name; curApp = id; $("vSw").hidden = true; $("vSearch").value = ""; vAvPaint(); setBar(document.documentElement.classList.contains("dark") ? "#0D1422" : "#F3F5F9"); renderNav();
     try { history.pushState({ v: id }, ""); } catch (e) {}
   }
