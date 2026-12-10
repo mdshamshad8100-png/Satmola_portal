@@ -2,7 +2,7 @@
 // Only same-origin GET requests are handled. Data calls (Apps Script) always go straight to the network.
 // Pages load from the network when it answers within 3 seconds (so updates show at once); on a slow or missing
 // connection the last saved copy opens instantly instead of making the person wait.
-var CACHE = "satmola-all-v3";
+var CACHE = "satmola-all-v4";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("satmola-all-") === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

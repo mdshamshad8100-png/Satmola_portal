@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rider Conveyance</title>
+<style>
+:root{--navy:#111B3D;--ind:#4338CA;--gold:#F59E0B;--bg:#F4F6FC;--card:#fff;--tx:#12203F;--mut:#6B7690;--bd:#E4E9F3;--ok:#16A34A;--bad:#DC2626;--wait:#D97706;--info:#2563EB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{font-size:15px;line-height:1.4;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:96px}
+.hero{background:radial-gradient(circle at 85% 0%,#7C6CF5 0,transparent 55%),linear-gradient(145deg,var(--navy),var(--ind));color:#fff;padding:18px 16px 78px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:rgba(245,158,11,.18)}
+.framed .hero{padding-top:calc(var(--vbarh,64px) + 10px)}
+.wrap{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.hi{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hi small{opacity:.75;font-size:12px}.hi b{display:block;font-size:22px;margin-top:2px;letter-spacing:-.3px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;flex:none}
+.rolechip{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;margin-top:6px}
+main{max-width:820px;margin:-58px auto 0;padding:0 14px;position:relative;z-index:2}
+.sum{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(11,31,68,.16);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:14px}
+.sum b{display:block;font-size:24px;color:var(--navy)}.sum span{font-size:11px;color:var(--mut);font-weight:600}
+.sum .ic{width:34px;height:34px;border-radius:12px;margin:0 auto 6px;display:grid;place-items:center;font-size:17px}
+.card{background:var(--card);border:1px solid #E8ECF6;border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(11,31,68,.07)}
+.card h2{margin:0 0 14px;font-size:17px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#EEF0FF;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.l{font-size:13px;color:var(--mut);font-weight:700;display:block;margin-bottom:5px}
+input[type=number],input[type=text],textarea{width:100%;padding:14px;border:1.5px solid var(--bd);border-radius:14px;font-size:16px;background:#F8FAFE;font-family:inherit;color:var(--tx)}
+input:focus,textarea:focus{outline:none;border-color:var(--ind);background:#fff}
+.photo{border:2px dashed #AFC0E0;border-radius:16px;min-height:118px;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer;background:linear-gradient(180deg,#F8FAFE,#EEF3FF);overflow:hidden}
+.photo .cam{font-size:28px;display:block;margin-bottom:4px}
+.photo img{width:100%;height:118px;object-fit:cover;display:block}
+.photo input{display:none}
+.btn{border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;width:100%;box-shadow:0 4px 12px rgba(11,31,68,.15);font-family:inherit}
+.btn.p{background:linear-gradient(135deg,var(--navy),var(--ind));color:#fff}
+.btn.g{background:linear-gradient(135deg,#15803D,#22C55E);color:#fff}
+.btn.o{background:linear-gradient(135deg,#E59A12,var(--gold));color:var(--navy)}
+.btn.r{background:#FEE2E2;color:var(--bad);box-shadow:none}
+.btn.s{padding:11px 14px;font-size:14px;width:auto}
+.btn:disabled{opacity:.4;box-shadow:none}
+.badge{display:inline-block;padding:4px 11px;border-radius:99px;font-size:11px;font-weight:800}
+.b-Open{background:#EDE9FE;color:#6D28D9}.b-Pending{background:#FEF3C7;color:var(--wait)}.b-Approved{background:#DBEAFE;color:var(--info)}.b-Rejected{background:#FEE2E2;color:var(--bad)}.b-Paid{background:#DCFCE7;color:var(--ok)}
+.tl{position:relative;margin:0 0 4px 6px;padding-left:22px;border-left:2px solid #D6E0F3}
+.tr{position:relative;background:#F6F9FF;border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.tr:before{content:"";position:absolute;left:-30px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px #D6E0F3}
+.tr .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;gap:8px}
+.tr .k{font-size:13px;color:var(--mut);margin-top:3px}.tr .k b{color:var(--tx)}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumbs img,.ph{width:74px;height:54px;object-fit:cover;border-radius:10px;border:1px solid var(--bd);cursor:zoom-in;background:#EEF1F8}
+.ph{display:inline-block;animation:sh 1.2s infinite alternate}
+@keyframes sh{from{opacity:.5}to{opacity:1}}
+.ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.ex:last-child{border:0}
+.ex .e1{flex:1;font-size:14px;font-weight:700;min-width:0;overflow-wrap:anywhere}.ex .e1 small{display:block;color:var(--mut);font-weight:500}
+.ex .am{font-weight:800;white-space:nowrap}
+.ex img,.ex .ph{width:46px;height:46px;border-radius:10px;object-fit:cover;cursor:zoom-in}
+.x{border:0;background:#FEE2E2;color:var(--bad);width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer;flex:none}
+.rej{background:#FEF2F2;color:var(--bad);border-radius:12px;padding:9px 11px;font-size:13px;margin-top:8px}
+.info{background:#EFF6FF;color:#1E40AF;border-radius:12px;padding:9px 11px;font-size:13px;margin-top:8px}
+.empty{text-align:center;color:var(--mut);padding:22px;font-size:14px}
+.day{border:1px solid var(--bd);border-radius:16px;margin-bottom:10px;overflow:hidden;background:#fff}
+.day .dh{display:flex;justify-content:space-between;align-items:center;padding:13px;cursor:pointer;gap:8px}
+.day .dh b{font-size:15px}.day .dh small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.day .db{display:none;padding:0 13px 13px}.day.on .db{display:block}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts .btn{flex:1;min-width:130px}
+.send{background:linear-gradient(135deg,#FFF8E6,#FFEFC4);border:1.5px solid var(--gold)}
+.note{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:1px solid #D9DEF3;background:#F3F4FF;color:var(--ind);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.chips button.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.tot{display:flex;justify-content:space-between;font-weight:800;padding-top:8px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(11,31,68,.12);z-index:20;border-radius:22px 22px 0 0}
+.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mut);padding:6px 22px;border-radius:14px;cursor:pointer;font-family:inherit;position:relative}
+.nav button span{font-size:22px}
+.nav button.on{color:var(--navy);background:#EEF3FF}
+.nav .dot{position:absolute;top:2px;right:12px;background:var(--bad);color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(10,20,40,.78);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.modal img{max-width:100%;max-height:80vh;border-radius:12px}
+.dlg{background:#fff;border-radius:20px;padding:18px;width:min(420px,100%)}
+.dlg h3{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:60;display:none;max-width:90%;text-align:center}
+.toast.bad{background:var(--bad)}
+.gate{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;z-index:90;padding:24px;text-align:center}
+.gate div{max-width:340px}.gate h2{margin:0 0 8px}.gate p{color:var(--mut)}
+#splash{position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,var(--navy),var(--ind));display:grid;place-items:center;transition:opacity .45s,visibility .45s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .lg{text-align:center;color:#fff;animation:pop .7s cubic-bezier(.2,1.3,.4,1) both}
+#splash svg{width:92px;height:92px}
+#splash b{display:block;margin-top:12px;font-size:20px;letter-spacing:-.2px}
+#splash small{opacity:.7}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.needle{transform-origin:64px 74px;animation:nd 1.1s ease-out both}
+@keyframes nd{from{transform:rotate(-80deg)}to{transform:rotate(30deg)}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="lg">
+<svg viewBox="0 0 128 128"><path d="M22 76a42 42 0 0 1 84 0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><g class="needle"><line x1="64" y1="74" x2="64" y2="40" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/></g><circle cx="64" cy="74" r="8" fill="#F59E0B"/><rect x="34" y="92" width="60" height="18" rx="6" fill="#fff"/></svg>
+<b>Rider Conveyance</b><small>Satmola</small></div></div>
+<div class="gate" id="gate"><div><h2 id="gT"></h2><p id="gP"></p><button class="btn p" id="gB" style="margin-top:10px">Open Satmola All</button></div></div>
+<div class="hero"><div class="wrap">
+  <div class="hi"><div><small id="dt"></small><b id="hello">Hello</b><span class="rolechip" id="rc" hidden></span></div><div class="av" id="av">R</div></div>
+</div></div>
+<main>
+  <div class="sum" id="sum"></div>
+  <div id="view"></div>
+</main>
+<div class="nav" id="nav"></div>
+<div class="modal" id="mImg"><img id="bigImg" alt=""></div>
+<div class="modal" id="mRej"><div class="dlg"><h3>Reject this day</h3><label class="l">Reason (optional)</label><textarea id="rejTx" rows="3" placeholder="Tell the rider what to fix"></textarea><div class="acts"><button class="btn r s" id="rejNo">Cancel</button><button class="btn p s" id="rejYes">Reject</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// Rider Conveyance. One screen for the rider (trips + extra expenses + history) and one list for
+// Manager / HR / MD / Owner. What each person can do is decided by the server from their login.
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwfr0u2afdCCSPJQ61JgyLSTt4fk9SF9YjgXWTJDh2fNOZL2ITrIUbHT-YbNo2OrtuAcA/exec';
+try{if(window.parent!==window)document.documentElement.className+=' framed'}catch(e){}
+function $(i){return document.getElementById(i)}
+function ls(k){try{return localStorage.getItem(k)||''}catch(e){return''}}
+var session={token:ls('satmola_token'),key:ls('satmola_owner')};
+function send(body,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||60000);
+  if(session.key)body.key=session.key;else body.token=session.token;
+  return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fd(d){var p=String(d).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d}
+function num(n){return Math.round((Number(n)||0)*10)/10}
+function money(n){return 'Rs '+(Math.round((Number(n)||0)*100)/100)}
+var tt;function toast(m,bad){var t=$('toast');t.textContent=m;t.className='toast'+(bad?' bad':'');t.style.display='block';clearTimeout(tt);tt=setTimeout(function(){t.style.display='none'},3200)}
+function gate(t,p,btn){$('gate').style.display='grid';$('gT').textContent=t;$('gP').textContent=p;$('gB').hidden=!btn;hideSplash()}
+$('gB').onclick=function(){try{if(window.parent!==window){window.parent.location.href='index.html';return}}catch(e){}location.href='index.html'};
+function hideSplash(){$('splash').className='off'}
+
+var S={view:'',name:'',owner:false,canApprove:false,canPay:false,today:'',days:[],running:null,lastEnd:null};
+var tab='today',filt='',openDay={},photos={},draft={sp:'',ep:'',bill:''},busy=false,rejId='';
+var CK='ride_list_v1';
+
+// ---- photos: shrink the picture before sending (the server accepts up to about 1.5 MB) ----
+function shrink(file,cb){
+  var r=new FileReader();
+  r.onload=function(){var im=new Image();
+    im.onload=function(){
+      var m=1280,w=im.width,h=im.height,k=Math.min(1,m/Math.max(w,h));
+      var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      var q=.72,u=c.toDataURL('image/jpeg',q);
+      while(u.length>1300000&&q>.3){q-=.1;u=c.toDataURL('image/jpeg',q)}
+      cb(u)};
+    im.onerror=function(){toast('Could not read the photo. Try again.',true)};
+    im.src=r.result};
+  r.readAsDataURL(file)}
+function photoBox(id,label,key,txt){
+  return '<div><label class="l">'+label+'</label><label class="photo" for="'+id+'">'+(draft[key]?'<img src="'+draft[key]+'" alt="">':'<div><span class="cam">&#128247;</span>'+txt+'</div>')+'<input type="file" id="'+id+'" accept="image/*" capture="environment"></label></div>'}
+function pimg(id,big){
+  if(!id)return '';
+  var u=photos[id];
+  return u?'<img src="'+u+'" alt="" data-big="1">':'<span class="ph" data-ph="'+esc(id)+'"></span>'}
+function loadPhotos(){
+  [].forEach.call(document.querySelectorAll('[data-ph]'),function(el){
+    var id=el.getAttribute('data-ph');
+    if(photos[id]){paint(el,id);return}
+    if(photos['~'+id])return;photos['~'+id]=1;
+    send({act:'ride_photo',id:id}).then(function(r){
+      if(r.ok&&r.data){photos[id]=r.data;[].forEach.call(document.querySelectorAll('[data-ph="'+id+'"]'),function(e){paint(e,id)})}
+    }).catch(function(){photos['~'+id]=0})})}
+function paint(el,id){
+  var im=document.createElement('img');im.src=photos[id];im.alt='';im.setAttribute('data-big','1');
+  im.onclick=function(e){e.stopPropagation();$('bigImg').src=im.src;$('mImg').classList.add('on')};
+  if(el.parentNode)el.parentNode.replaceChild(im,el)}
+
+// ---- data ----
+function apply(r){
+  S.view=r.view;S.name=r.name||'';S.owner=!!r.owner;S.canApprove=!!r.canApprove;S.canPay=!!r.canPay;S.today=r.today;
+  S.days=r.days||[];S.running=r.running||null;S.lastEnd=(r.lastEnd==null?null:r.lastEnd);
+  if(!tab||(S.view==='rider'?['today','exp','hist'].indexOf(tab)<0:['list'].indexOf(tab)<0))tab=S.view==='rider'?'today':'list';
+  head();render()}
+function load(quiet){
+  return send({act:'ride_list'},90000).then(function(r){
+    if(r.ok){apply(r);try{sessionStorage.setItem(CK,JSON.stringify(r))}catch(e){}return}
+    if(r.expired)return gate('Please sign in again','Your sign-in has expired. Open Satmola All and sign in again.',true);
+    toast(r.error||'Could not load.',true)
+  }).catch(function(){if(!quiet)toast('Could not load. Check your internet.',true)})}
+function start(){
+  if(!session.key&&!session.token)return gate('Please sign in','Open Satmola All and sign in with your ID and password.',true);
+  send({act:'ride_access'}).then(function(r){
+    if(r.ok){
+      S.view=r.view;tab=r.view==='rider'?'today':'list';
+      var c=null;try{c=JSON.parse(sessionStorage.getItem(CK)||'null')}catch(e){}
+      if(c&&c.ok&&c.view===r.view)apply(c);else{S.name=r.name;S.today=r.today;head();render()}
+      $('gate').style.display='none';hideSplash();
+      load();return}
+    if(r.noaccess)return gate('No access','The owner has not given you the Rider Conveyance app. Please ask the owner.',true);
+    if(r.expired||r.denied)return gate('Please sign in again','Your sign-in has expired. Open Satmola All and sign in again.',true);
+    gate('Could not open',r.error||'Please try again.',true)
+  }).catch(function(){gate('No connection','Check your internet and open this page again.',false)})}
+setTimeout(function(){if($('splash').className!=='off'&&$('gate').style.display!=='grid')hideSplash()},9000);
+
+// ---- helpers on days ----
+function todayDay(){for(var i=0;i<S.days.length;i++)if(S.days[i].date===S.today)return S.days[i];return null}
+function editable(d){return d&&(d.status==='Open'||d.status==='Rejected')}
+function dayById(id){for(var i=0;i<S.days.length;i++)if(S.days[i].id===id)return S.days[i];return null}
+function head(){
+  $('hello').textContent='Hello, '+(S.name||'');
+  var n=(S.name||'R').split(/\s+/).map(function(w){return w[0]||''}).join('').slice(0,2).toUpperCase();$('av').textContent=n||'R';
+  var rl={rider:'',manager:'Manager',hr:'HR',md:'MD (view only)',owner:'Owner'}[S.view]||'';
+  if(S.view==='md'&&S.canApprove)rl='MD';
+  $('rc').hidden=!rl;$('rc').textContent=rl;
+  $('dt').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  var nv=$('nav');
+  if(S.view==='rider')nv.innerHTML='<button data-t="today"><span>&#128757;</span>Today</button><button data-t="exp"><span>&#129534;</span>Expenses</button><button data-t="hist"><span>&#128197;</span>History</button>';
+  else nv.innerHTML='<button data-t="list"><span>&#128203;</span>Days</button>';
+  [].forEach.call(nv.children,function(b){b.onclick=function(){tab=b.dataset.t;render();window.scrollTo(0,0)}})}
+
+function tripRows(d,canDel){
+  return '<div class="tl">'+d.trips.map(function(t,i){
+    return '<div class="tr"><div class="t"><span>Trip '+(i+1)+'</span><span>'+num(t.km)+' km'+(canDel?' <button class="x" data-tdel="'+t.id+'" title="Delete trip">&times;</button>':'')+'</span></div><div class="k">Start <b>'+num(t.s)+'</b> &rarr; End <b>'+num(t.e)+'</b>'+(t.at?' &bull; '+esc(String(t.at).slice(-8,-3)):'')+'</div><div class="thumbs">'+pimg(t.sp)+pimg(t.ep)+'</div></div>'}).join('')+'</div>'}
+function expRows(d,canDel){
+  return d.exps.map(function(x){
+    return '<div class="ex">'+pimg(x.bill)+'<div class="e1">'+esc(x.what)+'<small>'+(x.bill?'Bill attached':'No bill')+'</small></div><div class="am">'+money(x.amt)+'</div>'+(canDel?'<button class="x" data-edel="'+x.id+'">&times;</button>':'')+'</div>'}).join('')}
+
+function drawSum(){
+  var h='',d;
+  if(S.view==='rider'){
+    d=todayDay()||{km:0,trips:[],exp:0};
+    h='<div><div class="ic" style="background:#E0ECFF">&#128739;</div><b>'+num(d.km)+'</b><span>km today</span></div><div><div class="ic" style="background:#FFF1CC">&#128757;</div><b>'+d.trips.length+'</b><span>trips today</span></div><div><div class="ic" style="background:#DCFCE7">&#129534;</div><b>'+money(d.exp)+'</b><span>expenses today</span></div>'}
+  else{
+    var w=0,a=0,p=0;S.days.forEach(function(x){if(x.status==='Pending')w++;else if(x.status==='Approved')a++;else if(x.status==='Paid')p++});
+    h='<div><div class="ic" style="background:#FEF3C7">&#9203;</div><b>'+w+'</b><span>waiting approval</span></div><div><div class="ic" style="background:#DBEAFE">&#9989;</div><b>'+a+'</b><span>approved, to pay</span></div><div><div class="ic" style="background:#DCFCE7">&#128176;</div><b>'+p+'</b><span>paid</span></div>'}
+  $('sum').innerHTML=h}
+
+// ---- rider screens ----
+function todayView(){
+  var d=todayDay(),h='',st=d?d.status:'Open',n=d?d.trips.length:0;
+  if(st==='Pending'||st==='Approved'||st==='Paid'){
+    h+='<div class="card send"><h2><i>&#9989;</i>Today is sent</h2><div style="font-size:14px">Status: <span class="badge b-'+st+'">'+st+'</span></div></div>'}
+  else if(!S.running){
+    h+='<div class="card"><h2><i>&#128994;</i>Start trip '+(n+1)+'</h2><div class="row">'+photoBox('fSp','Meter photo','sp','Tap to take photo')+'<div><label class="l">Meter reading (km)</label><input type="number" id="rS" inputmode="decimal" placeholder="'+(S.lastEnd!=null?S.lastEnd:'e.g. 12190')+'"></div></div><div style="height:14px"></div><button class="btn p" id="goStart">Start trip</button></div>'}
+  else{
+    h+='<div class="card"><h2><i>&#128308;</i>Trip '+(n+1)+' is running <span class="badge b-Open">from '+num(S.running.s)+' km</span></h2><div class="row">'+photoBox('fEp','End meter photo','ep','Tap to take photo')+'<div><label class="l">End reading (km)</label><input type="number" id="rE" inputmode="decimal" placeholder="More than '+num(S.running.s)+'"></div></div><div style="height:14px"></div><button class="btn g" id="goEnd">End this trip</button></div>'}
+  if(d&&d.status==='Rejected')h+='<div class="card"><div class="rej" style="margin:0">Rejected: '+esc(d.reason||'No reason given')+'<br>Fix it and send again.</div></div>';
+  if(n)h+='<div class="card"><h2><i>&#128205;</i>Today\'s trips</h2>'+tripRows(d,editable(d))+'</div>';
+  if(editable(d)||!d){
+    var ok=n&&!S.running;
+    h+='<div class="card send"><h2><i>&#128228;</i>Done for the day?</h2><div class="note" style="margin:0 0 12px;text-align:left">'+n+' trip(s), '+num(d?d.km:0)+' km, '+(d?d.exps.length:0)+' expense(s) ('+money(d?d.exp:0)+'). All trips and expenses go in one approval.</div><button class="btn o" id="goSend"'+(ok?'':' disabled')+'>Send for Approval</button>'+(S.running?'<div class="note">End the running trip first.</div>':!n?'<div class="note">Complete at least one trip first.</div>':'')+'</div>'}
+  return h}
+function expView(){
+  var d=todayDay(),h='';
+  if(!d||editable(d)){
+    h+='<div class="card"><h2><i>&#129534;</i>Add extra expense</h2><label class="l">What was the expense for?</label><input type="text" id="xN" maxlength="80" placeholder="Parking, toll, repair..."><div style="height:12px"></div><div class="row"><div><label class="l">Amount (Rs)</label><input type="number" id="xA" inputmode="decimal" placeholder="0"></div>'+photoBox('fBill','Bill photo (optional)','bill','Add bill')+'</div><div style="height:14px"></div><button class="btn p" id="goExp">Add expense</button></div>'}
+  var ex=d?d.exps:[];
+  h+='<div class="card"><h2><i>&#128176;</i>Today\'s expenses</h2>'+(ex.length?expRows(d,editable(d))+'<div class="tot"><span>Total</span><span>'+money(d.exp)+'</span></div>':'<div class="empty">No expenses today</div>')+'</div>';
+  h+='<div class="note">Expenses are sent together with the day\'s trips.</div>';
+  return h}
+function dayCard(d,i,mine){
+  var who=mine?'':'<b>'+esc(d.rider)+'</b> &bull; ';
+  var body='';
+  if(openDay[d.id]){
+    body=tripRows(d,mine&&d.status==='Rejected')+(d.exps.length?'<div style="margin-top:6px">'+expRows(d,mine&&d.status==='Rejected')+'</div>':'')+
+      (d.status==='Rejected'&&d.reason?'<div class="rej">Reason: '+esc(d.reason)+'</div>':'')+
+      (d.approvedBy&&d.status!=='Pending'&&d.status!=='Rejected'?'<div class="info">Approved by '+esc(d.approvedBy)+(d.approvedOn?' on '+esc(d.approvedOn):'')+(d.status==='Paid'?'<br>Paid by '+esc(d.paidBy)+(d.paidOn?' on '+esc(d.paidOn):''):'')+'</div>':'')+
+      (d.sentOn&&!mine?'<div class="note" style="text-align:left">Sent on '+esc(d.sentOn)+'</div>':'');
+    var a='';
+    if(mine&&d.status==='Rejected')a='<div class="acts"><button class="btn o s" data-resend="'+d.id+'">Send again</button></div>';
+    if(!mine){
+      if(S.canApprove&&d.status==='Pending')a='<div class="acts"><button class="btn r s" data-rej="'+d.id+'">Reject</button><button class="btn g s" data-ok="'+d.id+'">Approve</button></div>';
+      if(S.canPay&&d.status==='Approved')a='<div class="acts"><button class="btn g s" data-pay="'+d.id+'">Mark as paid</button></div>'}
+    body='<div class="db" style="display:block">'+body+a+'</div>'}
+  return '<div class="day'+(openDay[d.id]?' on':'')+'"><div class="dh" data-d="'+d.id+'"><div>'+who+'<b>'+fd(d.date)+'</b><small>'+d.count+' trip(s) &bull; '+num(d.km)+' km &bull; '+money(d.exp)+'</small></div><span class="badge b-'+d.status+'">'+d.status+'</span></div>'+body+'</div>'}
+function histView(){
+  var L=S.days.slice().sort(function(a,b){return a.date<b.date?1:-1});
+  return '<div class="card"><h2><i>&#128197;</i>My days</h2>'+(L.length?L.map(function(d,i){return dayCard(d,i,true)}).join(''):'<div class="empty">No days yet</div>')+'</div>'}
+function listView(){
+  var opts=S.view==='hr'?[['','All'],['Approved','To pay'],['Paid','Paid']]:[['','All'],['Pending','Waiting'],['Approved','Approved'],['Rejected','Rejected'],['Paid','Paid']];
+  var def=S.view==='hr'?'Approved':S.view==='manager'?'Pending':'';
+  if(filt===''&&!listView.set){filt=def;listView.set=1}
+  var L=S.days.filter(function(d){return !filt||d.status===filt}).sort(function(a,b){return a.date<b.date?1:-1});
+  return '<div class="card"><h2><i>&#128203;</i>Rider days</h2><div class="chips">'+opts.map(function(o){return '<button data-f="'+o[0]+'" class="'+(filt===o[0]?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'+
+    (L.length?L.map(function(d,i){return dayCard(d,i,false)}).join(''):'<div class="empty">Nothing here</div>')+'</div>'+
+    (S.view==='md'&&!S.canApprove?'<div class="note">You can view everything. Approval is not given to you yet.</div>':'')}
+
+function render(){
+  [].forEach.call($('nav').children,function(b){b.className=b.dataset.t===tab?'on':''});
+  drawSum();
+  var h=S.view==='rider'?(tab==='today'?todayView():tab==='exp'?expView():histView()):listView();
+  var ids=['rS','rE','xN','xA'],v={};ids.forEach(function(i){if($(i))v[i]=$(i).value});
+  $('view').innerHTML=h;
+  ids.forEach(function(i){if($(i)&&v[i]!==undefined)$(i).value=v[i]});
+  wire();loadPhotos()}
+
+function pick(inp,key){var f=inp.files&&inp.files[0];if(!f)return;shrink(f,function(u){draft[key]=u;render()})}
+function act(body,okMsg,after){
+  if(busy)return;busy=true;
+  send(body,90000).then(function(r){busy=false;
+    if(r.ok){toast(okMsg||r.message||'Done');if(after)after(r);return load(true)}
+    if(r.expired)return gate('Please sign in again','Your sign-in has expired. Open Satmola All and sign in again.',true);
+    toast(r.error||'Something went wrong.',true)
+  }).catch(function(){busy=false;toast('No connection. Check your internet and try again.',true)})}
+function wire(){
+  if($('fSp'))$('fSp').onchange=function(){pick(this,'sp')};
+  if($('fEp'))$('fEp').onchange=function(){pick(this,'ep')};
+  if($('fBill'))$('fBill').onchange=function(){pick(this,'bill')};
+  if($('goStart'))$('goStart').onclick=function(){
+    var v=$('rS').value.trim(),n=Number(v);
+    if(!draft.sp)return toast('Please take the meter photo first.',true);
+    if(v===''||!(n>=0))return toast('Please enter the meter reading.',true);
+    if(S.lastEnd!=null&&n<S.lastEnd)return toast('Start reading cannot be less than your last end reading ('+S.lastEnd+').',true);
+    act({act:'ride_start',km:n,photo:draft.sp},'Trip started',function(){draft.sp='';draft.ep=''})};
+  if($('goEnd'))$('goEnd').onclick=function(){
+    var v=$('rE').value.trim(),n=Number(v);
+    if(!draft.ep)return toast('Please take the end meter photo.',true);
+    if(v===''||!(n>S.running.s))return toast('End reading must be more than '+num(S.running.s)+'.',true);
+    act({act:'ride_end',id:S.running.id,km:n,photo:draft.ep},'Trip saved',function(){draft.sp='';draft.ep=''})};
+  if($('goSend'))$('goSend').onclick=function(){
+    var d=todayDay();if(!d)return;
+    act({act:'ride_submit',day:d.id},'Sent for approval',function(){window.scrollTo(0,0)})};
+  if($('goExp'))$('goExp').onclick=function(){
+    var a=Number($('xA').value),n=$('xN').value.trim();
+    if(!n)return toast('Please write what the expense was for.',true);
+    if(!(a>0))return toast('Please enter the amount.',true);
+    var b={act:'ride_exp_add',what:n,amt:a};if(draft.bill)b.photo=draft.bill;
+    act(b,'Expense added',function(){draft.bill='';$('xN').value='';$('xA').value=''})};
+  [].forEach.call(document.querySelectorAll('[data-edel]'),function(b){b.onclick=function(e){e.stopPropagation();if(confirm('Delete this expense?'))act({act:'ride_exp_delete',id:b.dataset.edel},'Expense deleted')}});
+  [].forEach.call(document.querySelectorAll('[data-tdel]'),function(b){b.onclick=function(e){e.stopPropagation();if(confirm('Delete this trip?'))act({act:'ride_trip_delete',id:b.dataset.tdel},'Trip deleted')}});
+  [].forEach.call(document.querySelectorAll('[data-d]'),function(b){b.onclick=function(){var k=b.dataset.d;openDay[k]=!openDay[k];render()}});
+  [].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){filt=b.dataset.f;render()}});
+  [].forEach.call(document.querySelectorAll('[data-resend]'),function(b){b.onclick=function(){act({act:'ride_submit',day:b.dataset.resend},'Sent for approval')}});
+  [].forEach.call(document.querySelectorAll('[data-ok]'),function(b){b.onclick=function(){act({act:'ride_decide',day:b.dataset.ok,approve:true},'Approved. It now goes to HR.')}});
+  [].forEach.call(document.querySelectorAll('[data-pay]'),function(b){b.onclick=function(){if(confirm('Mark this day as paid?'))act({act:'ride_pay',day:b.dataset.pay},'Marked as paid')}});
+  [].forEach.call(document.querySelectorAll('[data-rej]'),function(b){b.onclick=function(){rejId=b.dataset.rej;$('rejTx').value='';$('mRej').classList.add('on')}});
+  [].forEach.call(document.querySelectorAll('[data-big]'),function(i){i.onclick=function(e){e.stopPropagation();$('bigImg').src=i.src;$('mImg').classList.add('on')}})}
+$('rejNo').onclick=function(){$('mRej').classList.remove('on')};
+$('rejYes').onclick=function(){$('mRej').classList.remove('on');act({act:'ride_decide',day:rejId,approve:false,reason:$('rejTx').value.trim()},'Rejected. The rider can fix it and send again.')};
+$('mImg').onclick=function(){this.classList.remove('on')};
+$('dt').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+start();
+</script>
+</body>
+</html>
