@@ -334,6 +334,21 @@ html.dark #menu{background:var(--card);color:var(--tx);border-color:var(--ln)}ht
 html.dark .day summary b{background:rgba(255,255,255,.1);color:#fff}
 html.dark .pre button.on{background:#2F6BDB;border-color:#2F6BDB}
 html.dark #vframes,html.dark #vframes iframe{background:#fff}
+/* dark mode: accent colours that were too dark to read on a dark page */
+html.dark .btn:not(.alt):not(.ok):not(.dn){background:#2F6BDB;color:#fff}
+html.dark .btn.dn{background:var(--card);color:#FF8A80;border-color:#5A2A2A}
+html.dark .ftabs button.on{background:#2F6BDB;border-color:#2F6BDB;color:#fff}
+html.dark .pst b,html.dark .links a,html.dark .tile .ic svg,html.dark .qt .ti svg,html.dark #vSw .i,html.dark #vMenu svg{color:#9DBBFF;stroke:#9DBBFF}
+html.dark .pst b{stroke:none}html.dark .links a{stroke:none}
+html.dark .pst .w b{color:#F2B33D}html.dark .pst .k b{color:#FF8A80}
+html.dark .sw[aria-checked="true"]{background:#2F6BDB}
+html.dark input:focus,html.dark select:focus{border-color:#6F9BFF;box-shadow:0 0 0 4px rgba(111,155,255,.18)}
+/* while an app is open the bar stays light, because the apps themselves are light */
+html.dark body.viewing #vMenu,html.dark body.viewing .vsrch{background:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.6)!important}html.dark body.viewing .vsrch input{background:none!important;color:#1B2536}
+html.dark body.viewing #vAv{background:linear-gradient(135deg,var(--navy),var(--navy2))!important;border-color:rgba(255,255,255,.7)!important}
+html.dark body.viewing .vsrch kbd{background:rgba(0,0,0,.07);color:#6B778C}
+html.dark body.viewing #vMenu svg{stroke:#13396B}html.dark body.viewing .vsrch svg{stroke:#6B778C}
+html.dark .pre button{background:var(--card);color:var(--tx);border-color:var(--ln)}
 /* tablet / phone */
 @media(max-width:1100px){.qgrid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.ban .tg{font-size:28px}}
 @media(max-width:900px){

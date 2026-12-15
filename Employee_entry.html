@@ -140,6 +140,19 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,163,23,.2)}
 #cam .shut:disabled{opacity:.4}
 #cam .shut:active{transform:scale(.92)}
 /* viewer */
+#crop{position:fixed;inset:0;z-index:2147482700;background:rgba(5,15,32,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;color:#fff;gap:12px}
+#crop[hidden]{display:none}
+#crop h4{margin:0;font-size:16px}
+#cwrap{position:relative;line-height:0;overflow:hidden;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+#cwrap canvas{display:block;max-width:92vw;max-height:66vh}
+#cSel{position:absolute;border:2px solid #F59E0B;box-shadow:0 0 0 9999px rgba(5,15,32,.6);cursor:move;touch-action:none}
+#cSel i{position:absolute;width:30px;height:30px;background:#F59E0B;border:3px solid #fff;border-radius:50%;touch-action:none}
+#cSel i[data-h=nw]{left:-15px;top:-15px;cursor:nwse-resize}#cSel i[data-h=ne]{right:-15px;top:-15px;cursor:nesw-resize}
+#cSel i[data-h=sw]{left:-15px;bottom:-15px;cursor:nesw-resize}#cSel i[data-h=se]{right:-15px;bottom:-15px;cursor:nwse-resize}
+#crop .cb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#crop .cb button{border:0;border-radius:12px;padding:12px 18px;font-weight:800;font-size:14px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff}
+#crop .cb button.go{background:#F59E0B;color:#0B2A5B}
+#cam .tp .fl{margin-left:auto;margin-right:8px}
 #zoom{position:fixed;inset:0;z-index:2147482600;background:rgba(5,15,32,.92);display:grid;place-items:center;padding:16px}
 #zoom img{max-width:100%;max-height:90vh;border-radius:10px}
 @media(prefers-reduced-motion:no-preference){
@@ -398,7 +411,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
       </div>
       <p class="note" style="margin:12px 0 0">The camera shows a circle. When the face is inside, the circle turns green and you can take the photo.</p>
       <input type="file" id="file" accept="image/*" hidden>
-      <input type="file" id="camFallback" accept="image/*" capture="user" hidden>
+      <input type="file" id="camFallback" accept="image/*" capture="environment" hidden>
     </section>
 
     <section class="card">
@@ -488,7 +501,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
       <div class="sec" id="secList">
       <section class="card" id="listCard">
         <div class="sh"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/></svg></i><h2>Employee List</h2><span class="chip g" id="cnt" style="margin-left:auto"></span></div>
-        <div class="tools"><label class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="lq" autocomplete="off" placeholder="Search name, code, mobile or department"></label><select id="ldep"><option value="">All Departments</option></select><button type="button" class="btn sm" id="lref" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button></div>
+        <div class="tools"><label class="s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="lq" autocomplete="off" placeholder="Search name, code, mobile or department"></label><select id="ldep"><option value="">All Departments</option></select><button type="button" class="btn sm" id="lbulk">PDFs by date</button><button type="button" class="btn sm" id="lref" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button></div>
         <div id="lmsg" role="status"></div>
         <div class="tw"><table><thead><tr><th>#</th><th>Employee</th><th>Department</th><th>Contractor</th><th>Joining Date</th><th>Mobile</th><th>Actions</th></tr></thead><tbody id="ltb"></tbody></table></div>
         <div class="lc" id="lcards"></div>
@@ -525,10 +538,11 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 <div id="cam" hidden>
   <video id="camVideo" playsinline muted autoplay></video>
   <div class="mask"><div class="ring" id="camRing"></div></div>
-  <div class="tp"><button type="button" id="camClose">Cancel</button><span id="camEng" style="font-size:12px;opacity:.8"></span></div>
+  <div class="tp"><button type="button" id="camClose">Cancel</button><button type="button" id="camFlip" class="fl">Flip camera</button><span id="camEng" style="font-size:12px;opacity:.8"></span></div>
   <div class="tip" id="camTip">Starting camera...</div>
   <div class="bt"><button type="button" class="shut" id="camShut" disabled aria-label="Take photo"></button></div>
 </div>
+<div id="crop" hidden><h4 id="cTitle">Crop the photo</h4><div id="cwrap"><div id="cSel"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div><div class="cb"><button type="button" id="cNo">Cancel</button><button type="button" id="cFull">Use full photo</button><button type="button" class="go" id="cOk">Use cropped photo</button></div></div>
 <div id="zoom" hidden><img id="zoomImg" alt=""></div>
 
 <script>
@@ -688,6 +702,59 @@ function resizeFile(file, max, q) {
     img.src = url;
   });
 }
+/* Crop screen: drag the box to move it, drag a corner to resize. Square for the face photo, free for documents. */
+function cropFile(file, max, q, square) {
+  return resizeFile(file, max, q).then(function (r) {
+    return new Promise(function (res) {
+      var wrap = $("cwrap"), sel = $("cSel"), cv = r.canvas, box = { x: 0, y: 0, w: 0, h: 0 }, dw = 0, dh = 0, drag = null;
+      var old = wrap.querySelector("canvas"); if (old) wrap.removeChild(old);
+      wrap.insertBefore(cv, sel); $("crop").hidden = false;
+      $("cTitle").textContent = square ? "Crop the face photo (square)" : "Crop the document photo";
+      function paint() { sel.style.left = box.x + "px"; sel.style.top = box.y + "px"; sel.style.width = box.w + "px"; sel.style.height = box.h + "px"; }
+      function init() {
+        var rc = cv.getBoundingClientRect(); dw = rc.width; dh = rc.height;
+        if (square) { var sd = Math.min(dw, dh) * 0.9; box = { x: (dw - sd) / 2, y: (dh - sd) / 2, w: sd, h: sd }; }
+        else box = { x: dw * 0.03, y: dh * 0.03, w: dw * 0.94, h: dh * 0.94 };
+        paint();
+      }
+      setTimeout(init, 30);
+      function done(v) {
+        $("crop").hidden = true; sel.onpointerdown = null; ["cNo", "cFull", "cOk"].forEach(function (i) { $(i).onclick = null; });
+        sel.querySelectorAll("i").forEach(function (h) { h.onpointerdown = null; });
+        if (cv.parentNode === wrap) wrap.removeChild(cv); res(v);
+      }
+      function pt(e) { var rc = cv.getBoundingClientRect(); return { x: Math.max(0, Math.min(dw, e.clientX - rc.left)), y: Math.max(0, Math.min(dh, e.clientY - rc.top)) }; }
+      function down(e, mode) {
+        e.preventDefault(); e.stopPropagation(); var p = pt(e); drag = { mode: mode, sx: p.x, sy: p.y, b: { x: box.x, y: box.y, w: box.w, h: box.h } };
+        try { e.target.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      function move(e) {
+        if (!drag) return; var p = pt(e), b = drag.b, MIN = 40;
+        if (drag.mode === "move") {
+          box.x = Math.max(0, Math.min(dw - b.w, b.x + p.x - drag.sx)); box.y = Math.max(0, Math.min(dh - b.h, b.y + p.y - drag.sy)); box.w = b.w; box.h = b.h;
+        } else {
+          var ax = /w/.test(drag.mode) ? b.x + b.w : b.x, ay = /n/.test(drag.mode) ? b.y + b.h : b.y;
+          var sx = /w/.test(drag.mode) ? -1 : 1, sy = /n/.test(drag.mode) ? -1 : 1;
+          var w = Math.max(MIN, (p.x - ax) * sx), h = Math.max(MIN, (p.y - ay) * sy);
+          var mw = sx > 0 ? dw - ax : ax, mh = sy > 0 ? dh - ay : ay;
+          if (square) { var z = Math.min(Math.max(w, h), mw, mh); w = h = z; } else { w = Math.min(w, mw); h = Math.min(h, mh); }
+          box.w = w; box.h = h; box.x = sx > 0 ? ax : ax - w; box.y = sy > 0 ? ay : ay - h;
+        }
+        paint();
+      }
+      sel.onpointerdown = function (e) { down(e, "move"); };
+      sel.querySelectorAll("i").forEach(function (h) { h.onpointerdown = function (e) { down(e, h.dataset.h); }; });
+      wrap.onpointermove = move; wrap.onpointerup = wrap.onpointercancel = function () { drag = null; };
+      $("cNo").onclick = function () { done(null); };
+      $("cFull").onclick = function () { done(r); };
+      $("cOk").onclick = function () {
+        var k = cv.width / dw, c = document.createElement("canvas"); c.width = Math.max(1, Math.round(box.w * k)); c.height = Math.max(1, Math.round(box.h * k));
+        c.getContext("2d").drawImage(cv, box.x * k, box.y * k, box.w * k, box.h * k, 0, 0, c.width, c.height);
+        done({ data: c.toDataURL("image/jpeg", q), canvas: c });
+      };
+    });
+  });
+}
 function setPhoto(data) {
   photoData = data; var pv = $("preview"); pv.textContent = data ? "" : "No photo"; pv.classList.toggle("has", !!data);
   if (data) { var img = new Image(); img.alt = "Employee photo"; img.src = data; pv.appendChild(img); }
@@ -697,13 +764,13 @@ $("removeBtn").onclick = function () { setPhoto(""); };
 $("fileBtn").onclick = function () { $("file").click(); };
 $("file").onchange = function () {
   var f = this.files[0]; this.value = ""; if (!f) return;
-  resizeFile(f, 900, 0.82).then(function (r) { setPhoto(r.data); show($("entryMsg"), "", ""); })
+  cropFile(f, 900, 0.82, true).then(function (r) { if (!r) return; setPhoto(r.data); show($("entryMsg"), "", ""); })
     .catch(function () { show($("entryMsg"), "bad", "This file could not be opened. Please choose a JPG or PNG photo."); });
 };
 $("camFallback").onchange = $("file").onchange;
 
 /* ---------- face camera with a green circle ---------- */
-var cam = { stream: null, timer: 0, det: null, okCount: 0, ready: false, token: 0 };
+var cam = { face: "environment", stream: null, timer: 0, det: null, okCount: 0, ready: false, token: 0 };
 function getDetector() {
   if (cam.det) return Promise.resolve(cam.det);
   if ("FaceDetector" in window) {
@@ -735,11 +802,12 @@ function faceInCircle(b, vw, vh) {
   var dx = fx - cx, dy = fy - cy;
   return Math.sqrt(dx * dx + dy * dy) < r * 0.38 && b.width > r * 0.55 && b.width < r * 1.55;
 }
-$("camBtn").onclick = function () {
+function camOpen() {
+  $("camVideo").style.transform = cam.face === "user" ? "scaleX(-1)" : "none";
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("camFallback").click(); return; }
   var tk = ++cam.token;
   $("cam").hidden = false; camState(false, "Starting camera...", false); $("camEng").textContent = "";
-  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (s) {
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: cam.face }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false }).then(function (s) {
     if (tk !== cam.token) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
     cam.stream = s; var v = $("camVideo"); v.srcObject = s; return v.play().catch(function () {});
   }).then(function () {
@@ -768,12 +836,14 @@ $("camBtn").onclick = function () {
     camStop(); $("camFallback").click();   // camera not allowed here: use the phone's own camera screen instead
   });
 };
+$("camBtn").onclick = camOpen;
+$("camFlip").onclick = function () { cam.face = cam.face === "user" ? "environment" : "user"; camStop(); camOpen(); };
 $("camClose").onclick = camStop;
 $("camShut").onclick = function () {
   var v = $("camVideo"), vw = v.videoWidth, vh = v.videoHeight; if (!vw) return;
   var side = Math.min(vw, vh), sx = (vw - side) / 2, sy = (vh - side) / 2, out = Math.min(720, side);
   var c = document.createElement("canvas"); c.width = c.height = out; var x = c.getContext("2d");
-  x.translate(out, 0); x.scale(-1, 1);   // the preview is mirrored; the saved photo is not
+  if (cam.face === "user") { x.translate(out, 0); x.scale(-1, 1); }   // the front preview is mirrored; the saved photo is not
   x.drawImage(v, sx, sy, side, side, 0, 0, out, out);
   setPhoto(c.toDataURL("image/jpeg", 0.85)); show($("entryMsg"), "", ""); camStop();
 };
@@ -799,12 +869,13 @@ function handleId(file) {
   var kind = idTarget; if (!file || !kind) return;
   if (!OCR_KINDS[kind]) {
     idStatus(kind, "", "Opening photo...");
-    return resizeFile(file, 1500, 0.8).then(function (r) { setIdPhoto(kind, r.data); idStatus(kind, "ok", "Photo added."); })
+    return cropFile(file, 1500, 0.8, false).then(function (r) { if (!r) return idStatus(kind, "", "No photo added."); setIdPhoto(kind, r.data); idStatus(kind, "ok", "Photo added."); })
       .catch(function () { idStatus(kind, "bad", "This file could not be opened. Please choose a JPG or PNG photo."); });
   }
   if (ocrBusy) return idStatus(kind, "bad", "Please wait, another card is being read.");
   idStatus(kind, "", "Opening photo...");
-  resizeFile(file, 1500, 0.8).then(function (r) {
+  cropFile(file, 1500, 0.8, false).then(function (r) {
+    if (!r) { idStatus(kind, "", "No photo added."); return; }
     setIdPhoto(kind, r.data); idStatus(kind, "", "Reading the number... (first time can take up to a minute)"); ocrBusy = true;
     return readOcr(r.canvas).then(function (text) {
       var res = kind === "pan" ? extractPan(text) : extractAadhaar(text);
@@ -1135,6 +1206,55 @@ var EDIT_NOTE = $("editBar").querySelector("small").textContent;
 function exitEdit() { $("editBar").querySelector("small").textContent = EDIT_NOTE; edit = null; $("editBar").hidden = true; $("punchCode").readOnly = false; $("editReject").hidden = true; $("saveTxt").textContent = "Save Employee"; clearForm(); }
 $("editCancel").onclick = function () { exitEdit(); show($("entryMsg"), "", ""); };
 
+/* ---------- many PDFs at once, chosen by joining date ---------- */
+function pdfName(emp) { return "Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + "_" + String(emp["Name"] || "").trim().replace(/[^\w]+/g, "_").slice(0, 30) + ".pdf"; }
+function inRange(r, a, b) { var d = String(r.joined || "").slice(0, 10); return !!d && (!a || d >= a) && (!b || d <= b); }
+function openPdfByDate() {
+  var box = $("bulkBox"), stop = false, running = false;
+  box.innerHTML = '<h3>Download PDFs by date</h3><p class="note" style="margin:0 0 10px">Choose the Joining Date range. All employees in this range are downloaded in one go.</p><div class="grid"><div><label for="pdFrom">From date</label><input type="date" id="pdFrom"></div><div><label for="pdTo">To date</label><input type="date" id="pdTo"></div></div><div style="margin:12px 0"><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="zip" checked> One ZIP file (a separate PDF for each employee)</label><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="one"> One single PDF (all employees together, good for printing)</label></div><div id="pdCnt" class="note" style="margin:0 0 8px"></div><div id="pdMsg" role="status"></div><div class="bt2"><button type="button" class="btn" id="pdClose">Close</button><button type="button" class="btn gold" id="pdGo">Download</button></div>';
+  var list = function () { return EMP.rows.filter(function (r) { return inRange(r, $("pdFrom").value, $("pdTo").value); }); };
+  var cnt = function () { var n = list().length; $("pdCnt").textContent = (!$("pdFrom").value && !$("pdTo").value) ? "No date chosen: all " + EMP.rows.length + " employees will be downloaded." : n + (n === 1 ? " employee" : " employees") + " found in this range."; };
+  ["pdFrom", "pdTo"].forEach(function (i) { $(i).onchange = cnt; }); cnt();
+  $("pdClose").onclick = function () { if (running) { stop = true; } else $("bulkModal").hidden = true; };
+  $("pdGo").onclick = function () {
+    if (running) return;
+    var a = $("pdFrom").value, b = $("pdTo").value, L = (!a && !b) ? EMP.rows.slice() : list(), one = document.querySelector('input[name=pdMode]:checked').value === "one";
+    if (!L.length) return show($("pdMsg"), "bad", "No employee found in this date range.");
+    if (a && b && a > b) return show($("pdMsg"), "bad", "From date must not be after To date.");
+    if (L.length > 40 && !confirm(L.length + " employees will be downloaded. This can take several minutes. Continue?")) return;
+    running = true; stop = false; $("pdGo").disabled = true; $("pdClose").textContent = "Stop";
+    var zip = null, big = null, made = 0, used = {}, i = 0;
+    var libs = Promise.all([window.jspdf ? 1 : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"), (one || window.JSZip) ? 1 : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js")]).then(function () { if (!one) zip = new window.JSZip(); });
+    function finish() {
+      var stamp = new Date().toISOString().slice(0, 10);
+      if (!made) return;
+      if (one) { big.save("Satmola_Employees_" + stamp + ".pdf"); return; }
+      return zip.generateAsync({ type: "blob" }).then(function (bl) { var an = document.createElement("a"); an.href = URL.createObjectURL(bl); an.download = "Satmola_Employees_" + stamp + ".zip"; document.body.appendChild(an); an.click(); setTimeout(function () { URL.revokeObjectURL(an.href); an.remove(); }, 4000); });
+    }
+    function next() {
+      if (stop || i >= L.length) return finish();
+      var r = L[i++]; show($("pdMsg"), "wait", "Making PDF " + i + " of " + L.length + ": " + r.name + " ...");
+      return send(auth({ act: "employee_get", rid: r.rid, punch: r.punch }), 90000).then(function (res) {
+        if (!res.ok) throw new Error(res.error || "Could not read an employee.");
+        var emp = res.employee, imgs = {};
+        return Promise.all(DOC_IDS.map(function (k) { var id = emp[k[1]]; return fetchPhoto(id).then(function (d) { delete photoCache[id]; return d; }); })).then(function (ph) {
+          DOC_IDS.forEach(function (k, n) { imgs[k[0]] = ph[n]; });
+          return makePdf(emp, imgs, { doc: one ? big : null, noSave: true }).then(function (doc) {
+            made++;
+            if (one) big = doc; else { var nm = pdfName(emp); if (used[nm]) nm = nm.replace(/\.pdf$/, "_" + (++used[nm]) + ".pdf"); else used[nm] = 1; zip.file(nm, doc.output("blob")); }
+          });
+        });
+      }).then(next);
+    }
+    libs.then(next).then(function () {
+      show($("pdMsg"), made ? "ok" : "bad", made ? ((stop ? "Stopped. " : "Done. ") + made + " PDF" + (made > 1 ? "s" : "") + " downloaded.") : "Nothing was downloaded.");
+    }).catch(function (e) {
+      show($("pdMsg"), "bad", (e && e.message) || "Could not finish. Check your internet and try again." + (made ? " " + made + " PDFs were made but not saved." : ""));
+    }).then(function () { running = false; $("pdGo").disabled = false; $("pdClose").textContent = "Close"; });
+  };
+  $("bulkModal").hidden = false;
+}
+$("lbulk").onclick = openPdfByDate;
 /* ---------- Excel: report, bulk upload, print list ---------- */
 function loadXlsx() { return window.XLSX ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"); }
 function saveCsv(name, aoa) {
@@ -1279,10 +1399,11 @@ function appGroups(emp) {
   ];
 }
 function imgFmt(src) { return /^data:image\/png/i.test(src) ? "PNG" : "JPEG"; }
-function makePdf(emp, imgs) {
+function makePdf(emp, imgs, opt) {
   var ready = window.jspdf ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
   return Promise.all([ready, logoPng()]).then(function (rs) {
-    var lg = rs[1], doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 12, NAVY = [11, 42, 91];
+    var lg = rs[1], doc = (opt && opt.doc) || new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 12, NAVY = [11, 42, 91];
+    if (opt && opt.doc) doc.addPage();   // adding to a shared PDF: start on a fresh page
     var cards = docCards(imgs).filter(function (c) { return c[1]; });
     var pages = 1 + Math.max(1, Math.ceil(cards.length / 6)), pg = 1;
     function head(title, sub) {
@@ -1342,7 +1463,8 @@ function makePdf(emp, imgs) {
       if (!cards.length) { doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(120, 130, 150); doc.text("No documents were uploaded.", W / 2, 80, { align: "center" }); }
       foot(); n += 6;
     } while (n < cards.length);
-    doc.save("Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + ".pdf");
+    if (!(opt && opt.noSave)) doc.save("Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + ".pdf");
+    return doc;
   });
 }
 /* Print: the same two-page form, opens the phone / computer print screen */
