@@ -247,6 +247,14 @@ tr.rw:hover td{background:#F8FAFE}
 .bulk .bt2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .bulk .bt2 .btn{flex:1;min-width:150px}
 .bulk ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--bad)}
+.bulk .pdh{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;font-size:14px;color:var(--navy)}.bulk .pdh span{font-size:12px;color:var(--mu);font-weight:600}
+.bulk .pda{display:flex;align-items:center;gap:8px;cursor:pointer}.bulk .pdl{max-height:38vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.bulk .pdr{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #EAEFF7;cursor:pointer}.bulk .pdr:last-child{border:0}
+.bulk .pdr input,.bulk .pda input{width:20px;height:20px;flex:none;accent-color:#0B2A5B}
+.bulk .pdt{flex:1;min-width:0}.bulk .pdt b{display:block;color:var(--navy);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bulk .pdt small{display:block;color:var(--mu);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk .pdr em{font-style:normal;font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
+
+
 .idg{grid-template-columns:1fr!important}
 .cols{margin-bottom:16px}
 .bar2{display:none}
@@ -256,7 +264,10 @@ tr.rw:hover td{background:#F8FAFE}
 .cols>*,.bot>*{min-width:0}
 @media(max-width:760px){
  main{padding:0 12px 110px}
- .stats{gap:10px}.st{padding:12px;gap:10px}.st .i{width:40px;height:40px}.st b{font-size:21px}.st em{display:none}
+ /* phone: four small tiles in one row so the form starts higher, like an app */
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .st{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:9px 2px;border-radius:14px;border-left-width:1px;border-top:3px solid var(--c);box-shadow:0 4px 12px rgba(11,42,91,.07)}
+ .st .i{display:none}.st b{font-size:19px}.st span{font-size:10px;line-height:1.15;display:block}.st em{display:none}
  .bot{grid-template-columns:minmax(0,1fr)}
  .tools .s{min-width:0;flex-basis:100%}.tools select{flex:1;max-width:none}
  .tw{display:none}.lc{display:block}
@@ -342,7 +353,8 @@ th{font-weight:700;letter-spacing:.02em}
 .dt .real{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
 
 /* approval: pending requests, my sent list, tab badge */
-.rcol{display:grid;gap:16px;align-content:start;min-width:0}
+.rcol{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0}.sec,.card{min-width:0}
+html,body{max-width:100%;overflow-x:hidden}
 .rq{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}.rq:last-child{border-bottom:0}
 .rq .m{flex:1;min-width:0}.rq .m b{display:block;font-size:15.5px;color:var(--navy)}.rq .m small{display:block;color:var(--mu);line-height:1.4;margin-top:1px}
 .rq .rb{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
@@ -354,9 +366,11 @@ th{font-weight:700;letter-spacing:.02em}
 .bar2 button{position:relative}
 .bd{position:absolute;top:0;left:calc(50% + 4px);min-width:19px;height:19px;border-radius:10px;background:#E5484D;color:#fff;font:700 11px/19px system-ui,sans-serif;text-align:center;padding:0 5px;font-style:normal}
 .hd{position:relative}
-.pndTop{position:absolute;z-index:5;right:16px;top:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;font-family:inherit}
+.pndTop{position:absolute;z-index:5;right:max(16px,calc((100% - 1400px)/2 + 4px));top:16px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;font-family:inherit}
 .pndTop[hidden]{display:none}
+.hd .in .who{margin-left:auto;margin-right:56px}.hd .in .who[hidden]{display:none}
 .framed .pndTop{top:calc(var(--vbarh,64px) + 6px)}
+@media(max-width:760px){.framed .pndTop{top:calc(var(--vbarh,64px) + 2px);width:38px;height:38px}.framed .hd .hello{padding-right:0}}
 .pndTop:hover{background:rgba(255,255,255,.24)}
 .pndTop #pndTopTxt{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:99px;background:#E5484D;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #0B2A5B}
 .pndTop #pndTopTxt[hidden]{display:none}
@@ -1210,19 +1224,47 @@ $("editCancel").onclick = function () { exitEdit(); show($("entryMsg"), "", "");
 function pdfName(emp) { return "Employee_" + String(emp["Punch Code"]).replace(/[^\w-]+/g, "_") + "_" + String(emp["Name"] || "").trim().replace(/[^\w]+/g, "_").slice(0, 30) + ".pdf"; }
 function inRange(r, a, b) { var d = String(r.joined || "").slice(0, 10); return !!d && (!a || d >= a) && (!b || d <= b); }
 function openPdfByDate() {
-  var box = $("bulkBox"), stop = false, running = false;
-  box.innerHTML = '<h3>Download PDFs by date</h3><p class="note" style="margin:0 0 10px">Choose the Joining Date range. All employees in this range are downloaded in one go.</p><div class="grid"><div><label for="pdFrom">From date</label><input type="date" id="pdFrom"></div><div><label for="pdTo">To date</label><input type="date" id="pdTo"></div></div><div style="margin:12px 0"><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="zip" checked> One ZIP file (a separate PDF for each employee)</label><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="one"> One single PDF (all employees together, good for printing)</label></div><div id="pdCnt" class="note" style="margin:0 0 8px"></div><div id="pdMsg" role="status"></div><div class="bt2"><button type="button" class="btn" id="pdClose">Close</button><button type="button" class="btn gold" id="pdGo">Download</button></div>';
-  var list = function () { return EMP.rows.filter(function (r) { return inRange(r, $("pdFrom").value, $("pdTo").value); }); };
-  var cnt = function () { var n = list().length; $("pdCnt").textContent = (!$("pdFrom").value && !$("pdTo").value) ? "No date chosen: all " + EMP.rows.length + " employees will be downloaded." : n + (n === 1 ? " employee" : " employees") + " found in this range."; };
-  ["pdFrom", "pdTo"].forEach(function (i) { $(i).onchange = cnt; }); cnt();
+  var box = $("bulkBox"), stop = false, running = false, found = [], pick = {};
+  box.innerHTML = '<h3>Download employee PDFs</h3><p class="note" style="margin:0 0 10px">1. Choose the Joining Date range and press Search. 2. Tick the employees you want. 3. Press Download.</p>' +
+    '<div class="grid"><div><label for="pdFrom">From date</label><input type="date" id="pdFrom"></div><div><label for="pdTo">To date</label><input type="date" id="pdTo"></div></div>' +
+    '<button type="button" class="btn" id="pdSearch" style="margin:10px 0 0;width:100%">Search employees</button><div id="pdMsg" role="status" style="margin-top:8px"></div>' +
+    '<div id="pdRes" hidden><div class="pdh"><label class="pda"><input type="checkbox" id="pdAll" checked> Select all</label><span id="pdSel"></span></div><input type="text" id="pdQ" placeholder="Filter by name or punch code" style="margin:8px 0"><div class="pdl" id="pdList"></div>' +
+    '<div style="margin:12px 0 4px"><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="zip" checked> One ZIP file (a separate PDF for each employee)</label><label style="display:block;margin:6px 0"><input type="radio" name="pdMode" value="one"> One single PDF (all selected employees together)</label></div></div>' +
+    '<div class="bt2"><button type="button" class="btn" id="pdClose">Close</button><button type="button" class="btn gold" id="pdGo" disabled>Download</button></div>';
+  function chosen() { return found.filter(function (r) { return pick[r.rid || r.punch]; }); }
+  function key(r) { return r.rid || r.punch; }
+  function paintList() {
+    var q = $("pdQ").value.trim().toLowerCase(), L = $("pdList"); L.textContent = "";
+    found.forEach(function (r) {
+      if (q && (r.name + " " + r.punch).toLowerCase().indexOf(q) < 0) return;
+      var row = make("label", null, "pdr"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!pick[key(r)];
+      cb.onchange = function () { pick[key(r)] = cb.checked; sync(); };
+      var t = make("span", null, "pdt"); t.appendChild(make("b", r.name || "-")); t.appendChild(make("small", [r.punch, r.dept, r.contractor].filter(Boolean).join(" • ")));
+      row.appendChild(cb); row.appendChild(t); row.appendChild(make("em", fmtD(r.joined) || "-")); L.appendChild(row);
+    });
+    if (!L.children.length) L.appendChild(make("div", "No employee matches.", "empty"));
+  }
+  function sync() {
+    var n = chosen().length; $("pdSel").textContent = n + " of " + found.length + " selected";
+    $("pdAll").checked = n === found.length && n > 0; $("pdGo").disabled = running || !n;
+  }
+  $("pdSearch").onclick = function () {
+    var a = $("pdFrom").value, b = $("pdTo").value;
+    if (a && b && a > b) return show($("pdMsg"), "bad", "From date must not be after To date.");
+    found = EMP.rows.filter(function (r) { return inRange(r, a, b) || (!a && !b); }).sort(function (x, y) { return String(y.joined || "").localeCompare(String(x.joined || "")); });
+    pick = {}; found.forEach(function (r) { pick[key(r)] = true; });
+    if (!found.length) { $("pdRes").hidden = true; $("pdGo").disabled = true; return show($("pdMsg"), "bad", "No employee found in this date range."); }
+    show($("pdMsg"), "ok", found.length + (found.length === 1 ? " employee found." : " employees found.")); $("pdRes").hidden = false; $("pdQ").value = ""; paintList(); sync();
+  };
+  $("pdQ").oninput = paintList;
+  $("pdAll").onchange = function () { var on = this.checked; found.forEach(function (r) { pick[key(r)] = on; }); paintList(); sync(); };
   $("pdClose").onclick = function () { if (running) { stop = true; } else $("bulkModal").hidden = true; };
   $("pdGo").onclick = function () {
     if (running) return;
-    var a = $("pdFrom").value, b = $("pdTo").value, L = (!a && !b) ? EMP.rows.slice() : list(), one = document.querySelector('input[name=pdMode]:checked').value === "one";
-    if (!L.length) return show($("pdMsg"), "bad", "No employee found in this date range.");
-    if (a && b && a > b) return show($("pdMsg"), "bad", "From date must not be after To date.");
+    var L = chosen(), one = document.querySelector('input[name=pdMode]:checked').value === "one";
+    if (!L.length) return;
     if (L.length > 40 && !confirm(L.length + " employees will be downloaded. This can take several minutes. Continue?")) return;
-    running = true; stop = false; $("pdGo").disabled = true; $("pdClose").textContent = "Stop";
+    running = true; stop = false; $("pdGo").disabled = true; $("pdSearch").disabled = true; $("pdClose").textContent = "Stop";
     var zip = null, big = null, made = 0, used = {}, i = 0;
     var libs = Promise.all([window.jspdf ? 1 : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"), (one || window.JSZip) ? 1 : loadScript("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js")]).then(function () { if (!one) zip = new window.JSZip(); });
     function finish() {
@@ -1249,8 +1291,8 @@ function openPdfByDate() {
     libs.then(next).then(function () {
       show($("pdMsg"), made ? "ok" : "bad", made ? ((stop ? "Stopped. " : "Done. ") + made + " PDF" + (made > 1 ? "s" : "") + " downloaded.") : "Nothing was downloaded.");
     }).catch(function (e) {
-      show($("pdMsg"), "bad", (e && e.message) || "Could not finish. Check your internet and try again." + (made ? " " + made + " PDFs were made but not saved." : ""));
-    }).then(function () { running = false; $("pdGo").disabled = false; $("pdClose").textContent = "Close"; });
+      show($("pdMsg"), "bad", (e && e.message) || "Could not finish. Check your internet and try again.");
+    }).then(function () { running = false; $("pdSearch").disabled = false; $("pdClose").textContent = "Close"; sync(); });
   };
   $("bulkModal").hidden = false;
 }
