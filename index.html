@@ -501,6 +501,60 @@ body.viewing,body.viewing html{overflow:hidden}
 /* v34: see-through (glass) controls so the app colour behind the bar shows through */
 #vMenu,.vsrch,#vAv{background:rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border-color:rgba(255,255,255,.55)!important;box-shadow:0 2px 10px rgba(11,37,69,.06)!important}
 html.dark #vMenu,html.dark .vsrch,html.dark #vAv{background:rgba(21,30,48,.6)!important;border-color:rgba(255,255,255,.12)!important}
+
+/* ===== visual refresh v37: paint only (colours, depth, motion). Layout, roles and logic are untouched ===== */
+body{background:radial-gradient(1000px 520px at 85% -120px,rgba(232,163,23,.10) 0,rgba(232,163,23,0) 60%),radial-gradient(900px 520px at 0% -100px,rgba(47,107,219,.12) 0,rgba(47,107,219,0) 62%),var(--bg)}
+html.dark body{background:radial-gradient(900px 500px at 85% -120px,rgba(232,163,23,.08) 0,rgba(232,163,23,0) 60%),#0D1422}
+/* sidebar */
+.side{box-shadow:6px 0 30px rgba(11,37,69,.05)}
+.nv{border-radius:14px;transition:background .18s,transform .15s,color .18s}
+.nv:hover{transform:translateX(3px)}
+.nv.on{background:linear-gradient(90deg,rgba(19,57,107,.14),rgba(19,57,107,.05));box-shadow:inset 0 0 0 1px rgba(19,57,107,.10)}
+.nv img{box-shadow:0 3px 8px rgba(11,37,69,.18)}
+/* search + profile pill */
+.srch,.pill{border-color:transparent;box-shadow:0 6px 20px rgba(11,37,69,.08)}
+.srch:focus-within{box-shadow:0 0 0 4px rgba(232,163,23,.22),0 6px 20px rgba(11,37,69,.08);border-color:var(--ac)}
+/* welcome banner */
+.ban{border-radius:28px;box-shadow:0 22px 50px rgba(11,37,69,.28),inset 0 1px 0 rgba(255,255,255,.14);background-image:radial-gradient(520px 260px at 92% 0,rgba(255,255,255,.14),rgba(255,255,255,0) 70%),radial-gradient(420px 240px at 40% 120%,rgba(232,163,23,.30),rgba(232,163,23,0) 70%),linear-gradient(120deg,var(--navy) 0,var(--navy2) 100%)}
+.ban h1{letter-spacing:-.4px}
+.ban .tg{font-size:38px;text-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ban .tg b{background:linear-gradient(90deg,#F6D58A,#E8A317);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ok1{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* stat cards */
+.sc{border-radius:22px;border-color:transparent;box-shadow:0 10px 26px rgba(11,37,69,.08);transition:transform .2s,box-shadow .2s}
+.sc::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:currentColor;opacity:.85}
+.sc b{letter-spacing:-.5px}
+@media(hover:hover){.sc:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(11,37,69,.14)}}
+/* section headings */
+.qh{font-size:18px;letter-spacing:-.2px}
+.qh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),rgba(0,0,0,0));margin-left:6px}
+/* app cards */
+.qt{border-radius:22px;border-color:rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(11,37,69,.08),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.qt img{border-radius:18px;box-shadow:0 10px 20px rgba(11,37,69,.28)}
+.qt .ar{transition:transform .2s,background .2s,color .2s}
+@media(hover:hover){.qt:hover{transform:translateY(-4px);box-shadow:0 20px 36px rgba(11,37,69,.18)}.qt:hover .ar{transform:translateX(3px);background:var(--navy2);color:#fff}}
+html.dark .qt{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+/* mobile tiles + bottom bar */
+.tile{border-radius:22px}
+.tile .ic{border-radius:20px;box-shadow:0 10px 20px rgba(11,37,69,.28)}
+.bnav{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* buttons + inputs */
+.btn{border-radius:14px;background-image:linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:0 8px 18px rgba(11,37,69,.22)}
+.btn.alt,.btn.dn,.btn.ok{background-image:none;box-shadow:none}
+.btn.ok{box-shadow:0 8px 18px rgba(30,142,90,.25)}
+#setup .btn{background-image:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(232,163,23,.2)}
+.card{border-radius:22px;box-shadow:0 12px 30px rgba(11,37,69,.08)}
+.day,.act,.row{transition:box-shadow .2s}
+/* gentle entrance for the dashboard blocks */
+@media(prefers-reduced-motion:no-preference){
+.ban{animation:blkIn .55s cubic-bezier(.2,.8,.2,1) both}
+.stats .sc{animation:blkIn .5s cubic-bezier(.2,.8,.2,1) both}
+.stats .sc:nth-child(2){animation-delay:.06s}.stats .sc:nth-child(3){animation-delay:.12s}.stats .sc:nth-child(4){animation-delay:.18s}
+.qgrid .qt{animation:blkIn .5s cubic-bezier(.2,.8,.2,1) both}
+.qgrid .qt:nth-child(2){animation-delay:.05s}.qgrid .qt:nth-child(3){animation-delay:.1s}.qgrid .qt:nth-child(4){animation-delay:.15s}.qgrid .qt:nth-child(5){animation-delay:.2s}.qgrid .qt:nth-child(6){animation-delay:.25s}.qgrid .qt:nth-child(n+7){animation-delay:.3s}
+@keyframes blkIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body>
