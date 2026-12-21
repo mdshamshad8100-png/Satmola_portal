@@ -382,6 +382,20 @@ body.pdOpen #secPend:not([hidden]){display:block!important;position:fixed;top:va
 .pndTop.pulse #pndTopTxt{animation:pndp 1.6s ease-in-out infinite}@keyframes pndp{50%{transform:scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.pndTop.pulse #pndTopTxt{animation:none}}
 .csub .bot,.csub #stats{display:none!important}
+
+/* ===== v38 refresh: paint only, plus the new fields ===== */
+textarea{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#FAFBFE;color:var(--text);resize:vertical;min-height:84px;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,163,23,.2);background:#fff}
+.cnote{background:linear-gradient(135deg,#FFF8E6,#FFFFFF);border:1px solid #F2DFAE!important;border-left:5px solid var(--gold)!important;border-radius:16px;padding:14px 18px!important;color:var(--navy)!important;font-size:14px;box-shadow:0 8px 20px rgba(11,42,91,.07)}
+.cnote b{display:block;font-size:15.5px;margin-bottom:6px}
+.cnote ol{margin:0;padding-left:20px;line-height:1.75;color:#33405C}
+.card{border-radius:22px;box-shadow:0 12px 30px rgba(11,42,91,.08)}
+input[type=text],input[type=tel],input[type=date],select{transition:border-color .2s,box-shadow .2s,background .2s}
+.idb{border-radius:16px;transition:box-shadow .2s,transform .2s}
+@media(hover:hover){.idb:hover{box-shadow:0 10px 24px rgba(11,42,91,.10)}}
+.btn{transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:no-preference){.step:not([hidden]) .card{animation:cIn .35s cubic-bezier(.2,.8,.2,1) both}.step:not([hidden]) .card:nth-child(2){animation-delay:.06s}.step:not([hidden]) .card:nth-child(3){animation-delay:.12s}@keyframes cIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
 <script>
 try{ if(window.parent===window&&sessionStorage.getItem("spShown_emp")) document.documentElement.className+=" sp-skip"; else sessionStorage.setItem("spShown_emp","1"); }catch(x){}
@@ -411,7 +425,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
       <div class="sec on" id="secAdd">
         <div class="card editbar" id="editBar" hidden><div><b id="editTitle">Edit employee</b><small>The Punch Code cannot be changed. Photos stay as they are unless you take a new one.</small></div><button type="button" class="btn sm" id="editReject" hidden>Reject</button><button type="button" class="btn sm" id="editCancel">Cancel</button></div>
         <form id="entry" novalidate autocomplete="off">
-    <div class="prog" id="prog"><div class="t"><span>Required details</span><b id="progTxt">0 of 8</b></div><div class="b"><i id="progBar"></i></div></div>
+    <div class="prog" id="prog"><div class="t"><span>Required details</span><b id="progTxt">0 of 9</b></div><div class="b"><i id="progBar"></i></div></div>
     <div class="tabs wz" id="wz"><button type="button" data-s="1" class="on"><i>1</i><span>Basic Info</span></button><button type="button" data-s="2"><i>2</i><span>Job Details</span></button><button type="button" data-s="3"><i>3</i><span>Documents</span></button></div>
     <div class="step" data-step="1"><section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></i><h2>Photo</h2></div>
@@ -436,10 +450,19 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
         <div><label for="careOf">Care Of</label><input type="text" id="careOf" name="careOf" maxlength="100"></div>
         <div><span class="lb req">Gender</span><div class="choice" data-name="gender" data-options="Male,Female,Other"></div></div>
         <div><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob" class="real"></div>
-        <div><label for="mobile">Mobile Number</label><input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="10 digits"></div>
+        <div><label for="mobile" class="req">Mobile Number</label><input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="10 digit contact number"></div>
+        <div><label for="homeContact">Home Contact No.</label><input type="tel" id="homeContact" name="homeContact" inputmode="numeric" placeholder="Optional - family / home number"></div>
       </div>
     </section>
 
+    <section class="card">
+      <div class="sh"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/><path d="M9 21v-6h6v6"/></svg></i><h2>Address</h2><span class="chip g" style="margin:0 0 0 auto">Optional</span></div>
+      <div class="grid">
+        <div class="full"><label for="address">Full address</label><textarea id="address" name="address" rows="3" maxlength="300" placeholder="House no., street, area, landmark, village / town"></textarea></div>
+        <div><label for="city">City / District</label><input type="text" id="city" name="city" maxlength="60"></div>
+        <div><label for="pincode">Pincode</label><input type="tel" id="pincode" name="pincode" inputmode="numeric" maxlength="6" placeholder="6 digits"></div>
+      </div>
+    </section>
     </div>
     <div class="step" data-step="2" hidden><section class="card">
       <div class="sh"><i><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></i><h2>Job details</h2></div>
@@ -467,8 +490,10 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
         </div>
         <div><span class="lb req">ESI</span><div class="choice" data-name="esi" data-options="Yes,No"></div></div>
         <div id="esiNumberBox" hidden><label for="esiNumber">ESI Number</label><input type="text" id="esiNumber" name="esiNumber" maxlength="30"></div>
+        <div id="esiDocBox" class="full" hidden><div class="grid idg"><div class="idb" data-kind="esiDoc"><label>ESI supporting document (photo)</label><div class="top"><div class="th" id="esiDocTh">No photo</div><div class="note">Optional. Photo of the ESI card / slip / letter.</div></div><div class="bt"><button type="button" class="btn sm" data-scan="esiDoc">Take photo</button><button type="button" class="btn sm" data-up="esiDoc">Upload photo</button><button type="button" class="btn sm danger" data-rm="esiDoc" hidden>Remove</button></div><div class="st" id="esiDocSt"></div></div></div></div>
         <div><span class="lb req">PF</span><div class="choice" data-name="pf" data-options="Yes,No"></div></div>
         <div id="pfNumberBox" hidden><label for="pfNumber">PF Number</label><input type="text" id="pfNumber" name="pfNumber" maxlength="30"></div>
+        <div id="pfDocBox" class="full" hidden><div class="grid idg"><div class="idb" data-kind="pfDoc"><label>PF supporting document (photo)</label><div class="top"><div class="th" id="pfDocTh">No photo</div><div class="note">Optional. Photo of the PF card / slip / letter.</div></div><div class="bt"><button type="button" class="btn sm" data-scan="pfDoc">Take photo</button><button type="button" class="btn sm" data-up="pfDoc">Upload photo</button><button type="button" class="btn sm danger" data-rm="pfDoc" hidden>Remove</button></div><div class="st" id="pfDocSt"></div></div></div></div>
       </div>
     </section></div>
     <div class="step" data-step="3" hidden><section class="card">
@@ -477,14 +502,14 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
         <div class="idb" data-kind="pan">
           <label for="pan">PAN Number</label>
           <div class="top"><div class="th" id="panTh">No photo</div><input type="text" id="pan" name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F"></div>
-          <div class="bt"><button type="button" class="btn sm" data-scan="pan">Scan card</button><button type="button" class="btn sm" data-up="pan">Upload photo</button><button type="button" class="btn sm danger" data-rm="pan" hidden>Remove</button></div>
-          <div class="st" id="panSt">Type the number, or scan / upload the card photo and the number is read for you.</div>
+          <div class="bt"><button type="button" class="btn sm" data-scan="pan">Take photo</button><button type="button" class="btn sm" data-up="pan">Upload photo</button><button type="button" class="btn sm danger" data-rm="pan" hidden>Remove</button></div>
+          <div class="st" id="panSt">Type the number yourself. The card photo is optional (it is saved, not read).</div>
         </div>
         <div class="idb" data-kind="aadhaar">
           <label for="aadhaar">Aadhaar Number (front photo)</label>
           <div class="top"><div class="th" id="aadhaarTh">No photo</div><input type="text" id="aadhaar" name="aadhaar" maxlength="14" inputmode="numeric" placeholder="12 digits"></div>
-          <div class="bt"><button type="button" class="btn sm" data-scan="aadhaar">Scan front</button><button type="button" class="btn sm" data-up="aadhaar">Upload front photo</button><button type="button" class="btn sm danger" data-rm="aadhaar" hidden>Remove</button></div>
-          <div class="st" id="aadhaarSt">Type the number, or scan / upload the card photo and the number is read for you.</div>
+          <div class="bt"><button type="button" class="btn sm" data-scan="aadhaar">Take photo</button><button type="button" class="btn sm" data-up="aadhaar">Upload front photo</button><button type="button" class="btn sm danger" data-rm="aadhaar" hidden>Remove</button></div>
+          <div class="st" id="aadhaarSt">Type the number yourself. The card photo is optional (it is saved, not read).</div>
         </div>
         <div class="idb" data-kind="aadhaarBack"><label>Aadhaar card - back photo</label><div class="top"><div class="th" id="aadhaarBackTh">No photo</div><div class="note">The back side of the Aadhaar card.</div></div><div class="bt"><button type="button" class="btn sm" data-scan="aadhaarBack">Take photo</button><button type="button" class="btn sm" data-up="aadhaarBack">Upload photo</button><button type="button" class="btn sm danger" data-rm="aadhaarBack" hidden>Remove</button></div><div class="st" id="aadhaarBackSt"></div></div>
       </div>
@@ -564,7 +589,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
 var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfr0u2afdCCSPJQ61JgyLSTt4fk9SF9YjgXWTJDh2fNOZL2ITrIUbHT-YbNo2OrtuAcA/exec";
 var $ = function (id) { return document.getElementById(id); };
 var ROLE = { hr: true, contractor: false, name: "" };
-var photoData = "", idPhoto = { pan: "", aadhaar: "", aadhaarBack: "", passbook: "", cheque: "", slip: "" }, session = { token: "", key: "", owner: false };
+var photoData = "", idPhoto = { pan: "", aadhaar: "", aadhaarBack: "", passbook: "", cheque: "", slip: "", esiDoc: "", pfDoc: "" }, session = { token: "", key: "", owner: false };
 
 function ls(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
 function send(body, ms) {
@@ -676,6 +701,7 @@ function toggleNumbers() {
   [["esiNumber", "esi", "Yes"], ["pfNumber", "pf", "Yes"]].forEach(function (x) {
     var on = !!document.querySelector('input[name="' + x[1] + '"][value="' + x[2] + '"]:checked');
     $(x[0] + "Box").hidden = !on; if (!on) $(x[0]).value = "";
+    var db = $(x[1] + "DocBox"); if (db) { db.hidden = !on; if (!on) setIdPhoto(x[1] + "Doc", ""); }   // supporting document only when ESI / PF is Yes
   });
   var bank = !!document.querySelector('input[name="salaryMode"][value="Bank"]:checked');
   $("bankBox").hidden = !bank;
@@ -685,13 +711,13 @@ $("entry").addEventListener("change", toggleNumbers);
 function updateProgress() {
   var f = $("entry"), has = function (n) { return !!document.querySelector('input[name="' + n + '"]:checked'); };
   var done = [!!$("punchCode").value.trim(), !!$("name").value.trim(), has("gender"), !!$("department").value.trim(), !!$("joiningDate").value, has("dutyHours"),
-    has("overtime") && has("salaryMode") && has("esi") && has("pf"), !!($("pan").value.trim() || $("aadhaar").value.trim()), true].slice(0, 8);
-  var n = done.filter(Boolean).length, total = 8;
+    has("overtime") && has("salaryMode") && has("esi") && has("pf"), !!($("pan").value.trim() || $("aadhaar").value.trim()), !!$("mobile").value.trim()].slice(0, 9);
+  var n = done.filter(Boolean).length, total = 9;
   $("progTxt").textContent = n + " of " + total; $("progBar").style.width = Math.round(n / total * 100) + "%";
   $("prog").classList.toggle("done", n === total);
 }
 $("entry").addEventListener("input", updateProgress); $("entry").addEventListener("change", updateProgress);
-["name", "careOf"].forEach(function (id) {
+["name", "careOf", "city"].forEach(function (id) {
   $(id).addEventListener("blur", function () {
     this.value = this.value.trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s.\/(-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
   });
@@ -701,6 +727,8 @@ $("ifsc").addEventListener("blur", function () { this.value = this.value.replace
 $("punchCode").addEventListener("blur", function () { this.value = this.value.trim().toUpperCase(); });
 $("pan").addEventListener("input", function () { this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, ""); });
 $("mobile").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
+$("homeContact").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
+$("pincode").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 6); });
 
 /* ---------- photos ---------- */
 function resizeFile(file, max, q) {
@@ -878,7 +906,8 @@ function readOcr(canvas) {
   var ready = window.Tesseract ? Promise.resolve() : loadScript("https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js");
   return ready.then(function () { return window.Tesseract.recognize(canvas, "eng"); }).then(function (r) { return r.data.text || ""; });
 }
-var OCR_KINDS = { pan: 1, aadhaar: 1 }, DOC_HINT = { aadhaarBack: "", passbook: "", cheque: "", slip: "" };
+// Card numbers are NOT read from the photo any more (it picked wrong numbers). People type them; the photo is only stored.
+var OCR_KINDS = {}, DOC_HINT = { aadhaarBack: "", passbook: "", cheque: "", slip: "", esiDoc: "", pfDoc: "" };
 function handleId(file) {
   var kind = idTarget; if (!file || !kind) return;
   if (!OCR_KINDS[kind]) {
@@ -909,8 +938,8 @@ function clearForm() {
   $("entry").reset(); setTimeout(function () { if (ROLE.contractor) lockPunchNA(); updateProgress(); }, 0); setPhoto("");
   Object.keys(idPhoto).forEach(function (k) { setIdPhoto(k, ""); });
   toggleNumbers();
-  idStatus("pan", "", "Type the number, or scan / upload the card photo and the number is read for you.");
-  idStatus("aadhaar", "", "Type the number, or scan / upload the card photo and the number is read for you.");
+  idStatus("pan", "", "Type the number yourself. The card photo is optional (it is saved, not read).");
+  idStatus("aadhaar", "", "Type the number yourself. The card photo is optional (it is saved, not read).");
   Object.keys(DOC_HINT).forEach(function (k) { idStatus(k, "", DOC_HINT[k]); });
   document.querySelectorAll("input.err, select.err").forEach(function (i) { i.classList.remove("err"); });
   showStep(1, true);
@@ -935,7 +964,10 @@ function check(d, only) {
   rule(1, !d.punchCode, "punchCode", "Punch Code is required.");
   rule(1, !d.name, "name", "Name is required.");
   rule(1, !d.gender, "", "Please select Gender.");
+  rule(1, !d.mobile && !edit, "mobile", "Mobile (contact) number is required.");
   rule(1, d.mobile && !/^[6-9]\d{9}$/.test(d.mobile), "mobile", "Mobile number must be 10 digits.");
+  rule(1, d.homeContact && !/^\d{10}$/.test(d.homeContact), "homeContact", "Home contact number must be 10 digits.");
+  rule(1, d.pincode && !/^\d{6}$/.test(d.pincode), "pincode", "Pincode must be 6 digits.");
   rule(1, $("dobTxt") && $("dobTxt").value.trim() && !d.dob, "dob", "Date of Birth is not valid. Type it like 25/12/1995 or use the calendar.");
   rule(1, d.dob && d.dob > new Date().toISOString().slice(0, 10), "dob", "Date of Birth cannot be in the future.");
   rule(2, !d.department, "department", "Department is required.");
@@ -987,8 +1019,8 @@ $("entry").addEventListener("submit", function (e) {
   var editing = !!edit;
   show($("entryMsg"), "wait", editing ? (edit && edit.pending ? "Approving, please wait..." : "Updating, please wait...") : (ROLE.contractor ? "Sending to HR, please wait..." : "Saving, please wait..."));
   var approving = editing && edit.pending;
-  var body = approving ? { act: "employee_approve", rid: edit.rid, data: data } : editing ? { act: "employee_update", rid: edit.rid, punch: edit.punch, data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip }
-    : { act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip };
+  var body = approving ? { act: "employee_approve", rid: edit.rid, data: data } : editing ? { act: "employee_update", rid: edit.rid, punch: edit.punch, data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip, esiDocPhoto: idPhoto.esiDoc, pfDocPhoto: idPhoto.pfDoc }
+    : { act: "employee_add", data: data, photo: photoData, panPhoto: idPhoto.pan, aadhaarPhoto: idPhoto.aadhaar, aadhaarBackPhoto: idPhoto.aadhaarBack, passbookPhoto: idPhoto.passbook, chequePhoto: idPhoto.cheque, slipPhoto: idPhoto.slip, esiDocPhoto: idPhoto.esiDoc, pfDocPhoto: idPhoto.pfDoc };
   send(auth(body), 120000).then(function (res) {
     if (!res.ok) { if (res.expired || res.noaccess) return start(); show($("entryMsg"), "bad", res.error || "Could not save. Please try again."); if (/already exists/i.test(res.error || "")) { $("punchCode").classList.add("err"); $("punchCode").focus(); } return; }
     if (editing) exitEdit(); else clearForm();
@@ -1029,7 +1061,7 @@ function pumpPhotos() {
     (function (job) { photoRun++; fetchPhoto(job[0]).then(function (d) { if (d) job[1](d); }).then(function () { photoRun--; pumpPhotos(); }); })(photoQ.shift());
   }
 }
-var FIELDS = [["Date of Birth", "Date of Birth"], ["Mobile", "Mobile"], ["Care Of", "Care Of"], ["Gender", "Gender"], ["Contractor", "Contractor"], ["Department", "Department"], ["Branch", "Branch"],
+var FIELDS = [["Date of Birth", "Date of Birth"], ["Mobile", "Mobile"], ["Home Contact", "Home Contact"], ["Address", "Address"], ["City", "City"], ["Pincode", "Pincode"], ["Care Of", "Care Of"], ["Gender", "Gender"], ["Contractor", "Contractor"], ["Department", "Department"], ["Branch", "Branch"],
   ["Joining Date", "Joining Date"], ["Duty Hours", "Duty Hours"], ["CTC", "CTC"], ["Basic Salary", "Basic Salary"], ["Overtime", "Overtime"], ["Salary Mode", "Salary Mode"],
   ["Account Number", "Account Number"], ["IFSC", "IFSC Code"], ["ESI", "ESI"], ["ESI Number", "ESI Number"], ["PF", "PF"], ["PF Number", "PF Number"], ["PAN", "PAN"], ["Aadhaar", "Aadhaar"], ["Added By", "Added By"], ["Saved On", "Saved On"]];
 function fieldValue(emp, k) { var v = emp[k] || ""; if (k === "Date of Birth" || k === "Joining Date") v = dmy(v); if (k === "Aadhaar" && v.length === 12) v = v.replace(/(\d{4})(\d{4})(\d{4})/, "$1 $2 $3"); return v; }
@@ -1172,8 +1204,8 @@ function profile(emp) {
   };
   return box;
 }
-var DOC_IDS = [["face", "PhotoId"], ["pan", "PanPhotoId"], ["aadhaar", "AadhaarPhotoId"], ["aadhaarBack", "AadhaarBackPhotoId"], ["passbook", "PassbookPhotoId"], ["cheque", "ChequePhotoId"], ["slip", "SlipPhotoId"]];
-function docCards(imgs) { return [["PAN card", imgs.pan], ["Aadhaar - front", imgs.aadhaar], ["Aadhaar - back", imgs.aadhaarBack], ["Bank passbook", imgs.passbook], ["Cancelled cheque", imgs.cheque], ["Previous salary slip", imgs.slip]]; }
+var DOC_IDS = [["face", "PhotoId"], ["pan", "PanPhotoId"], ["aadhaar", "AadhaarPhotoId"], ["aadhaarBack", "AadhaarBackPhotoId"], ["passbook", "PassbookPhotoId"], ["cheque", "ChequePhotoId"], ["slip", "SlipPhotoId"], ["esiDoc", "EsiDocId"], ["pfDoc", "PfDocId"]];
+function docCards(imgs) { return [["PAN card", imgs.pan], ["Aadhaar - front", imgs.aadhaar], ["Aadhaar - back", imgs.aadhaarBack], ["Bank passbook", imgs.passbook], ["Cancelled cheque", imgs.cheque], ["Previous salary slip", imgs.slip], ["ESI document", imgs.esiDoc], ["PF document", imgs.pfDoc]]; }
 function imgsPromise(loaded, imgs) { return loaded.then(function () { return imgs; }); }
 function delRow(r) {
   if (!confirm("Delete " + r.name + " (" + r.punch + ")? A copy is kept in the Deleted tab of the sheet.")) return;
@@ -1199,7 +1231,7 @@ function fillForm(emp) {
     var el = document.querySelector('input[name="' + p[0] + '"][value="' + (emp[p[1]] || "") + '"]'); if (el) el.checked = true;
   });
   toggleNumbers();
-  [["punchCode", "Punch Code"], ["name", "Name"], ["careOf", "Care Of"], ["dob", "Date of Birth"], ["mobile", "Mobile"], ["contractor", "Contractor"], ["department", "Department"],
+  [["punchCode", "Punch Code"], ["name", "Name"], ["careOf", "Care Of"], ["dob", "Date of Birth"], ["mobile", "Mobile"], ["homeContact", "Home Contact"], ["address", "Address"], ["city", "City"], ["pincode", "Pincode"], ["contractor", "Contractor"], ["department", "Department"],
     ["joiningDate", "Joining Date"], ["ctc", "CTC"], ["basicSalary", "Basic Salary"], ["accountNumber", "Account Number"], ["ifsc", "IFSC"], ["esiNumber", "ESI Number"], ["pfNumber", "PF Number"], ["pan", "PAN"], ["aadhaar", "Aadhaar"]].forEach(function (p) {
     $(p[0]).value = emp[p[1]] || "";
   });
@@ -1211,7 +1243,7 @@ function fillForm(emp) {
   fetchPhoto(emp["PhotoId"]).then(function (d) { if (d && edit && !photoData) showPreview(d); });
   fetchPhoto(emp["PanPhotoId"]).then(function (d) { if (d && edit && !idPhoto.pan) showIdThumb("pan", d); });
   fetchPhoto(emp["AadhaarPhotoId"]).then(function (d) { if (d && edit && !idPhoto.aadhaar) showIdThumb("aadhaar", d); });
-  [["aadhaarBack", "AadhaarBackPhotoId"], ["passbook", "PassbookPhotoId"], ["cheque", "ChequePhotoId"], ["slip", "SlipPhotoId"]].forEach(function (p) {
+  [["aadhaarBack", "AadhaarBackPhotoId"], ["passbook", "PassbookPhotoId"], ["cheque", "ChequePhotoId"], ["slip", "SlipPhotoId"], ["esiDoc", "EsiDocId"], ["pfDoc", "PfDocId"]].forEach(function (p) {
     fetchPhoto(emp[p[1]]).then(function (d) { if (d && edit && !idPhoto[p[0]]) showIdThumb(p[0], d); });
   });
   showGroup("add");
@@ -1328,13 +1360,13 @@ $("qaPrint").onclick = function () {
   printHtml("<!doctype html><html><head><meta charset=utf-8><title>Employee list</title><style>@page{size:A4 landscape;margin:10mm}body{font:12px system-ui,Arial,sans-serif;color:#14203A;margin:0}.h{background:#0B2A5B;color:#fff;padding:12px 16px;border-bottom:4px solid #E8A317;display:flex;justify-content:space-between;align-items:center}.h b{font-size:18px}table{width:100%;border-collapse:collapse;margin-top:10px}th{background:#E8EEFA;text-align:left;padding:7px;font-size:11px}td{padding:6px 7px;border-bottom:1px solid #E1E6F0}tr{break-inside:avoid}</style></head><body><div class=h><b>SATMOLA - Employee List</b><span>" + L.length + " employees  -  " + new Date().toLocaleDateString("en-GB") + "</span></div><table><thead><tr><th>#</th><th>Punch Code</th><th>Name</th><th>Department</th><th>Contractor</th><th>Duty Hours</th><th>Mobile</th><th>Joining Date</th></tr></thead><tbody>" + rows + "</tbody></table></body></html>");
 };
 
-var BULK_HEADS = ["Punch Code", "Name", "Care Of", "Gender", "Date of Birth", "Mobile", "Contractor", "Department", "Branch", "Joining Date", "Duty Hours", "CTC", "Basic Salary", "Overtime", "Salary Mode", "Account Number", "IFSC", "ESI", "ESI Number", "PF", "PF Number", "PAN", "Aadhaar"];
-var BULK_KEYS = ["punchCode", "name", "careOf", "gender", "dob", "mobile", "contractor", "department", "branch", "joiningDate", "dutyHours", "ctc", "basicSalary", "overtime", "salaryMode", "accountNumber", "ifsc", "esi", "esiNumber", "pf", "pfNumber", "pan", "aadhaar"];
+var BULK_HEADS = ["Punch Code", "Name", "Care Of", "Gender", "Date of Birth", "Mobile", "Contractor", "Department", "Branch", "Joining Date", "Duty Hours", "CTC", "Basic Salary", "Overtime", "Salary Mode", "Account Number", "IFSC", "ESI", "ESI Number", "PF", "PF Number", "PAN", "Aadhaar", "Home Contact", "Address", "City", "Pincode"];
+var BULK_KEYS = ["punchCode", "name", "careOf", "gender", "dob", "mobile", "contractor", "department", "branch", "joiningDate", "dutyHours", "ctc", "basicSalary", "overtime", "salaryMode", "accountNumber", "ifsc", "esi", "esiNumber", "pf", "pfNumber", "pan", "aadhaar", "homeContact", "address", "city", "pincode"];
 var BULK_ALIAS = { punchcode: "punchCode", punch: "punchCode", empcode: "punchCode", name: "name", employeename: "name", fullname: "name", careof: "careOf", fathername: "careOf", gender: "gender", sex: "gender", dateofbirth: "dob", dob: "dob", birthdate: "dob",
   mobile: "mobile", mobilenumber: "mobile", mobileno: "mobile", phone: "mobile", contractor: "contractor", department: "department", dept: "department", designation: "designation", branch: "branch", location: "branch", branchlocation: "branch",
   joiningdate: "joiningDate", dateofjoining: "joiningDate", doj: "joiningDate", dutyhours: "dutyHours", duty: "dutyHours", ctc: "ctc", basicsalary: "basicSalary", basic: "basicSalary", overtime: "overtime", ot: "overtime",
   salarymode: "salaryMode", paymentmode: "salaryMode", accountnumber: "accountNumber", bankaccount: "accountNumber", accountno: "accountNumber", ifsc: "ifsc", ifsccode: "ifsc", esi: "esi", esinumber: "esiNumber", esino: "esiNumber", pf: "pf", pfnumber: "pfNumber", pfno: "pfNumber",
-  pan: "pan", pannumber: "pan", panno: "pan", aadhaar: "aadhaar", aadhar: "aadhaar", aadhaarnumber: "aadhaar", aadharnumber: "aadhaar", aadhaarno: "aadhaar" };
+  pan: "pan", pannumber: "pan", panno: "pan", aadhaar: "aadhaar", aadhar: "aadhaar", aadhaarnumber: "aadhaar", aadharnumber: "aadhaar", aadhaarno: "aadhaar", homecontact: "homeContact", homecontactno: "homeContact", homeno: "homeContact", homephone: "homeContact", address: "address", fulladdress: "address", city: "city", district: "city", pincode: "pincode", pin: "pincode", zip: "pincode" };
 function p2(n) { return (n < 10 ? "0" : "") + n; }
 function cellText(v) {
   if (v == null) return "";
@@ -1356,10 +1388,11 @@ function normRow(o) {
   o.overtime = yn(o.overtime); o.esi = yn(o.esi); o.pf = yn(o.pf);
   o.dob = isoDate(o.dob); o.joiningDate = isoDate(o.joiningDate);
   o.mobile = String(o.mobile || "").replace(/\D/g, "").slice(-10); o.pan = String(o.pan || "").toUpperCase().replace(/\s/g, ""); o.aadhaar = String(o.aadhaar || "").replace(/\D/g, "");
+  o.homeContact = String(o.homeContact || "").replace(/\D/g, "").slice(-10); o.pincode = String(o.pincode || "").replace(/\D/g, "").slice(0, 6);
   return o;
 }
 function downloadTemplate() {
-  var help = [["Field", "What to write"], ["Punch Code", "Required. Unique for each employee. Write N/A if there is none (N/A can repeat)."], ["Name", "Required."], ["Gender", "Required. Male, Female or Other."], ["Date of Birth", "Optional. Like 25-12-1995 or 1995-12-25."], ["Mobile", "Optional. 10 digits."],
+  var help = [["Field", "What to write"], ["Punch Code", "Required. Unique for each employee. Write N/A if there is none (N/A can repeat)."], ["Name", "Required."], ["Gender", "Required. Male, Female or Other."], ["Date of Birth", "Optional. Like 25-12-1995 or 1995-12-25."], ["Mobile", "Required. 10 digits."], ["Home Contact", "Optional. 10 digits (family / home number)."], ["Address / City / Pincode", "Optional. Pincode 6 digits."],
     ["Department", "Required."], ["Branch", "J20 or J15."], ["Account Number / IFSC", "If Salary Mode is Bank. IFSC like SBIN0001234."], ["Joining Date", "Required. Like 01-11-2026."], ["Duty Hours", "Required. General, 10 hr or 12 hr."], ["CTC / Basic Salary", "Optional. Numbers only."], ["Overtime", "Required. Yes or No."], ["Salary Mode", "Required. Bank or Cash."],
     ["ESI / PF", "Required. Yes or No. Write the number in the next column if Yes."], ["PAN / Aadhaar", "At least one of the two is required. PAN like ABCDE1234F, Aadhaar 12 digits."], ["Tip", "Format the Mobile, Account, PAN and Aadhaar columns as Text so Excel does not change the numbers. Delete nothing in the first row."]];
   return loadXlsx().then(function () {
@@ -1435,7 +1468,7 @@ function logoPng() {
 function appGroups(emp) {
   var f = function (k) { return fieldValue(emp, k) || "-"; };
   return [
-    ["Personal Details", [["Full Name", emp["Name"] || "-"], ["Punch Code", emp["Punch Code"] || "-"], ["Date of Birth", f("Date of Birth")], ["Gender", f("Gender")], ["Mobile", f("Mobile")], ["Care Of", f("Care Of")]]],
+    ["Personal Details", [["Full Name", emp["Name"] || "-"], ["Punch Code", emp["Punch Code"] || "-"], ["Date of Birth", f("Date of Birth")], ["Gender", f("Gender")], ["Mobile", f("Mobile")], ["Home Contact", f("Home Contact")], ["Care Of", f("Care Of")], ["Address", [fieldValue(emp, "Address"), fieldValue(emp, "City"), fieldValue(emp, "Pincode")].filter(Boolean).join(", ") || "-"]]],
     ["Employment Details", [["Contractor", f("Contractor")], ["Department", f("Department")], ["Joining Date", f("Joining Date")], ["Duty Hours", f("Duty Hours")], ["CTC", f("CTC")], ["Basic Salary", f("Basic Salary")], ["Overtime", f("Overtime")], ["Salary Mode", f("Salary Mode")]]],
     ["Bank and Statutory Details", [["Account Number", f("Account Number")], ["IFSC Code", f("IFSC")], ["ESI", f("ESI")], ["ESI Number", f("ESI Number")], ["PF", f("PF")], ["PF Number", f("PF Number")], ["PAN", f("PAN")], ["Aadhaar", f("Aadhaar")]]]
   ];
@@ -1594,7 +1627,7 @@ function makeDate(id) {
   Object.defineProperty(real, "value", { get: function () { return RAWV.get.call(real); }, set: function (v) { RAWV.set.call(real, v); txt.value = toTxt(v); }, configurable: true });
   DATES.push(function () { txt.value = toTxt(RAWV.get.call(real)); });
 }
-makePick("contractor", ["Pooja", "Anupam", "Company", "Production"]);
+makePick("contractor", ["Hoja Pooja", "Anupam", "Company", "Production"]);
 makePick("department", ["Packing", "Shifting", "Loading", "Karigar"]);
 makeDate("dob"); makeDate("joiningDate");
 $("entry").addEventListener("reset", function () { setTimeout(function () { PICKS.forEach(function (f) { f(); }); DATES.forEach(function (f) { f(); }); }, 0); });
@@ -1615,7 +1648,7 @@ function applyRole(r) {
     lockPunchNA(); $("saveTxt").textContent = "Send for approval";
     $("punchCode").title = "HR will add the Punch Code later";
     var note = document.createElement("div"); note.className = "msg wait"; note.id = "csNote"; note.style.margin = "0 0 12px";
-    note.textContent = "Fill the form and send it. HR will check it and approve it. The Punch Code is added by HR later.";
+    note.innerHTML = '<b>Send a new employee</b><ol><li>Fill in the details in the 3 short steps below.</li><li>Press <i>Send for approval</i>.</li><li>HR checks it, adds the Punch Code and approves.</li></ol>'; note.className = "cnote";
     if (!$("csNote")) $("wz").parentNode.insertBefore(note, $("wz"));
     showGroup("add");
   }
@@ -1679,10 +1712,10 @@ $("pndRef").onclick = function () { loadPending(); loadList(true); };
 // HR can fix a detail (or add the Punch Code) in the normal form and approve from there
 function reviewPending(p) {
   var d = p.data || {}, emp = { "Record ID": p.rid };
-  var map = { punchCode: "Punch Code", name: "Name", careOf: "Care Of", gender: "Gender", dob: "Date of Birth", mobile: "Mobile", contractor: "Contractor", department: "Department", branch: "Branch", joiningDate: "Joining Date", dutyHours: "Duty Hours", ctc: "CTC", basicSalary: "Basic Salary", overtime: "Overtime", salaryMode: "Salary Mode", accountNumber: "Account Number", ifsc: "IFSC", esi: "ESI", esiNumber: "ESI Number", pf: "PF", pfNumber: "PF Number", pan: "PAN", aadhaar: "Aadhaar" };
+  var map = { punchCode: "Punch Code", name: "Name", careOf: "Care Of", gender: "Gender", dob: "Date of Birth", mobile: "Mobile", contractor: "Contractor", department: "Department", branch: "Branch", joiningDate: "Joining Date", dutyHours: "Duty Hours", ctc: "CTC", basicSalary: "Basic Salary", overtime: "Overtime", salaryMode: "Salary Mode", accountNumber: "Account Number", ifsc: "IFSC", esi: "ESI", esiNumber: "ESI Number", pf: "PF", pfNumber: "PF Number", pan: "PAN", aadhaar: "Aadhaar", homeContact: "Home Contact", address: "Address", city: "City", pincode: "Pincode" };
   Object.keys(map).forEach(function (k) { emp[map[k]] = d[k] || ""; });
   var ph = p.photos || {};
-  emp.PhotoId = ph["Photo"]; emp.PanPhotoId = ph["PAN Photo"]; emp.AadhaarPhotoId = ph["Aadhaar Photo"]; emp.AadhaarBackPhotoId = ph["Aadhaar Back Photo"]; emp.PassbookPhotoId = ph["Passbook Photo"]; emp.ChequePhotoId = ph["Cheque Photo"]; emp.SlipPhotoId = ph["Salary Slip Photo"];
+  emp.PhotoId = ph["Photo"]; emp.PanPhotoId = ph["PAN Photo"]; emp.AadhaarPhotoId = ph["Aadhaar Photo"]; emp.AadhaarBackPhotoId = ph["Aadhaar Back Photo"]; emp.PassbookPhotoId = ph["Passbook Photo"]; emp.ChequePhotoId = ph["Cheque Photo"]; emp.SlipPhotoId = ph["Salary Slip Photo"]; emp.EsiDocId = ph["ESI Document"]; emp.PfDocId = ph["PF Document"];
   fillForm(emp);
   edit.pending = true;
   $("editTitle").textContent = "Reviewing " + (d.name || "") + " (sent by " + (p.by || "-") + ")";
