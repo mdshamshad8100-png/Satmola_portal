@@ -396,6 +396,34 @@ input[type=text],input[type=tel],input[type=date],select{transition:border-color
 .btn{transition:transform .15s,box-shadow .2s,background .2s}
 .btn:active{transform:scale(.97)}
 @media(prefers-reduced-motion:no-preference){.step:not([hidden]) .card{animation:cIn .35s cubic-bezier(.2,.8,.2,1) both}.step:not([hidden]) .card:nth-child(2){animation-delay:.06s}.step:not([hidden]) .card:nth-child(3){animation-delay:.12s}@keyframes cIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+
+/* ===== v39 modern look: paint only ===== */
+body{background:radial-gradient(900px 480px at 100% -80px,rgba(232,163,23,.13) 0,rgba(232,163,23,0) 60%),radial-gradient(900px 520px at -10% 0,rgba(47,107,255,.10) 0,rgba(47,107,255,0) 62%),#F2F5FB}
+.hd{background:radial-gradient(520px 260px at 90% -10%,rgba(232,163,23,.35),rgba(232,163,23,0) 70%),radial-gradient(480px 260px at 5% 120%,rgba(47,107,255,.35),rgba(47,107,255,0) 70%),linear-gradient(135deg,#061633,#0B2A5B 55%,#16407A)!important;box-shadow:0 18px 40px rgba(6,22,51,.28)}
+.hd h1{letter-spacing:-.3px}
+.card{border:1px solid rgba(220,227,239,.9)!important;border-left:1px solid rgba(220,227,239,.9)!important;border-radius:24px!important;box-shadow:0 14px 34px rgba(11,42,91,.07)!important;background:#fff}
+.card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold),rgba(232,163,23,0));opacity:.85}
+.card{position:relative}
+.sh{border-bottom:0!important;margin-bottom:12px}
+.sh i{width:40px!important;height:40px!important;border-radius:13px!important;background:linear-gradient(135deg,#0B2A5B,#1D55A8)!important;box-shadow:0 8px 16px rgba(11,42,91,.25)}
+.sh h2{font-size:17px;letter-spacing:-.2px}
+input[type=text],input[type=date],input[type=tel],select,textarea{background:#F4F7FC!important;border:1.5px solid transparent!important;border-radius:14px!important}
+input[type=text]:hover,input[type=date]:hover,input[type=tel]:hover,select:hover,textarea:hover{background:#EEF3FB!important}
+input[type=text]:focus,input[type=date]:focus,input[type=tel]:focus,select:focus,textarea:focus{background:#fff!important;border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(232,163,23,.18)!important}
+label,.lb{font-size:12.5px;font-weight:700;color:#4A5876;letter-spacing:.2px}
+.choice span{background:#F4F7FC!important;border:1.5px solid transparent!important;border-radius:14px!important}
+.choice input:checked+span{background:linear-gradient(135deg,#0B2A5B,#1D55A8)!important;color:#fff!important}
+.tabs{background:#E8EEF8!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+.tabs button.on{background:#fff!important;color:#0B2A5B!important;box-shadow:0 6px 16px rgba(11,42,91,.14)!important}
+.tabs button.on i{background:linear-gradient(135deg,#0B2A5B,#1D55A8)!important;color:#fff!important}
+.prog{border:0!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(11,42,91,.08)}
+.stats .st{border:0!important;border-radius:22px!important;box-shadow:0 12px 28px rgba(11,42,91,.09)!important;background:#fff}
+.stats .st .i{border-radius:16px!important;box-shadow:0 8px 16px rgba(11,42,91,.18)}
+.btn.main{background:linear-gradient(135deg,#0B2A5B,#1D55A8)!important;border-radius:16px!important;box-shadow:0 14px 28px rgba(11,42,91,.28)!important}
+.btn.main:hover{filter:brightness(1.08)}
+.idb{background:#F8FAFE;border:1.5px dashed #D5DDEC!important;border-radius:18px!important}
+.cnote{border-radius:20px!important}
+@media(max-width:640px){.card{border-radius:22px!important}}
 </style>
 <script>
 try{ if(window.parent===window&&sessionStorage.getItem("spShown_emp")) document.documentElement.className+=" sp-skip"; else sessionStorage.setItem("spShown_emp","1"); }catch(x){}
@@ -451,7 +479,7 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
         <div><span class="lb req">Gender</span><div class="choice" data-name="gender" data-options="Male,Female,Other"></div></div>
         <div><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob" class="real"></div>
         <div><label for="mobile" class="req">Mobile Number</label><input type="tel" id="mobile" name="mobile" inputmode="numeric" placeholder="10 digit contact number"></div>
-        <div><label for="homeContact">Home Contact No.</label><input type="tel" id="homeContact" name="homeContact" inputmode="numeric" placeholder="Optional - family / home number"></div>
+        <div><label for="homeContact">Home Contact No.</label><input type="tel" id="homeContact" name="homeContact" inputmode="numeric" placeholder="Optional, 10 digits"></div>
       </div>
     </section>
 
@@ -503,13 +531,13 @@ try{ if(window.parent!==window) document.documentElement.className+=" framed"; }
           <label for="pan">PAN Number</label>
           <div class="top"><div class="th" id="panTh">No photo</div><input type="text" id="pan" name="pan" maxlength="10" autocapitalize="characters" placeholder="ABCDE1234F"></div>
           <div class="bt"><button type="button" class="btn sm" data-scan="pan">Take photo</button><button type="button" class="btn sm" data-up="pan">Upload photo</button><button type="button" class="btn sm danger" data-rm="pan" hidden>Remove</button></div>
-          <div class="st" id="panSt">Type the number yourself. The card photo is optional (it is saved, not read).</div>
+          <div class="st" id="panSt"></div>
         </div>
         <div class="idb" data-kind="aadhaar">
           <label for="aadhaar">Aadhaar Number (front photo)</label>
           <div class="top"><div class="th" id="aadhaarTh">No photo</div><input type="text" id="aadhaar" name="aadhaar" maxlength="14" inputmode="numeric" placeholder="12 digits"></div>
           <div class="bt"><button type="button" class="btn sm" data-scan="aadhaar">Take photo</button><button type="button" class="btn sm" data-up="aadhaar">Upload front photo</button><button type="button" class="btn sm danger" data-rm="aadhaar" hidden>Remove</button></div>
-          <div class="st" id="aadhaarSt">Type the number yourself. The card photo is optional (it is saved, not read).</div>
+          <div class="st" id="aadhaarSt"></div>
         </div>
         <div class="idb" data-kind="aadhaarBack"><label>Aadhaar card - back photo</label><div class="top"><div class="th" id="aadhaarBackTh">No photo</div><div class="note">The back side of the Aadhaar card.</div></div><div class="bt"><button type="button" class="btn sm" data-scan="aadhaarBack">Take photo</button><button type="button" class="btn sm" data-up="aadhaarBack">Upload photo</button><button type="button" class="btn sm danger" data-rm="aadhaarBack" hidden>Remove</button></div><div class="st" id="aadhaarBackSt"></div></div>
       </div>
@@ -938,8 +966,8 @@ function clearForm() {
   $("entry").reset(); setTimeout(function () { if (ROLE.contractor) lockPunchNA(); updateProgress(); }, 0); setPhoto("");
   Object.keys(idPhoto).forEach(function (k) { setIdPhoto(k, ""); });
   toggleNumbers();
-  idStatus("pan", "", "Type the number yourself. The card photo is optional (it is saved, not read).");
-  idStatus("aadhaar", "", "Type the number yourself. The card photo is optional (it is saved, not read).");
+  idStatus("pan", "", "");
+  idStatus("aadhaar", "", "");
   Object.keys(DOC_HINT).forEach(function (k) { idStatus(k, "", DOC_HINT[k]); });
   document.querySelectorAll("input.err, select.err").forEach(function (i) { i.classList.remove("err"); });
   showStep(1, true);
@@ -1627,7 +1655,7 @@ function makeDate(id) {
   Object.defineProperty(real, "value", { get: function () { return RAWV.get.call(real); }, set: function (v) { RAWV.set.call(real, v); txt.value = toTxt(v); }, configurable: true });
   DATES.push(function () { txt.value = toTxt(RAWV.get.call(real)); });
 }
-makePick("contractor", ["Hoja Pooja", "Anupam", "Company", "Production"]);
+makePick("contractor", ["Pooja", "Anupam", "Company", "Production"]);
 makePick("department", ["Packing", "Shifting", "Loading", "Karigar"]);
 makeDate("dob"); makeDate("joiningDate");
 $("entry").addEventListener("reset", function () { setTimeout(function () { PICKS.forEach(function (f) { f(); }); DATES.forEach(function (f) { f(); }); }, 0); });
@@ -1647,9 +1675,6 @@ function applyRole(r) {
   if (ROLE.contractor) {
     lockPunchNA(); $("saveTxt").textContent = "Send for approval";
     $("punchCode").title = "HR will add the Punch Code later";
-    var note = document.createElement("div"); note.className = "msg wait"; note.id = "csNote"; note.style.margin = "0 0 12px";
-    note.innerHTML = '<b>Send a new employee</b><ol><li>Fill in the details in the 3 short steps below.</li><li>Press <i>Send for approval</i>.</li><li>HR checks it, adds the Punch Code and approves.</li></ol>'; note.className = "cnote";
-    if (!$("csNote")) $("wz").parentNode.insertBefore(note, $("wz"));
     showGroup("add");
   }
 }
